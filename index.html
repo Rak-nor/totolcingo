@@ -285,7 +285,7 @@
       .toto-avatar.excited { animation: none; }
     }
 
-    /* Cuadrícula de 3 columnas (4 filas visibles + desplegables) */
+    /* Cuadrícula de 3 columnas (4 filas visibles + 5 filas desplegables) */
     .quick-qs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -616,42 +616,43 @@
         <p style="margin:0;color:var(--muted);font-size:12.5px;">Lo que buscas en Totolcingo, yo te digo dónde.</p>
       </div>
 
-      <!-- Cuadrícula 3 columnas: 4 filas visibles + filas desplegables -->
+      <!-- Cuadrícula 3 columnas: 4 filas visibles + 5 filas desplegables -->
       <div class="quick-qs" id="quickQs">
         <!-- Filas 1 a 4 (Visibles al inicio) -->
         <button class="q-btn" data-q="abierto">🟢 Abierto ahora</button>
         <button class="q-btn" data-q="envio">🛵 Envío a domicilio</button>
         <button class="q-btn" data-q="antojo">🌮 Comida</button>
 
+        <button class="q-btn" data-q="snacks_postres">🍨 Snacks y postres</button>
         <button class="q-btn" data-q="tiendas">🛒 Tiendas</button>
         <button class="q-btn" data-q="agua_gas">💧 Agua y gas</button>
-        <button class="q-btn" data-q="farmacias">💊 Farmacias</button>
 
+        <button class="q-btn" data-q="farmacias">💊 Farmacias</button>
         <button class="q-btn" data-q="salud">🏥 Consultorios y salud</button>
         <button class="q-btn" data-q="mandaditos">📦 Mandaditos</button>
-        <button class="q-btn" data-q="transporte">🚕 Transporte privado</button>
 
+        <button class="q-btn" data-q="transporte">🚕 Transporte privado</button>
         <button class="q-btn" data-q="mascotas">🐾 Mascotas</button>
         <button class="q-btn" data-q="tlapalerias">🛠️ Tlapalerías</button>
-        <button class="q-btn" data-q="oficios">🔧 Oficios</button>
 
         <!-- Filas 5 a 9 (Desplegables con Ver más categorías) -->
+        <button class="q-btn extra-cat" data-q="oficios">🔧 Oficios</button>
         <button class="q-btn extra-cat" data-q="servicios">⚙️ Servicios</button>
         <button class="q-btn extra-cat" data-q="autos">🚗 Autos y talleres</button>
-        <button class="q-btn extra-cat" data-q="refaccionarias">🔩 Refaccionarias</button>
 
+        <button class="q-btn extra-cat" data-q="refaccionarias">🔩 Refaccionarias</button>
         <button class="q-btn extra-cat" data-q="tics">💻 Servicios TIC’s</button>
         <button class="q-btn extra-cat" data-q="papelerias">📚 Papelerías</button>
-        <button class="q-btn extra-cat" data-q="ropa">👕 Ropa</button>
 
+        <button class="q-btn extra-cat" data-q="ropa">👕 Ropa</button>
         <button class="q-btn extra-cat" data-q="belleza">✨ Belleza y gym</button>
         <button class="q-btn extra-cat" data-q="deportes">⚽ Deportes</button>
-        <button class="q-btn extra-cat" data-q="regalos">🎁 Regalos</button>
 
+        <button class="q-btn extra-cat" data-q="regalos">🎁 Regalos</button>
         <button class="q-btn extra-cat" data-q="clases">🎓 Clases y cursos</button>
         <button class="q-btn extra-cat" data-q="inmuebles">🏠 Rentas</button>
-        <button class="q-btn extra-cat" data-q="salones">🎈 Salones para fiestas</button>
 
+        <button class="q-btn extra-cat" data-q="salones">🎈 Salones para fiestas</button>
         <button class="q-btn extra-cat" data-q="entretenimiento">🎮 Entretenimiento</button>
         <button class="q-btn extra-cat" data-q="eventos">🎉 Eventos</button>
       </div>
@@ -1270,16 +1271,25 @@
     ]);
 
     const GIROS_TOTO = {
+      snacks_postres: {
+        nombre: "snacks y postres",
+        regexNegocio: /snacks?\s*y\s*postres?|snack|postre|never|helad|paleta|nieve|pastel|panader|dulce|café|cafe|crepa|waffle|frapp|elote|esquite|papas|alita|boneless|churro|malteada|botana/i,
+        palabras: [
+          "snack","snacks","postre","postres","neveria","neverias","nieve","helado","helados","paleta","paletas",
+          "pastel","pasteles","pasteleria","pan","panaderia","bolillo","concha","dulce","dulces","dulceria",
+          "cafe","cafeteria","frappe","frappes","crepa","crepas","waffle","waffles","elote","elotes","esquite","esquites",
+          "papas","alita","alitas","boneless","churro","churros","malteada","malteadas","botana","botanas",
+          "agua fresca","aguas frescas","esquimal","esquimales"
+        ]
+      },
       comida: {
         nombre: "comida y antojos",
-        regexNegocio: /pan|snack|never|antoj|comida|café|cafe|taco|cremer|restaurante|pollo|pizza|hamburguesa|alita|torta|postre|helado|paleta|dulce|barbacoa|birria|tamal|elote/i,
+        regexNegocio: /pan|snack|postre|never|antoj|comida|café|cafe|taco|cremer|restaurante|pollo|pizza|hamburguesa|alita|torta|helado|paleta|dulce|barbacoa|birria|tamal|elote|fonda|cocina/i,
         palabras: [
           "comer","cenar","desayunar","almorzar","hambre","antojo","antojos","antojitos","comida","cena","desayuno",
-          "torta","tortas","taco","tacos","alita","alitas","boneless","hamburguesa","hamburguesas","pizza","pizzas",
-          "pan","panaderia","bolillo","concha","pastel","postre","postres","helado","helados","paleta","paletas",
-          "nieve","neveria","cafe","cafeteria","elote","elotes","esquite","esquites","cremeria","queso","tamal","tamales",
-          "birria","barbacoa","pollo","rosticeria","papas","snack","snacks","hotdog","hotdogs","quesadilla","quesadillas",
-          "gordita","gorditas","sope","sopes","pozole","caldo","jugo","jugos","licuado","dulce","dulces","mariscos"
+          "torta","tortas","taco","tacos","hamburguesa","hamburguesas","pizza","pizzas","cremeria","queso","tamal","tamales",
+          "birria","barbacoa","pollo","rosticeria","hotdog","hotdogs","quesadilla","quesadillas","gordita","gorditas",
+          "sope","sopes","pozole","caldo","jugo","jugos","licuado","mariscos","fonda","cocina","restaurante"
         ]
       },
       tiendas: {
@@ -1531,7 +1541,7 @@
       if (/\b(quien eres|que eres|que haces|como funcionas|ayuda)\b/.test(norm)) {
         responderChat(
           q,
-          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo y alrededores. Escríbeme lo que buscas (ej. <i>alitas, farmacia abierta, renta de local, grabado láser</i>) o toca cualquiera de los botones de arriba."
+          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo y alrededores. Escríbeme lo que buscas (ej. <i>alitas, helados, farmacia abierta, renta de local, grabado láser</i>) o toca cualquiera de los botones de arriba."
         );
         return;
       }
