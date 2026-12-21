@@ -1,0 +1,18 @@
+{
+  "name": "Totolcingo.mx — Tu Guía Local",
+  "short_name": "Totolcingo",
+  "description": "Directorio y guía local de San Miguel Totolcingo con Toto.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/toto.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
