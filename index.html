@@ -326,10 +326,15 @@
       text-decoration: none; cursor: pointer;
     }
 
-    .chat-input-bar {
-      padding: 10px 12px;
+    .chat-footer {
       background: var(--white);
       border-top: 1px solid #e2e8f0;
+      padding: 10px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chat-input-bar {
       display: flex; gap: 8px; align-items: center;
     }
     .chat-input-bar input {
@@ -342,6 +347,22 @@
       background: var(--accent); color: var(--white);
       font-size: 16px; font-weight: 800; cursor: pointer;
       display: grid; place-items: center; flex-shrink: 0;
+    }
+    .chat-reset-btn {
+      display: none;
+      align-self: center;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    .chat-reset-btn:active {
+      background: #f1f5f9;
+      color: var(--dark);
     }
 
     /* Galería de fotos dentro del detalle */
@@ -422,12 +443,25 @@
       display: flex; flex-direction: column; gap: 10px; font-size: 14px;
       color: #e2e8f0;
     }
+    .armir-backing {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+    .armir-backing b {
+      color: #f8fafc;
+      letter-spacing: 0.4px;
+    }
 
     /* Banner inteligente de instalación (PWA) */
     #toto-install-banner {
       display: none;
       position: fixed;
-      bottom: calc(env(safe-area-inset-bottom) + 128px);
+      bottom: calc(env(safe-area-inset-bottom) + 132px);
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
@@ -556,11 +590,14 @@
       </div>
     </div>
 
-    <!-- Acceso al chat fijo hasta abajo -->
-    <form class="chat-input-bar" id="chatForm">
-      <input type="text" id="chatInput" placeholder="Pregúntale a Toto..." autocomplete="off" />
-      <button type="submit" class="chat-send-btn">➜</button>
-    </form>
+    <!-- Acceso al chat fijo hasta abajo + botón Empezar de nuevo -->
+    <div class="chat-footer">
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Pregúntale a Toto..." autocomplete="off" />
+        <button type="submit" class="chat-send-btn">➜</button>
+      </form>
+      <button type="button" class="chat-reset-btn" id="chatResetBtn">↺ Empezar de nuevo</button>
+    </div>
   </section>
 
   <!-- Vista Mi Lista -->
@@ -605,13 +642,17 @@
         <li>✅ Ubicación exacta en el mapa</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
-         href="https://wa.me/525564022455?text=Hola%20totolcingo.mx,%20quiero%20registrar%20mi%20negocio%20o%20inmueble%20en%20el%20mapa"
+         href="https://wa.me/525564022455?text=Hola%20ARMIR,%20vengo%20de%20Toto%20(totolcingo.mx)%20y%20quiero%20registrar%20mi%20negocio%20o%20inmueble"
          target="_blank" rel="noopener">
         📲 Mandar por WhatsApp
       </a>
       <p style="text-align:center;font-size:12px;color:#94a3b8;margin:10px 0 0;">
         Primeros 2 meses <b style="color:#fbbf24;">GRATIS</b> · Después <b style="color:#fff;">$150 trimestrales</b> o <b style="color:#fff;">$500 anuales</b>
       </p>
+      <div class="armir-backing">
+        🏢 Proyecto local operado y respaldado por <b>ARMIR</b>.<br>
+        Te atenderemos directo desde nuestro WhatsApp oficial.
+      </div>
     </div>
   </div>
 
@@ -1102,8 +1143,17 @@
           ${extraHTML}
         </div>
       `;
+      document.getElementById("chatResetBtn").style.display = "inline-block";
+      document.getElementById("chatInput").placeholder = "Escribe otra pregunta...";
       setTimeout(() => { scroll.scrollTop = scroll.scrollHeight; }, 40);
     }
+
+    document.getElementById("chatResetBtn").onclick = () => {
+      document.getElementById("chatLog").innerHTML = `<div class="bubble bot">¿Qué buscas hoy en <b>Totolcingo</b>?</div>`;
+      document.getElementById("chatScroll").scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("chatResetBtn").style.display = "none";
+      document.getElementById("chatInput").placeholder = "Pregúntale a Toto...";
+    };
 
     /* ============================================================
        CEREBRO INTELIGENTE DE TOTO
@@ -1225,7 +1275,7 @@
     }
 
     function botonRecomendarWA(textoBuscado) {
-      const msg = `Hola Totolcingo.mx, estuve buscando "${textoBuscado}" y me gustaría recomendar un negocio local.`;
+      const msg = `Hola ARMIR, estuve buscando "${textoBuscado}" en Toto (totolcingo.mx) y me gustaría recomendar un negocio local.`;
       return `<a class="chat-extra-btn" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 ¿Conoces uno bueno? Recomiéndalo aquí</a>`;
     }
 
