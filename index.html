@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Totolcingo.mx — Tu guía local</title>
 
+  <!-- Modo App (PWA) e ícono de Toto -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="toto.jpg" />
+  <link rel="apple-touch-icon" href="toto.jpg" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Totolcingo" />
+
+  <!-- Vista previa para WhatsApp y redes sociales (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://totolcingo.mx/" />
+  <meta property="og:title" content="Totolcingo.mx — Tu guía local" />
+  <meta property="og:description" content="Pregúntale a Toto: encuentra negocios, comida, servicios, rentas y lugares en San Miguel Totolcingo." />
+  <meta property="og:image" content="https://totolcingo.mx/toto.jpg" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
@@ -405,6 +423,67 @@
       color: #e2e8f0;
     }
 
+    /* Banner inteligente de instalación (PWA) */
+    #toto-install-banner {
+      display: none;
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom) + 128px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 420px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.38);
+      z-index: 40;
+      align-items: center;
+      gap: 10px;
+    }
+    #toto-install-banner img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    #toto-install-text {
+      flex: 1;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+    #toto-install-text strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fbbf24;
+      margin-bottom: 1px;
+    }
+    #toto-install-btn {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #toto-close-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
     .toast {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(env(safe-area-inset-bottom) + 130px);
@@ -534,6 +613,17 @@
         Primeros 2 meses <b style="color:#fbbf24;">GRATIS</b> · Después <b style="color:#fff;">$150 trimestrales</b> o <b style="color:#fff;">$500 anuales</b>
       </p>
     </div>
+  </div>
+
+  <!-- Banner inteligente de instalación (PWA) -->
+  <div id="toto-install-banner">
+    <img src="toto.jpg" alt="Toto" />
+    <div id="toto-install-text">
+      <strong>Ten a Toto en tu celular</strong>
+      <span id="toto-install-msg">Instala la guía en tu pantalla de inicio.</span>
+    </div>
+    <button id="toto-install-btn" style="display:none;">Instalar</button>
+    <button id="toto-close-btn" aria-label="Cerrar">&times;</button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -1123,7 +1213,6 @@
 
     function coincidePalabra(textoNegocio, palabra) {
       if (textoNegocio.includes(palabra)) return true;
-      // Soporta plural simple: "tortas" -> "torta", "alitas" -> "alita", "locales" -> "local"
       if (palabra.length > 4 && palabra.endsWith("es")) {
         const raiz = palabra.slice(0, -2);
         if (textoNegocio.includes(raiz)) return true;
@@ -1145,13 +1234,11 @@
       const norm = normalizarTexto(q);
       const tokens = norm.split(" ").filter(Boolean);
 
-      // 1) Agradecimientos y despedidas
       if (/^(muchas )?(gracias|grx|te agradezco|mil gracias|ok gracias|vale gracias|adios|bye|hasta luego|nos vemos|chao)\b/.test(norm)) {
         responderChat(q, "¡Para servirte! Aquí ando en <b>Totolcingo.mx</b> cuando se te ofrezca algo más.");
         return;
       }
 
-      // 2) Preguntas sobre registrar un negocio o precios
       if (/\b(registrar|registrarme|anunciar|anunciarme|subir mi negocio|publicar|cuanto cuesta|suscripcion|promocionarme)\b/.test(norm)) {
         responderChat(
           q,
@@ -1162,7 +1249,6 @@
         return;
       }
 
-      // 3) Preguntas sobre quién es Toto
       if (/\b(quien eres|que eres|que haces|como funcionas|ayuda)\b/.test(norm)) {
         responderChat(
           q,
@@ -1171,7 +1257,6 @@
         return;
       }
 
-      // 4) Saludos puros (sin consulta de negocio)
       const soloSaludo = /^(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|que onda|que tal|hey|ola|saludos|buen dia)(\s+toto)?$/.test(norm);
       if (soloSaludo) {
         responderChat(
@@ -1181,15 +1266,12 @@
         return;
       }
 
-      // 5) Detección de filtros e intenciones
       const quiereAbierto = /\b(abierto|abiertos|abierta|abiertas|ahorita|ahora|todavia|disponible|disponibles)\b/.test(norm);
       const quiereEnvio = /\b(envio|domicilio|traigan|llevan|lleven|reparto|delivery)\b/.test(norm);
       const giro = detectarGiro(norm, tokens);
 
-      // Palabras clave reales (sin relleno ni palabras de filtro genérico)
       const keywords = tokens.filter(t => t.length >= 2 && !STOPWORDS_TOTO.has(t) && !PALABRAS_INTENCION.has(t));
 
-      // Si solo pidió "abierto ahora" o "con envío" sin palabra específica ni giro
       if (keywords.length === 0 && !giro) {
         let base = [...NEGOCIOS];
         if (quiereEnvio) base = base.filter(b => b.envio);
@@ -1206,7 +1288,6 @@
         }
       }
 
-      // 6) Búsqueda directa por palabras clave en nombre, categoría, descripción y menú
       let directMatches = [];
       if (keywords.length > 0) {
         directMatches = NEGOCIOS.filter(b => {
@@ -1217,7 +1298,6 @@
         });
       }
 
-      // Si no hubo match por palabra específica pero sí por giro (ej. "donde cenar hoy", "necesito un doctor", "busco renta")
       let usadoPorGiro = false;
       let candidatos = directMatches;
       if (candidatos.length === 0 && giro && keywords.length === 0) {
@@ -1225,7 +1305,6 @@
         usadoPorGiro = true;
       }
 
-      // Aplicar filtros de envío y horario si el usuario los pidió
       if (candidatos.length > 0) {
         let filtrados = [...candidatos];
         if (quiereEnvio) filtrados = filtrados.filter(b => b.envio);
@@ -1238,7 +1317,6 @@
           responderChat(q, intro, filtrados);
           return;
         } else {
-          // Sí existe el negocio, pero ahorita está cerrado o no tiene envío
           const motivo = quiereEnvio && quiereAbierto
             ? "abiertos con envío en este momento"
             : quiereEnvio ? "con envío a domicilio" : "abiertos a esta hora";
@@ -1251,7 +1329,6 @@
         }
       }
 
-      // 7) Sin coincidencia directa: respuesta HONESTA (nunca mezclar giros al azar)
       const terminoMostrar = keywords.length ? keywords.join(" ") : q;
       if (giro) {
         const delMismoGiro = filtrarPorGiro(giro);
@@ -1448,6 +1525,45 @@
     document.getElementById("registerBackdrop").onclick = e => {
       if (e.target.id === "registerBackdrop") e.target.classList.remove("open");
     };
+
+    /* Lógica del Banner de Instalación (PWA) */
+    (function () {
+      const banner = document.getElementById("toto-install-banner");
+      const msg = document.getElementById("toto-install-msg");
+      const installBtn = document.getElementById("toto-install-btn");
+      const closeBtn = document.getElementById("toto-close-btn");
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+      if (isStandalone || localStorage.getItem("totoBannerClosed")) return;
+
+      let deferredPrompt;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+      if (isIOS) {
+        msg.innerHTML = 'Toca <b>Compartir</b> y elige <b>"Agregar a inicio"</b>.';
+        banner.style.display = "flex";
+      } else {
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          installBtn.style.display = "inline-block";
+          banner.style.display = "flex";
+        });
+      }
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") banner.style.display = "none";
+        deferredPrompt = null;
+      });
+
+      closeBtn.addEventListener("click", () => {
+        banner.style.display = "none";
+        localStorage.setItem("totoBannerClosed", "1");
+      });
+    })();
   </script>
 </body>
 </html>
