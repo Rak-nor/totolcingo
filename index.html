@@ -257,27 +257,71 @@
     }
     .toto-hero { text-align: center; padding: 2px 0 10px; }
     .toto-avatar {
-      width: 82px; height: 82px; border-radius: 50%; margin: 0 auto 8px;
+      position: relative;
+      width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 8px;
       background: #0f172a;
       overflow: hidden;
       border: 3px solid var(--accent);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      transform-origin: center bottom;
     }
     .toto-avatar img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
     }
+    .toto-avatar.excited {
+      animation: totoExcited 0.75s ease-out;
+    }
+
+    @keyframes totoExcited {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toto-avatar.excited { animation: none; }
+    }
+
+    /* Cuadrícula de 3 columnas (4 filas visibles + desplegables) */
     .quick-qs {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      justify-content: center; margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
     }
     .q-btn {
       border: 1px solid #e2e8f0; background: var(--white);
-      padding: 7px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 7px 5px; border-radius: 13px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
       box-shadow: 0 2px 5px rgba(0,0,0,0.04);
       color: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; line-height: 1.2;
+      min-height: 36px;
     }
     .q-btn:active { transform: scale(0.96); }
+    .q-btn.extra-cat { display: none; }
+    .quick-qs.expanded .q-btn.extra-cat { display: flex; }
+
+    .toggle-cats-btn {
+      align-self: center;
+      margin: 2px 0 12px;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .toggle-cats-btn:active {
+      background: #f1f5f9;
+      color: var(--dark);
+    }
 
     .chat-log { display: flex; flex-direction: column; gap: 10px; }
     .bubble {
@@ -565,25 +609,54 @@
   <section class="panel-view active" id="viewChat">
     <div class="chat-scroll" id="chatScroll">
       <div class="toto-hero">
-        <div class="toto-avatar">
-          <img src="toto.jpg" alt="Toto - Guía local de Totolcingo" />
+        <div class="toto-avatar" id="totoAvatar">
+          <img src="toto.webp" onerror="this.onerror=null;this.src='toto.jpg';" alt="Toto - Guía local de Totolcingo" />
         </div>
         <h2 style="margin:0 0 2px;font-size:19px;">¡Hola! Soy Toto</h2>
         <p style="margin:0;color:var(--muted);font-size:12.5px;">Lo que buscas en Totolcingo, yo te digo dónde.</p>
       </div>
 
-      <!-- Todos los botones visibles -->
-      <div class="quick-qs">
+      <!-- Cuadrícula 3 columnas: 4 filas visibles + filas desplegables -->
+      <div class="quick-qs" id="quickQs">
+        <!-- Filas 1 a 4 (Visibles al inicio) -->
         <button class="q-btn" data-q="abierto">🟢 Abierto ahora</button>
-        <button class="q-btn" data-q="envio">🛵 Envío</button>
+        <button class="q-btn" data-q="envio">🛵 Envío a domicilio</button>
         <button class="q-btn" data-q="antojo">🌮 Comida</button>
-        <button class="q-btn" data-q="salud">🩺 Salud</button>
-        <button class="q-btn" data-q="belleza">✨ Belleza y gym</button>
+
+        <button class="q-btn" data-q="tiendas">🛒 Tiendas</button>
+        <button class="q-btn" data-q="agua_gas">💧 Agua y gas</button>
+        <button class="q-btn" data-q="farmacias">💊 Farmacias</button>
+
+        <button class="q-btn" data-q="salud">🏥 Consultorios y salud</button>
+        <button class="q-btn" data-q="mandaditos">📦 Mandaditos</button>
+        <button class="q-btn" data-q="transporte">🚕 Transporte privado</button>
+
         <button class="q-btn" data-q="mascotas">🐾 Mascotas</button>
-        <button class="q-btn" data-q="inmuebles">🏠 Rentas</button>
-        <button class="q-btn" data-q="servicios">🔧 Servicios</button>
-        <button class="q-btn" data-q="todos">🗺️ Ver todos</button>
+        <button class="q-btn" data-q="tlapalerias">🛠️ Tlapalerías</button>
+        <button class="q-btn" data-q="oficios">🔧 Oficios</button>
+
+        <!-- Filas 5 a 9 (Desplegables con Ver más categorías) -->
+        <button class="q-btn extra-cat" data-q="servicios">⚙️ Servicios</button>
+        <button class="q-btn extra-cat" data-q="autos">🚗 Autos y talleres</button>
+        <button class="q-btn extra-cat" data-q="refaccionarias">🔩 Refaccionarias</button>
+
+        <button class="q-btn extra-cat" data-q="tics">💻 Servicios TIC’s</button>
+        <button class="q-btn extra-cat" data-q="papelerias">📚 Papelerías</button>
+        <button class="q-btn extra-cat" data-q="ropa">👕 Ropa</button>
+
+        <button class="q-btn extra-cat" data-q="belleza">✨ Belleza y gym</button>
+        <button class="q-btn extra-cat" data-q="deportes">⚽ Deportes</button>
+        <button class="q-btn extra-cat" data-q="regalos">🎁 Regalos</button>
+
+        <button class="q-btn extra-cat" data-q="clases">🎓 Clases y cursos</button>
+        <button class="q-btn extra-cat" data-q="inmuebles">🏠 Rentas</button>
+        <button class="q-btn extra-cat" data-q="salones">🎈 Salones para fiestas</button>
+
+        <button class="q-btn extra-cat" data-q="entretenimiento">🎮 Entretenimiento</button>
+        <button class="q-btn extra-cat" data-q="eventos">🎉 Eventos</button>
       </div>
+
+      <button type="button" class="toggle-cats-btn" id="toggleCatsBtn">Ver más categorías ▾</button>
 
       <div class="chat-log" id="chatLog">
         <div class="bubble bot">¿Qué buscas hoy en <b>Totolcingo</b>?</div>
@@ -627,22 +700,23 @@
     <img id="lightboxImg" src="" alt="Foto del negocio" />
   </div>
 
-  <!-- Modal Registro de Negocios e Inmuebles -->
+  <!-- Modal Registro de Negocios, Servicios, Rentas y Eventos -->
   <div class="sheet-backdrop" id="registerBackdrop">
     <div class="sheet register-modal">
       <div class="sheet-handle" style="background:rgba(255,255,255,0.28);"></div>
       <span style="background:rgba(217,119,6,0.22);color:#fbbf24;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;">
         🚀 San Miguel Totolcingo y alrededores
       </span>
-      <h2 style="margin:12px 0 6px;font-size:24px;line-height:1.15;">Manda tus fotos.<br>Nosotros subimos tu negocio o renta.</h2>
-      <p style="margin:0;color:#cbd5e1;font-size:13.5px;">Comercios, servicios, locales, casas o salones. Tus vecinos te encuentran en el mapa y te escriben directo por WhatsApp.</p>
+      <h2 style="margin:12px 0 6px;font-size:23px;line-height:1.15;">Manda tus datos.<br>Nosotros te subimos a Toto.</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:13.5px;">Negocios, oficios, consultorios, servicios, rentas, salones o eventos. Tus vecinos te encuentran en el mapa y te escriben directo por WhatsApp.</p>
       <ul class="check-list">
-        <li>✅ 3 fotos de tu local, producto o inmueble</li>
-        <li>✅ Nombre, horario, precios o detalles</li>
-        <li>✅ Ubicación exacta en el mapa</li>
+        <li>✅ Hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
+        <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
+        <li>✅ Horario de atención y si tienes envío a domicilio</li>
+        <li>✅ Ubicación exacta en el mapa y WhatsApp de contacto</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
-         href="https://wa.me/525564022455?text=Hola%20ARMIR,%20vengo%20de%20Toto%20(totolcingo.mx)%20y%20quiero%20registrar%20mi%20negocio%20o%20inmueble"
+         href="https://wa.me/525564022455?text=Hola%20ARMIR,%20vengo%20de%20Toto%20(totolcingo.mx)%20y%20quiero%20registrar%20mi%20negocio,%20servicio,%20renta%20o%20evento"
          target="_blank" rel="noopener">
         📲 Mandar por WhatsApp
       </a>
@@ -650,7 +724,7 @@
         Primeros 2 meses <b style="color:#fbbf24;">GRATIS</b> · Después <b style="color:#fff;">$150 trimestrales</b> o <b style="color:#fff;">$500 anuales</b>
       </p>
       <div class="armir-backing">
-        🏢 Proyecto local operado y respaldado por <b>ARMIR</b>.<br>
+        🏢 Proyecto local operado y respaldado por <b>ARMIR · Agencia de Bienes Raíces</b>.<br>
         Te atenderemos directo desde nuestro WhatsApp oficial.
       </div>
     </div>
@@ -748,7 +822,7 @@
     }
 
     function esNoComida(b) {
-      return /inmueble|renta|salón|salon|servicio|clínica|clinica|sanatorio|farmacia|oficio|taller|salud|gym|gimnasio|estética|estetica|barber|maquillaje|accesorio|veterinari|forrajer|mascota/i.test(b.categoria);
+      return /inmueble|renta|salón|salon|evento|feria|fiesta|ropa|boutique|zapater|calzado|servicio|clínica|clinica|sanatorio|consultorio|terapia|fisioterap|farmacia|oficio|taller|salud|gym|gimnasio|deporte|cancha|estética|estetica|barber|maquillaje|accesorio|veterinari|forrajer|mascota|tienda|abarrote|agua|gas|purificador|mandad|transport|taxi|auto|refaccion|tlapaler|ferreter|tic|cómputo|computo|papeler|regalo|flor|clase|curso|escuela|entretenimiento/i.test(b.categoria);
     }
 
     function esAbierto(b) {
@@ -1132,6 +1206,16 @@
       `;
     }
 
+    function animarToto() {
+      const avatar = document.getElementById("totoAvatar");
+      if (!avatar) return;
+      avatar.classList.remove("excited");
+      void avatar.offsetWidth;
+      avatar.classList.add("excited");
+      clearTimeout(window._totoAnimTimer);
+      window._totoAnimTimer = setTimeout(() => avatar.classList.remove("excited"), 800);
+    }
+
     function responderChat(preguntaUsuario, textoBot, negociosEncontrados = [], extraHTML = "") {
       const log = document.getElementById("chatLog");
       const scroll = document.getElementById("chatScroll");
@@ -1143,6 +1227,7 @@
           ${extraHTML}
         </div>
       `;
+      animarToto();
       document.getElementById("chatResetBtn").style.display = "inline-block";
       document.getElementById("chatInput").placeholder = "Escribe otra pregunta...";
       setTimeout(() => { scroll.scrollTop = scroll.scrollHeight; }, 40);
@@ -1153,6 +1238,15 @@
       document.getElementById("chatScroll").scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("chatResetBtn").style.display = "none";
       document.getElementById("chatInput").placeholder = "Pregúntale a Toto...";
+      animarToto();
+    };
+
+    /* Botón Ver más / Ver menos categorías */
+    document.getElementById("toggleCatsBtn").onclick = () => {
+      const grid = document.getElementById("quickQs");
+      const btn = document.getElementById("toggleCatsBtn");
+      const abierto = grid.classList.toggle("expanded");
+      btn.textContent = abierto ? "Ver menos categorías ▴" : "Ver más categorías ▾";
     };
 
     /* ============================================================
@@ -1188,23 +1282,51 @@
           "gordita","gorditas","sope","sopes","pozole","caldo","jugo","jugos","licuado","dulce","dulces","mariscos"
         ]
       },
-      salud: {
-        nombre: "salud y farmacias",
-        regexNegocio: /farmacia|clínica|clinica|sanatorio|salud|médic|medic|dentista|laboratorio|consultorio|óptica|optica/i,
+      tiendas: {
+        nombre: "tiendas y abarrotes",
+        regexNegocio: /tienda|abarrote|miscel|minisuper|super|verdul|fruter|carnicer|tortiller|poller|cremer/i,
         palabras: [
-          "salud","farmacia","farmacias","medicina","medicinas","medicamento","medicamentos","pastilla","pastillas",
-          "doctor","doctora","medico","medica","clinica","clinicas","sanatorio","hospital","consultorio","consulta",
-          "dentista","odontologo","muela","laboratorio","analisis","inyeccion","dolor","fiebre","gripa","tos","enfermo",
-          "optica","lentes","urgencia","botiquin"
+          "tienda","tiendas","abarrotes","miscelanea","minisuper","super","despensa","verduras","frutas","carniceria",
+          "tortilleria","polleria","refresco","leche","huevo","mandado"
         ]
       },
-      belleza: {
-        nombre: "belleza, accesorios y gym",
-        regexNegocio: /estética|estetica|barber|uñas|unas|maquillaje|accesorio|gym|gimnasio|spa|belleza|salón de belleza/i,
+      agua_gas: {
+        nombre: "agua y gas",
+        regexNegocio: /agua|purificador|garraf|gas\b|gas lp|pipa/i,
         palabras: [
-          "belleza","estetica","esteticas","barber","barberia","peluqueria","corte","cabello","pelo","barba",
-          "unas","manicure","pedicure","pestanas","cejas","maquillaje","cosmeticos","accesorios","bolsas","joyeria",
-          "gym","gimnasio","ejercicio","entrenar","pesas","spa","masaje","tinte","peinado"
+          "agua","purificadora","purificadoras","garrafon","garrafones","gas","gas lp","tanque","cilindro","pipa","estacionario"
+        ]
+      },
+      farmacias: {
+        nombre: "farmacias",
+        regexNegocio: /farmacia|botica|medicamento|medicina/i,
+        palabras: [
+          "farmacia","farmacias","botica","medicina","medicinas","medicamento","medicamentos","pastilla","pastillas",
+          "jarabe","antibiotico","botiquin","receta"
+        ]
+      },
+      salud: {
+        nombre: "consultorios y salud",
+        regexNegocio: /clínica|clinica|sanatorio|consultorio|\bmédic[oa]s?\b|\bmedic[oa]s?\b|doctor|dentista|odont|laboratorio|óptica|optica|terapia|fisioterap|rehabilit|psicólog|psicolog|nutriólog|nutriolog|salud/i,
+        palabras: [
+          "salud","consultorio","consultorios","consulta","doctor","doctora","medico","medica","clinica","clinicas",
+          "sanatorio","hospital","dentista","odontologo","muela","laboratorio","analisis","inyeccion","dolor","fiebre",
+          "gripa","tos","enfermo","optica","lentes","urgencia","terapia","terapia fisica","fisioterapia","fisioterapeuta",
+          "rehabilitacion","psicologo","nutriologo","pediatra"
+        ]
+      },
+      mandaditos: {
+        nombre: "mandaditos y repartidores",
+        regexNegocio: /mandad|repartidor|mensajer|paqueter|envíos locales|envios locales/i,
+        palabras: [
+          "mandadito","mandaditos","repartidor","repartidores","mensajeria","encargo","encargos","paquete","recoger","llevar"
+        ]
+      },
+      transporte: {
+        nombre: "transporte privado",
+        regexNegocio: /transporte|taxi|chofer|viaje|traslado|uber|didi|flete|mudanza/i,
+        palabras: [
+          "transporte","transporte privado","taxi","taxis","chofer","viaje","viajes","traslado","aeropuerto","flete","mudanza","auto privado"
         ]
       },
       mascotas: {
@@ -1216,23 +1338,130 @@
           "alimento","baño perro","estetica canina","cachorro"
         ]
       },
-      inmuebles: {
-        nombre: "inmuebles y rentas",
-        regexNegocio: /inmueble|renta|salón de fiesta|salon de fiesta|local|casa|depa/i,
+      tlapalerias: {
+        nombre: "tlapalerías y ferreterías",
+        regexNegocio: /tlapaler|ferreter|material|pintura|plomería|electricidad|herramienta/i,
         palabras: [
-          "renta","rentas","rentar","alquilar","alquiler","inmueble","inmuebles","local","locales","casa","casas",
-          "depa","departamento","departamentos","cuarto","cuartos","terreno","salon","salones","fiesta","fiestas",
-          "evento","eventos","bodega","espacio"
+          "tlapaleria","tlapalerias","ferreteria","ferreterias","tornillo","tornillos","clavos","pintura","cemento",
+          "tubo","manguera","herramienta","herramientas","materiales","focos","cable"
+        ]
+      },
+      oficios: {
+        nombre: "oficios",
+        regexNegocio: /oficio|plomer|electric|carpinter|herrer|cerrajer|albañil|albanil|pintor|tapicer|soldador|vidrier/i,
+        palabras: [
+          "oficio","oficios","plomero","plomeria","electricista","carpintero","carpinteria","herrero","herreria",
+          "cerrajero","cerrajeria","pintor","albanil","tapiceria","soldador","vidriero","impermeabilizacion"
         ]
       },
       servicios: {
-        nombre: "servicios y oficios",
-        regexNegocio: /servicio|oficio|taller|papeler|3d|láser|laser|plomer|electric|carpinter|herrer|cerrajer|mecánic|mecanic|imprenta/i,
+        nombre: "servicios",
+        regexNegocio: /servicio|3d|láser|laser|imprenta|lavander|tintorer|fotograf|notar|contad|abogad|gestor/i,
         palabras: [
-          "servicio","servicios","oficio","oficios","taller","talleres","plomero","plomeria","electricista","carpintero",
-          "herrero","cerrajero","mecanico","vulcanizadora","llanta","papeleria","copias","impresion","3d","laser",
-          "grabado","personalizado","regalo","regalos","reparacion","celular","celulares","computadora","internet",
-          "lavanderia","tintoreria","flete","mudanza","pintor","albanil"
+          "servicio","servicios","3d","laser","grabado","personalizado","lavanderia","tintoreria","imprenta",
+          "fotografia","contador","abogado","tramite","gestoria"
+        ]
+      },
+      autos: {
+        nombre: "autos y talleres",
+        regexNegocio: /auto|taller|mecánic|mecanic|vulcaniz|autolavado|lavado de autos|hojalater|eléctrico automotriz|llanta/i,
+        palabras: [
+          "auto","autos","carro","coche","taller","talleres","mecanico","mecanica","vulcanizadora","llanta","llantas",
+          "autolavado","lavado","afinacion","frenos","hojalateria","bateria","ponchadura"
+        ]
+      },
+      refaccionarias: {
+        nombre: "refaccionarias",
+        regexNegocio: /refaccion|autoparte|aceite|filtro|balata|moto/i,
+        palabras: [
+          "refaccionaria","refaccionarias","refacciones","autopartes","balatas","aceite","filtro","bujias","piezas","moto","motocicleta"
+        ]
+      },
+      tics: {
+        nombre: "servicios TIC’s y tecnología",
+        regexNegocio: /tic|tecnolog|cómputo|computo|computadora|celular|reparación de cel|internet|ciber|soporte técnico|redes|cámaras/i,
+        palabras: [
+          "tic","tics","servicios tics","tecnologia","computadora","computadoras","laptop","pc","celular","celulares",
+          "telefono","pantalla","soporte","internet","wifi","redes","camaras","cctv","ciber","impresora","software"
+        ]
+      },
+      papelerias: {
+        nombre: "papelerías",
+        regexNegocio: /papeler|copias|impresi|engargol|útiles|utiles|mercería/i,
+        palabras: [
+          "papeleria","papelerias","copias","impresiones","imprimir","utiles","escolares","cuaderno","pluma",
+          "engargolado","enmicado","cartulina","hojas","escuela"
+        ]
+      },
+      ropa: {
+        nombre: "ropa y calzado",
+        regexNegocio: /ropa|boutique|zapater|calzado|moda|vestido|tenis|uniforme/i,
+        palabras: [
+          "ropa","boutique","vestido","vestidos","playera","playeras","pantalon","pantalones","blusa","blusas",
+          "chamarra","sudadera","zapateria","zapatos","calzado","tenis","moda","tienda de ropa","uniformes"
+        ]
+      },
+      belleza: {
+        nombre: "belleza y gym",
+        regexNegocio: /estética|estetica|barber|uñas|unas|maquillaje|accesorio|gym|gimnasio|spa|belleza|salón de belleza/i,
+        palabras: [
+          "belleza","estetica","esteticas","barber","barberia","peluqueria","corte","cabello","pelo","barba",
+          "unas","manicure","pedicure","pestanas","cejas","maquillaje","cosmeticos","accesorios","bolsas","joyeria",
+          "gym","gimnasio","ejercicio","entrenar","pesas","spa","masaje","tinte","peinado"
+        ]
+      },
+      deportes: {
+        nombre: "deportes",
+        regexNegocio: /deporte|deportiv|cancha|fútbol|futbol|básquet|basquet|vóley|voley|natación|natacion|box|karate|taekwondo|ciclismo|bicicleta|balón|balon/i,
+        palabras: [
+          "deporte","deportes","deportivo","deportivos","cancha","canchas","futbol","basquet","basquetbol","voleibol",
+          "natacion","alberca","box","boxeo","karate","taekwondo","ciclismo","bicicleta","balon","balones","liga","torneo deportivo"
+        ]
+      },
+      regalos: {
+        nombre: "regalos y florerías",
+        regexNegocio: /regalo|florer|flores|detalle|peluche|globo|novedad|personaliz/i,
+        palabras: [
+          "regalo","regalos","floreria","florerias","flores","ramo","detalles","peluche","globos","sorpresa",
+          "desayuno sorpresa","novedades","recuerdo","recuerdos"
+        ]
+      },
+      clases: {
+        nombre: "clases y cursos",
+        regexNegocio: /clase|curso|escuela|academia|regulariz|inglés|ingles|danza|música|musica|taller infantil/i,
+        palabras: [
+          "clase","clases","curso","cursos","escuela","academia","regularizacion","ingles","danza","baile",
+          "musica","guitarra","maestro","asesoria"
+        ]
+      },
+      inmuebles: {
+        nombre: "inmuebles y rentas",
+        regexNegocio: /inmueble|renta|local|casa|depa|cuarto|terreno|bodega/i,
+        palabras: [
+          "renta","rentas","rentar","alquilar","alquiler","inmueble","inmuebles","local","locales","casa","casas",
+          "depa","departamento","departamentos","cuarto","cuartos","terreno","bodega","espacio"
+        ]
+      },
+      salones: {
+        nombre: "salones para fiestas",
+        regexNegocio: /salón|salon|jardín de fiestas|jardin de fiestas|quinta|salón de eventos|salon de eventos/i,
+        palabras: [
+          "salon","salones","salon de fiestas","salones de fiestas","salon para fiestas","salones para fiestas",
+          "jardin de fiestas","quinta","boda","xv anos","bautizo","cumpleanos","fiestas"
+        ]
+      },
+      entretenimiento: {
+        nombre: "entretenimiento",
+        regexNegocio: /entretenimiento|videojuego|billar|cine|karaoke|bar|juegos|recreativ|parque/i,
+        palabras: [
+          "entretenimiento","diversion","videojuegos","xbox","playstation","billar","karaoke","juegos","recreativo","salir"
+        ]
+      },
+      eventos: {
+        nombre: "eventos en la zona",
+        regexNegocio: /evento|feria|baile|concierto|bazar|expo|kerm|torneo|cultural/i,
+        palabras: [
+          "evento","eventos","feria","baile","concierto","bazar","expo","kermes","torneo","fiesta patronal","festival","show"
         ]
       }
     };
@@ -1418,46 +1647,19 @@
             env.length ? "Estos negocios cuentan con <b>envío a domicilio</b>:" : "Por ahora ninguno tiene envío activo.",
             env
           );
-        } else if (q === "antojo") {
-          const comida = filtrarPorGiro("comida");
-          responderChat(btn.textContent, "Para matar el hambre o el antojo te recomiendo:", comida);
-        } else if (q === "salud") {
-          const salud = filtrarPorGiro("salud");
+        } else {
+          const claveGiro = q === "antojo" ? "comida" : q;
+          const info = GIROS_TOTO[claveGiro];
+          if (!info) return;
+          const resultados = filtrarPorGiro(claveGiro);
           responderChat(
             btn.textContent,
-            salud.length ? "Estas son las opciones de <b>salud y farmacias</b> en la zona:" : "Aún no hay clínicas o farmacias registradas.",
-            salud
+            resultados.length
+              ? `Esto es lo que tengo en <b>${info.nombre}</b>:`
+              : `Aún no hay registros en <b>${info.nombre}</b>. ¡Pronto los sumamos!`,
+            resultados,
+            resultados.length ? "" : botonRecomendarWA(info.nombre)
           );
-        } else if (q === "belleza") {
-          const belleza = filtrarPorGiro("belleza");
-          responderChat(
-            btn.textContent,
-            belleza.length ? "Aquí tienes las opciones de <b>belleza, accesorios y gym</b>:" : "Pronto sumaremos estéticas, tiendas de accesorios y gimnasios aquí.",
-            belleza
-          );
-        } else if (q === "mascotas") {
-          const mascotas = filtrarPorGiro("mascotas");
-          responderChat(
-            btn.textContent,
-            mascotas.length ? "Todo para tus <b>mascotas</b> (veterinarias y forrajerías):" : "Aún no hay veterinarias o forrajerías registradas, ¡pronto las sumamos!",
-            mascotas
-          );
-        } else if (q === "inmuebles") {
-          const rentas = filtrarPorGiro("inmuebles");
-          responderChat(
-            btn.textContent,
-            rentas.length ? "Estos son los <b>inmuebles y espacios en renta</b> disponibles:" : "Por ahora no hay inmuebles publicados.",
-            rentas
-          );
-        } else if (q === "servicios") {
-          const servs = filtrarPorGiro("servicios");
-          responderChat(
-            btn.textContent,
-            servs.length ? "Estos son los <b>servicios y oficios</b> registrados en la zona:" : "Aún no hay servicios registrados.",
-            servs
-          );
-        } else if (q === "todos") {
-          responderChat(btn.textContent, `Aquí tienes los <b>${NEGOCIOS.length} registros</b> activos en Totolcingo y alrededores:`, NEGOCIOS);
         }
       };
     });
