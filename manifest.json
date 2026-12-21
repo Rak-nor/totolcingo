@@ -1,7 +1,7 @@
 {
-  "name": "Totolcingo.mx — Tu Guía Local",
-  "short_name": "Totolcingo",
-  "description": "Directorio y guía local de San Miguel Totolcingo con Toto.",
+  "name": "Toto — Tu guía local",
+  "short_name": "Toto",
+  "description": "Pregúntale a Toto: negocios, comida, servicios y rentas en San Miguel Totolcingo.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
