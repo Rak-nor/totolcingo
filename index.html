@@ -181,6 +181,38 @@
       margin-bottom: 3px;
     }
 
+    /* Etiquetas de métodos de pago */
+    .pagos-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .pagos-wrap.compact {
+      margin-top: 2px;
+      gap: 4px;
+    }
+    .badge-pago {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      line-height: 1.1;
+    }
+    .pagos-wrap.compact .badge-pago {
+      font-size: 10.5px;
+      padding: 3px 7px;
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #e2e8f0;
+    }
+
     .carousel-wrap {
       position: fixed; left: 0; right: 0;
       bottom: calc(env(safe-area-inset-bottom) + 68px);
@@ -713,7 +745,7 @@
       <ul class="check-list">
         <li>✅ Hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
-        <li>✅ Horario de atención y si tienes envío a domicilio</li>
+        <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
         <li>✅ Ubicación exacta en el mapa y WhatsApp de contacto</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
@@ -771,6 +803,7 @@
         fotos: [],
         vencimiento: "",
         destacado: false,
+        pagos: [],
         _rand: Math.random()
       },
       {
@@ -793,6 +826,7 @@
         fotos: [],
         vencimiento: "",
         destacado: false,
+        pagos: [],
         _rand: Math.random()
       }
     ];
@@ -820,6 +854,25 @@
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    function renderPagos(pagos = [], compact = false) {
+      if (!pagos || !pagos.length) return "";
+      const iconos = {
+        efectivo: "💵 Efectivo",
+        transferencia: "🏦 Transferencia",
+        tarjeta: "💳 Tarjeta"
+      };
+      const chips = pagos.map(p => {
+        const clave = normalizarTexto(p);
+        const label = iconos[clave] || escapeHTML(p);
+        return `<span class="badge-pago">${label}</span>`;
+      }).join("");
+      return `<div class="pagos-wrap ${compact ? "compact" : ""}">${chips}</div>`;
+    }
+
+    function tienePago(b, tipo) {
+      return (b.pagos || []).some(p => normalizarTexto(p).includes(tipo));
     }
 
     function esNoComida(b) {
@@ -915,6 +968,10 @@
           const destIdx = idx("destacado");
           const destacado = destIdx >= 0 && ["SI", "SÍ", "TRUE"].includes((r[destIdx] || "").trim().toUpperCase());
 
+          const pagosIdx = idx("pagos");
+          const pagosRaw = pagosIdx >= 0 ? (r[pagosIdx] || "") : "";
+          const pagos = pagosRaw.split(/[;,]/).map(p => p.trim()).filter(Boolean);
+
           return {
             id: r[idx("id")] || r[idx("nombre")].toLowerCase().replace(/\s+/g, "-"),
             nombre: r[idx("nombre")] || "Negocio local",
@@ -933,6 +990,7 @@
             fotos,
             vencimiento,
             destacado,
+            pagos,
             _rand: Math.random()
           };
         }).filter(Boolean);
@@ -1011,7 +1069,7 @@
           b.categoria === filtroActual;
         const q = normalizarTexto(busquedaActual);
         const textoNegocio = normalizarTexto(
-          `${b.nombre} ${b.categoria} ${b.descripcion} ${b.menu.map(m => m.item).join(" ")}`
+          `${b.nombre} ${b.categoria} ${b.descripcion} ${b.menu.map(m => m.item).join(" ")} ${(b.pagos || []).join(" ")}`
         );
         const matchQ = !q || textoNegocio.includes(q);
         return matchCat && matchQ;
@@ -1063,6 +1121,7 @@
                 </p>
               </div>
             </div>
+            ${renderPagos(b.pagos, true)}
             <div class="card-actions">
               <button class="btn-sm btn-wa" onclick="event.stopPropagation(); pedirWA('${b.id}')">💬 WhatsApp</button>
               <button class="btn-sm btn-info" onclick="event.stopPropagation(); abrirDetalle('${b.id}')">${labelInfo}</button>
@@ -1160,6 +1219,7 @@
         ${galeriaHTML}
         <p style="font-size:13.5px;color:#334155;margin:12px 0 8px;">${b.descripcion}</p>
         <p style="font-size:12.5px;color:var(--muted);margin:0;">🕒 ${b.horarioTexto} · 📍 ${b.direccion}</p>
+        ${renderPagos(b.pagos)}
         ${b.menu.length ? `
           <h4 style="margin:14px 0 6px;font-size:13px;text-transform:uppercase;color:var(--muted);">${tituloSeccion}</h4>
           <ul class="menu-list">
@@ -1195,6 +1255,7 @@
                     </div>
                   </div>
                 </div>
+                ${renderPagos(b.pagos, true)}
                 <div class="chat-biz-btns">
                   <button class="c-btn c-btn-map" onclick="irAlMapaDesdeChat('${b.id}')">📍 Ver en mapa</button>
                   <button class="c-btn c-btn-menu" onclick="abrirDetalle('${b.id}')">${labelBtn}</button>
@@ -1260,14 +1321,18 @@
       "como","toto","hola","buenas","buenos","dias","tardes","noches","favor","porfa","porfis",
       "oiga","oye","disculpa","saber","ver","ir","a","al","y","o","mi","mis","tu","su","estoy",
       "esta","estan","tienen","tiene","venden","vende","hacer","comprar","pedir","tomar","encontrar",
-      "recomiendas","recomienda","pasame","dime","sabes","si","deja","quien","quienes","algo"
+      "recomiendas","recomienda","pasame","dime","sabes","si","deja","quien","quienes","algo",
+      "acepta","aceptan","acepten","recibe","reciben","pagar","pago","pagos","metodo","metodos","negocio","negocios"
     ]);
 
     const PALABRAS_INTENCION = new Set([
       "abierto","abiertos","abierta","abiertas","ahorita","ahora","todavia","disponible","disponibles",
       "envio","domicilio","traigan","llevan","lleven","reparto","delivery",
       "comer","cenar","desayunar","almorzar","hambre","antojo","antojos","comida",
-      "rentar","alquilar","renta","rentas"
+      "rentar","alquilar","renta","rentas",
+      "tarjeta","tarjetas","credito","debito","terminal","tdc","tdd",
+      "transferencia","transferencias","spei","deposito","clabe",
+      "efectivo","cash"
     ]);
 
     const GIROS_TOTO = {
@@ -1541,7 +1606,7 @@
       if (/\b(quien eres|que eres|que haces|como funcionas|ayuda)\b/.test(norm)) {
         responderChat(
           q,
-          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo y alrededores. Escríbeme lo que buscas (ej. <i>alitas, helados, farmacia abierta, renta de local, grabado láser</i>) o toca cualquiera de los botones de arriba."
+          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo y alrededores. Escríbeme lo que buscas (ej. <i>alitas, helados, farmacia abierta, negocios con tarjeta, renta de local</i>) o toca cualquiera de los botones de arriba."
         );
         return;
       }
@@ -1557,21 +1622,32 @@
 
       const quiereAbierto = /\b(abierto|abiertos|abierta|abiertas|ahorita|ahora|todavia|disponible|disponibles)\b/.test(norm);
       const quiereEnvio = /\b(envio|domicilio|traigan|llevan|lleven|reparto|delivery)\b/.test(norm);
+      const quiereTarjeta = /\b(tarjeta|tarjetas|credito|debito|terminal|tdc|tdd)\b/.test(norm);
+      const quiereTransferencia = /\b(transferencia|transferencias|spei|deposito|clabe)\b/.test(norm);
+      const quiereEfectivo = /\b(efectivo|cash)\b/.test(norm);
+
+      const filtroPago = quiereTarjeta ? "tarjeta" : quiereTransferencia ? "transferencia" : quiereEfectivo ? "efectivo" : null;
       const giro = detectarGiro(norm, tokens);
 
       const keywords = tokens.filter(t => t.length >= 2 && !STOPWORDS_TOTO.has(t) && !PALABRAS_INTENCION.has(t));
+
+      const etiquetasFiltro = [];
+      if (quiereAbierto) etiquetasFiltro.push("abiertos ahora");
+      if (quiereEnvio) etiquetasFiltro.push("con envío a domicilio");
+      if (filtroPago) etiquetasFiltro.push(`que aceptan ${filtroPago}`);
+      const textoFiltros = etiquetasFiltro.join(" y ");
 
       if (keywords.length === 0 && !giro) {
         let base = [...NEGOCIOS];
         if (quiereEnvio) base = base.filter(b => b.envio);
         if (quiereAbierto) base = base.filter(esAbierto);
+        if (filtroPago) base = base.filter(b => tienePago(b, filtroPago));
 
-        if (quiereAbierto || quiereEnvio) {
-          const etiqueta = quiereAbierto && quiereEnvio ? "abiertos con envío a domicilio" : quiereEnvio ? "con envío a domicilio" : "disponibles ahora mismo";
+        if (quiereAbierto || quiereEnvio || filtroPago) {
           if (base.length) {
-            responderChat(q, `Ahorita tengo <b>${base.length} ${base.length === 1 ? "opción" : "opciones"}</b> ${etiqueta}:`, base);
+            responderChat(q, `Ahorita tengo <b>${base.length} ${base.length === 1 ? "opción" : "opciones"}</b> ${textoFiltros}:`, base);
           } else {
-            responderChat(q, `Por el momento no hay locales ${etiqueta} en Totolcingo.`);
+            responderChat(q, `Por el momento no hay locales ${textoFiltros} registrados en Totolcingo.`);
           }
           return;
         }
@@ -1581,7 +1657,7 @@
       if (keywords.length > 0) {
         directMatches = NEGOCIOS.filter(b => {
           const textoNegocio = normalizarTexto(
-            `${b.nombre} ${b.categoria} ${b.descripcion} ${b.menu.map(m => m.item).join(" ")}`
+            `${b.nombre} ${b.categoria} ${b.descripcion} ${b.menu.map(m => m.item).join(" ")} ${(b.pagos || []).join(" ")}`
           );
           return keywords.some(kw => coincidePalabra(textoNegocio, kw));
         });
@@ -1598,20 +1674,18 @@
         let filtrados = [...candidatos];
         if (quiereEnvio) filtrados = filtrados.filter(b => b.envio);
         if (quiereAbierto) filtrados = filtrados.filter(esAbierto);
+        if (filtroPago) filtrados = filtrados.filter(b => tienePago(b, filtroPago));
 
         if (filtrados.length > 0) {
           const intro = usadoPorGiro
-            ? `Esto es lo que tengo en <b>${GIROS_TOTO[giro].nombre}</b>:`
+            ? `Esto es lo que tengo en <b>${GIROS_TOTO[giro].nombre}</b>${textoFiltros ? ` (${textoFiltros})` : ""}:`
             : `Encontré esto para ti:`;
           responderChat(q, intro, filtrados);
           return;
         } else {
-          const motivo = quiereEnvio && quiereAbierto
-            ? "abiertos con envío en este momento"
-            : quiereEnvio ? "con envío a domicilio" : "abiertos a esta hora";
           responderChat(
             q,
-            `Sí encontré opciones relacionadas, pero ninguna aparece ${motivo}. Te las muestro para que revises su horario o mandes WhatsApp:`,
+            `Sí encontré opciones relacionadas, pero ninguna aparece ${textoFiltros}. Te las muestro para que revises sus detalles o mandes WhatsApp:`,
             candidatos
           );
           return;
@@ -1723,6 +1797,7 @@
             </div>
             <button class="btn-sm btn-wa" style="flex:none;padding:8px 12px;" onclick="event.stopPropagation(); pedirWA('${b.id}')">WhatsApp</button>
           </div>
+          ${renderPagos(b.pagos, true)}
         </div>
       `).join("");
     }
