@@ -1034,6 +1034,8 @@
       cont.innerHTML = `
         <button class="chip ${filtroActual === "Todos" ? "active" : ""}" data-filter="Todos">Todos</button>
         <button class="chip ${filtroActual === "Abierto" ? "active" : ""}" data-filter="Abierto">🟢 Abierto ahora</button>
+        <button class="chip ${filtroActual === "Tarjeta" ? "active" : ""}" data-filter="Tarjeta">💳 Tarjeta</button>
+        <button class="chip ${filtroActual === "Transferencia" ? "active" : ""}" data-filter="Transferencia">🏦 Transferencia</button>
         ${categoriasUnicas.map(cat => `
           <button class="chip ${filtroActual === cat ? "active" : ""}" data-filter="${cat}">
             ${emojiPorCat[cat]} ${cat}
@@ -1066,6 +1068,8 @@
         const matchCat =
           filtroActual === "Todos" ? true :
           filtroActual === "Abierto" ? esAbierto(b) :
+          filtroActual === "Tarjeta" ? tienePago(b, "tarjeta") :
+          filtroActual === "Transferencia" ? tienePago(b, "transferencia") :
           b.categoria === filtroActual;
         const q = normalizarTexto(busquedaActual);
         const textoNegocio = normalizarTexto(
