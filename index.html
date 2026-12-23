@@ -255,6 +255,40 @@
     .ctrl-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
     .ctrl-btn.gps-active { background: #2563eb; color: var(--white); border-color: #2563eb; }
 
+    /* Tarjeta simulada en el mapa para ARMIR (desaparece progresivamente al hacer zoom) */
+    .zone-card-marker {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--white);
+      border: 1.5px solid #16a34a;
+      border-radius: 16px;
+      padding: 9px 13px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      max-width: 255px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .zone-card-marker:active { transform: scale(0.96); }
+    .zone-card-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      display: grid; place-items: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .zone-card-title {
+      font-size: 12.5px; font-weight: 800; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .zone-card-sub {
+      font-size: 10.5px; color: #bbf7d0; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
     .biz-pin-wrap { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
     .biz-pin-label {
       display: none;
@@ -301,6 +335,10 @@
     }
     .dist-pill {
       color: #2563eb;
+      font-weight: 700;
+    }
+    .zone-pill {
+      color: #0d9488;
       font-weight: 700;
     }
 
@@ -554,6 +592,7 @@
       color: var(--white); flex-shrink: 0;
     }
     .chat-biz-btns { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 6px; }
+    .chat-biz-btns.no-map { grid-template-columns: 1fr 1fr; }
     .c-btn {
       border: none; border-radius: 9px; padding: 7px 9px;
       font-size: 11.5px; font-weight: 700; cursor: pointer;
@@ -677,6 +716,7 @@
     .btn-wa-solid { background: #16a34a; color: var(--white); grid-column: 1 / -1; }
     .btn-maps { background: #f1f5f9; color: var(--primary); }
     .btn-fav { background: var(--accent-soft); color: #92400e; }
+    .btn-fav.full-span { grid-column: 1 / -1; }
 
     /* Modal Compendio de Preguntas Frecuentes */
     .faq-group-title {
@@ -1059,7 +1099,7 @@
         <li>✅ Hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
         <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
-        <li>✅ Ubicación exacta en el mapa y WhatsApp de contacto</li>
+        <li>✅ Ubicación en el mapa (o zona de atención si no tienes local físico) y WhatsApp</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
          href="https://wa.me/525564022455?text=Hola%20ARMIR,%20vengo%20de%20Toto%20(totolcingo.mx)%20y%20quiero%20registrar%20mi%20negocio,%20servicio,%20renta%20o%20evento"
@@ -1099,27 +1139,28 @@
 
     const RESPALDO_NEGOCIOS = [
       {
-        id: "local-en-renta-totolcingo",
-        nombre: "Local en Renta (4x3 mts)",
-        categoria: "Inmuebles",
-        emoji: "🏠",
-        color: "#0d9488",
-        coords: [-98.9602220, 19.6170464],
-        direccion: "San Miguel Totolcingo",
-        horarioTexto: "Informes 9:00 AM – 8:00 PM",
+        id: "armir-bienes-raices",
+        nombre: "ARMIR · Bienes Raíces",
+        categoria: "Rentas",
+        emoji: "🏢",
+        color: "#0f172a",
+        coords: null,
+        direccion: "Atención en San Miguel Totolcingo y alrededores",
+        horarioTexto: "9:00 AM – 8:00 PM",
         openHour: 9, closeHour: 20,
         envio: false,
         whatsapp: "525564022455",
-        descripcion: "Local comercial en renta en excelente ubicación, medidas de 4x3 metros con baño incluido.",
+        descripcion: "Agencia de intermediación inmobiliaria que conecta oportunidades con personas en compra, venta y renta de propiedades, con un servicio profesional, transparente y cercano. Operadores oficiales de Toto (totolcingo.mx).",
         menu: [
-          { item: "Renta mensual", precio: "$2,500" },
-          { item: "Medidas", precio: "4x3 mts" },
-          { item: "Baño", precio: "Incluido" }
+          { item: "Administración de rentas", precio: "Cotizar" },
+          { item: "Locales y casas en renta", precio: "Disponibles" },
+          { item: "Contratos de arrendamiento", precio: "Cotizar" },
+          { item: "Anuncios en totolcingo.mx", precio: "2 meses gratis" }
         ],
         fotos: [],
         vencimiento: "",
         destacado: false,
-        pagos: [],
+        pagos: ["Transferencia", "Efectivo"],
         _rand: Math.random()
       },
       {
@@ -1156,6 +1197,8 @@
     let markersMap = [];
     let userMarker = null;
     let userCoords = null;
+    let armirZoneMarker = null;
+    let armirZoneEl = null;
 
     function escapeHTML(str) {
       return String(str).replace(/[&<>"']/g, m => ({
@@ -1171,6 +1214,10 @@
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    function tieneUbicacion(b) {
+      return Boolean(b && Array.isArray(b.coords) && b.coords.length === 2 && !isNaN(b.coords[0]) && !isNaN(b.coords[1]));
     }
 
     function crearCirculoGeoJSON(centro, radioKm = 3, pasos = 72) {
@@ -1192,7 +1239,7 @@
     }
 
     function distanciaMetros(coordsA, coordsB) {
-      if (!coordsA || !coordsB) return Infinity;
+      if (!Array.isArray(coordsA) || !Array.isArray(coordsB) || coordsA.length < 2 || coordsB.length < 2) return Infinity;
       const R = 6371000;
       const toRad = d => (d * Math.PI) / 180;
       const dLat = toRad(coordsB[1] - coordsA[1]);
@@ -1209,10 +1256,67 @@
       return `a ${(metros / 1000).toFixed(1)} km`;
     }
 
-    function textoDistanciaHTML(b) {
+    function textoUbicacionMetaHTML(b) {
+      if (!tieneUbicacion(b)) {
+        return ` · <span class="zone-pill">🌐 En la zona</span>`;
+      }
       if (!userCoords) return "";
       const dist = formatearDistancia(distanciaMetros(userCoords, b.coords));
       return dist ? ` · <span class="dist-pill">📍 ${dist}</span>` : "";
+    }
+
+    function actualizarVisibilidadTarjetaZona() {
+      if (!armirZoneEl) return;
+      const z = map.getZoom();
+      const fadeStart = 12.3;
+      const fadeEnd = 13.6;
+      let opacity = 1;
+      if (z >= fadeEnd) {
+        opacity = 0;
+      } else if (z > fadeStart) {
+        opacity = 1 - (z - fadeStart) / (fadeEnd - fadeStart);
+      }
+      armirZoneEl.style.opacity = opacity.toFixed(2);
+      armirZoneEl.style.visibility = opacity <= 0.02 ? "hidden" : "visible";
+      armirZoneEl.style.pointerEvents = opacity < 0.1 ? "none" : "auto";
+    }
+
+    function renderTarjetaZonaArmir(lista) {
+      if (armirZoneMarker) {
+        armirZoneMarker.remove();
+        armirZoneMarker = null;
+        armirZoneEl = null;
+      }
+      const armir = lista.find(n => n.id === "armir-bienes-raices" || /armir/i.test(n.nombre));
+      if (!armir || tieneUbicacion(armir)) return;
+
+      // Contenedor raíz para MapLibre (evita que sobrescriba nuestra opacidad)
+      const wrapper = document.createElement("div");
+
+      // Tarjeta interna donde sí controlamos el desvanecimiento
+      const card = document.createElement("div");
+      card.className = "zone-card-marker";
+      card.innerHTML = `
+        <div class="zone-card-icon">${armir.emoji || "🏢"}</div>
+        <div style="min-width:0;">
+          <div class="zone-card-title">${escapeHTML(armir.nombre)}</div>
+          <div class="zone-card-sub">🌐 Cobertura en la zona · 3 km</div>
+        </div>
+      `;
+      card.onclick = () => {
+        seleccionadoId = armir.id;
+        renderTodo();
+        abrirDetalle(armir.id);
+      };
+
+      wrapper.appendChild(card);
+      armirZoneEl = card;
+
+      armirZoneMarker = new maplibregl.Marker({ element: wrapper, anchor: "bottom", offset: [0, -34] })
+        .setLngLat(CENTRO_TOTOLCINGO)
+        .addTo(map);
+
+      actualizarVisibilidadTarjetaZona();
     }
 
     function solicitarUbicacion(onSuccess, onError) {
@@ -1274,7 +1378,15 @@
 
     function ordenarPorDistancia(lista) {
       if (!userCoords) return ordenarNegocios(lista);
-      return [...lista].sort((a, b) => distanciaMetros(userCoords, a.coords) - distanciaMetros(userCoords, b.coords));
+      return [...lista].sort((a, b) => {
+        const dA = tieneUbicacion(a) ? distanciaMetros(userCoords, a.coords) : Infinity;
+        const dB = tieneUbicacion(b) ? distanciaMetros(userCoords, b.coords) : Infinity;
+        if (dA !== dB) return dA - dB;
+        const aDest = a.destacado ? 1 : 0;
+        const bDest = b.destacado ? 1 : 0;
+        if (aDest !== bDest) return bDest - aDest;
+        return (a._rand || 0) - (b._rand || 0);
+      });
     }
 
     // Orden justo: 1) Destacados, 2) Abiertos ahora, 3) Rotación aleatoria en cada visita
@@ -1340,9 +1452,12 @@
           const activoVal = (r[idx("activo")] || "").trim().toUpperCase();
           if (activoVal !== "SI" && activoVal !== "SÍ" && activoVal !== "TRUE") return null;
 
+          const nombreVal = (r[idx("nombre")] || "").trim();
+          if (!nombreVal) return null;
+
           const lat = normalizarCoord(r[idx("latitud")], 90);
           const lng = normalizarCoord(r[idx("longitud")], 180);
-          if (isNaN(lat) || isNaN(lng)) return null;
+          const coords = (!isNaN(lat) && !isNaN(lng)) ? [lng, lat] : null;
 
           const menuRaw = r[idx("menu")] || "";
           const menu = menuRaw.split(";").map(p => p.trim()).filter(Boolean).map(p => {
@@ -1364,14 +1479,16 @@
           const pagosRaw = pagosIdx >= 0 ? (r[pagosIdx] || "") : "";
           const pagos = pagosRaw.split(/[;,]/).map(p => p.trim()).filter(Boolean);
 
+          const dirDefault = coords ? "San Miguel Totolcingo" : "Atención en San Miguel Totolcingo y alrededores";
+
           return {
-            id: r[idx("id")] || r[idx("nombre")].toLowerCase().replace(/\s+/g, "-"),
-            nombre: r[idx("nombre")] || "Negocio local",
+            id: r[idx("id")] || nombreVal.toLowerCase().replace(/\s+/g, "-"),
+            nombre: nombreVal,
             categoria: r[idx("categoria")] || "Local",
             emoji: r[idx("emoji")] || "📍",
             color: r[idx("color")] || "#0f172a",
-            coords: [lng, lat],
-            direccion: r[idx("direccion")] || "San Miguel Totolcingo",
+            coords,
+            direccion: r[idx("direccion")] || dirDefault,
             horarioTexto: r[idx("horario_texto")] || "Horario por confirmar",
             openHour: parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8,
             closeHour: parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21,
@@ -1447,8 +1564,11 @@
       antialias: true
     });
 
+    map.on("zoom", actualizarVisibilidadTarjetaZona);
+    map.on("move", actualizarVisibilidadTarjetaZona);
+
     map.on("load", async () => {
-      // Círculo sutil de cobertura (3 km a la redonda)
+      // Círculo sutil de cobertura en tono verde (3 km a la redonda)
       const radioGeoJSON = crearCirculoGeoJSON(CENTRO_TOTOLCINGO, RADIO_COBERTURA_KM);
       map.addSource("zona-cobertura", { type: "geojson", data: radioGeoJSON });
       map.addLayer({
@@ -1456,8 +1576,8 @@
         type: "fill",
         source: "zona-cobertura",
         paint: {
-          "fill-color": "#d97706",
-          "fill-opacity": 0.06
+          "fill-color": "#16a34a",
+          "fill-opacity": 0.08
         }
       });
       map.addLayer({
@@ -1465,19 +1585,20 @@
         type: "line",
         source: "zona-cobertura",
         paint: {
-          "line-color": "#d97706",
+          "line-color": "#16a34a",
           "line-width": 2,
-          "line-opacity": 0.45,
+          "line-opacity": 0.52,
           "line-dasharray": [4, 3]
         }
       });
 
       await cargarNegociosDesdeSheet();
-      const galeria = NEGOCIOS.find(n => n.id === "codigo-y-maquina" || /código y máquina/i.test(n.nombre));
-      seleccionadoId = galeria ? galeria.id : (NEGOCIOS[0]?.id || "");
+      const armir = NEGOCIOS.find(n => n.id === "armir-bienes-raices" || /armir/i.test(n.nombre));
+      seleccionadoId = armir ? armir.id : (NEGOCIOS[0]?.id || "");
       renderChips();
       renderTodo();
       map.jumpTo({ center: CENTRO_TOTOLCINGO, zoom: ZOOM_INICIAL, pitch: PITCH_INICIAL, bearing: -15 });
+      actualizarVisibilidadTarjetaZona();
     });
 
     function obtenerFiltrados() {
@@ -1508,7 +1629,9 @@
       markersMap.forEach(m => m.remove());
       markersMap = [];
 
+      // Solo dibujar pines en el mapa para negocios con coordenadas reales
       lista.forEach(b => {
+        if (!tieneUbicacion(b)) return;
         const wrap = document.createElement("div");
         wrap.className = `biz-pin-wrap ${b.destacado ? "featured" : ""} ${b.id === seleccionadoId ? "selected" : ""}`;
         wrap.innerHTML = `
@@ -1522,6 +1645,9 @@
             .addTo(map)
         );
       });
+
+      // Tarjeta simulada de ARMIR en la zona verde (se desvanece al hacer zoom)
+      renderTarjetaZonaArmir(lista);
 
       const car = document.getElementById("carousel");
       if (!lista.length) {
@@ -1541,7 +1667,7 @@
                 <h3 class="card-title">${b.nombre}</h3>
                 <p class="card-meta">
                   ${b.categoria} ·
-                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoDistanciaHTML(b)}
+                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoUbicacionMetaHTML(b)}
                 </p>
               </div>
             </div>
@@ -1570,6 +1696,7 @@
       if (tab === "map") {
         setTimeout(() => {
           map.resize();
+          actualizarVisibilidadTarjetaZona();
           const card = document.querySelector(`.biz-card[data-id="${seleccionadoId}"]`);
           if (card) {
             card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -1598,7 +1725,13 @@
       seleccionadoId = id;
       const b = NEGOCIOS.find(n => n.id === id);
       if (!b) return;
-      map.flyTo({ center: b.coords, zoom: 18, pitch: vista3D ? 55 : 0, speed: 1.2 });
+
+      const conPin = tieneUbicacion(b);
+      if (conPin) {
+        map.flyTo({ center: b.coords, zoom: 18, pitch: vista3D ? 55 : 0, speed: 1.2 });
+      } else {
+        map.flyTo({ center: CENTRO_TOTOLCINGO, zoom: ZOOM_INICIAL, pitch: vista3D ? PITCH_INICIAL : 0, bearing: -15 });
+      }
       renderTodo();
 
       const card = document.querySelector(`.biz-card[data-id="${id}"]`);
@@ -1606,7 +1739,7 @@
         card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
 
-      if (abrirSheet) abrirDetalle(id);
+      if (abrirSheet || !conPin) abrirDetalle(id);
     }
 
     function pedirWA(id) {
@@ -1619,9 +1752,11 @@
 
     function abrirDetalle(id) {
       const b = NEGOCIOS.find(n => n.id === id);
+      if (!b) return;
       const abierto = esAbierto(b);
       const esFav = favoritos.includes(b.id);
-      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${b.coords[1]},${b.coords[0]}`;
+      const conPin = tieneUbicacion(b);
+      const mapsUrl = conPin ? `https://www.google.com/maps/dir/?api=1&destination=${b.coords[1]},${b.coords[0]}` : "";
       const tituloSeccion = esNoComida(b) ? "Detalles" : "Destacados";
       const textoBtnWA = esNoComida(b) ? "💬 Pedir informes por WhatsApp" : "💬 Pedir por WhatsApp";
 
@@ -1640,13 +1775,13 @@
             <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
               ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
-              ${b.envio ? " · 🛵 Envío disponible" : ""}${textoDistanciaHTML(b)}
+              ${b.envio ? " · 🛵 Envío disponible" : ""}${textoUbicacionMetaHTML(b)}
             </p>
           </div>
         </div>
         ${galeriaHTML}
         <p style="font-size:13.5px;color:#334155;margin:12px 0 8px;">${b.descripcion}</p>
-        <p style="font-size:12.5px;color:var(--muted);margin:0;">🕒 ${b.horarioTexto} · 📍 ${b.direccion}</p>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">🕒 ${b.horarioTexto} · ${conPin ? "📍" : "🌐"} ${b.direccion}</p>
         ${renderPagos(b.pagos)}
         ${b.menu.length ? `
           <h4 style="margin:14px 0 6px;font-size:13px;text-transform:uppercase;color:var(--muted);">${tituloSeccion}</h4>
@@ -1656,8 +1791,8 @@
         ` : ""}
         <div class="sheet-btns">
           <button class="btn-full btn-wa-solid" onclick="pedirWA('${b.id}')">${textoBtnWA}</button>
-          <a class="btn-full btn-maps" href="${mapsUrl}" target="_blank" rel="noopener">📍 Cómo llegar</a>
-          <button class="btn-full btn-fav" onclick="toggleFav('${b.id}')">${esFav ? "💔 Quitar" : "❤️ Guardar"}</button>
+          ${conPin ? `<a class="btn-full btn-maps" href="${mapsUrl}" target="_blank" rel="noopener">📍 Cómo llegar</a>` : ""}
+          <button class="btn-full btn-fav ${conPin ? "" : "full-span"}" onclick="toggleFav('${b.id}')">${esFav ? "💔 Quitar de Mi Lista" : "❤️ Guardar en Mi Lista"}</button>
         </div>
       `;
       document.getElementById("detailBackdrop").classList.add("open");
@@ -1670,6 +1805,7 @@
         <div class="chat-cards">
           ${ordenada.map(b => {
             const abierto = esAbierto(b);
+            const conPin = tieneUbicacion(b);
             const labelBtn = esNoComida(b) ? "📋 Detalles" : "📋 Menú";
             return `
               <div class="chat-biz-card ${b.destacado ? "featured" : ""}">
@@ -1679,15 +1815,15 @@
                     ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                     <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.nombre}</div>
                     <div style="font-size:11.5px;color:var(--muted);">
-                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoDistanciaHTML(b)}
+                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoUbicacionMetaHTML(b)}
                     </div>
                   </div>
                 </div>
                 ${renderPagos(b.pagos, true)}
-                <div class="chat-biz-btns">
-                  <button class="c-btn c-btn-map" onclick="irAlMapaDesdeChat('${b.id}')">📍 Ver en mapa</button>
+                <div class="chat-biz-btns ${conPin ? "" : "no-map"}">
+                  ${conPin ? `<button class="c-btn c-btn-map" onclick="irAlMapaDesdeChat('${b.id}')">📍 Ver en mapa</button>` : ""}
                   <button class="c-btn c-btn-menu" onclick="abrirDetalle('${b.id}')">${labelBtn}</button>
-                  <button class="c-btn c-btn-wa" onclick="pedirWA('${b.id}')">💬</button>
+                  <button class="c-btn c-btn-wa" onclick="pedirWA('${b.id}')">${conPin ? "💬" : "💬 WhatsApp"}</button>
                 </div>
               </div>
             `;
@@ -1971,10 +2107,10 @@
       },
       inmuebles: {
         nombre: "inmuebles y rentas",
-        regexNegocio: /inmueble|renta|local|casa|depa|cuarto|terreno|bodega/i,
+        regexNegocio: /inmueble|renta|local|casa|depa|cuarto|terreno|bodega|bienes raíces|bienes raices|inmobiliaria/i,
         palabras: [
           "renta","rentas","rentar","alquilar","alquiler","inmueble","inmuebles","local","locales","casa","casas",
-          "depa","departamento","departamentos","cuarto","cuartos","terreno","bodega","espacio"
+          "depa","departamento","departamentos","cuarto","cuartos","terreno","bodega","espacio","inmobiliaria","bienes raices"
         ]
       },
       salones: {
@@ -2107,14 +2243,14 @@
       if (/\b(registrar|registrarme|anunciar|anunciarme|subir mi negocio|publicar|cuanto cuesta|suscripcion|promocionarme|que incluye)\b/.test(norm)) {
         responderChat(
           q,
-          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa, hasta 3 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
+          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa (o ficha de servicio en zona si no tienes local físico), hasta 3 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
           [],
           `<button class="chat-extra-btn" onclick="document.getElementById('registerBackdrop').classList.add('open')">🚀 Ver requisitos y registrar</button>`
         );
         return;
       }
 
-      if (/\b(quien hace|quien respalda|quien opera|armir|quien creo|de quien es)\b/.test(norm)) {
+      if (/\b(quien hace|quien respalda|quien opera|quien creo|de quien es)\b/.test(norm)) {
         responderChat(
           q,
           "<b>Totolcingo.mx (Toto)</b> es un proyecto local operado y respaldado por <b>ARMIR · Agencia de Bienes Raíces</b> aquí en San Miguel Totolcingo, pensado para impulsar el comercio y los servicios de la zona."
@@ -2172,6 +2308,7 @@
       if (negocioMencionado && (preguntaHorario || preguntaUbicacion || preguntaContacto || preguntaEnvio || preguntaPagos || preguntaMenu)) {
         const b = negocioMencionado;
         const abierto = esAbierto(b);
+        const conPin = tieneUbicacion(b);
 
         if (preguntaHorario) {
           responderChat(
@@ -2182,14 +2319,22 @@
           return;
         }
         if (preguntaUbicacion) {
-          const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${b.coords[1]},${b.coords[0]}`;
-          const distTxt = userCoords ? ` (está <b>${formatearDistancia(distanciaMetros(userCoords, b.coords))}</b> de ti)` : "";
-          responderChat(
-            q,
-            `<b>${escapeHTML(b.nombre)}</b> está en <b>${escapeHTML(b.direccion)}</b>${distTxt}.`,
-            [b],
-            `<a class="chat-extra-btn" href="${mapsUrl}" target="_blank" rel="noopener">🧭 Abrir ruta en Google Maps</a>`
-          );
+          if (conPin) {
+            const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${b.coords[1]},${b.coords[0]}`;
+            const distTxt = userCoords ? ` (está <b>${formatearDistancia(distanciaMetros(userCoords, b.coords))}</b> de ti)` : "";
+            responderChat(
+              q,
+              `<b>${escapeHTML(b.nombre)}</b> está en <b>${escapeHTML(b.direccion)}</b>${distTxt}.`,
+              [b],
+              `<a class="chat-extra-btn" href="${mapsUrl}" target="_blank" rel="noopener">🧭 Abrir ruta en Google Maps</a>`
+            );
+          } else {
+            responderChat(
+              q,
+              `<b>${escapeHTML(b.nombre)}</b> no cuenta con local físico fijo; brinda atención en <b>${escapeHTML(b.direccion)}</b>. Puedes contactarles directo por WhatsApp:`,
+              [b]
+            );
+          }
           return;
         }
         if (preguntaContacto) {
@@ -2251,7 +2396,9 @@
           if (quiereEnvio) base = base.filter(b => b.envio);
           if (quiereAbierto) base = base.filter(esAbierto);
           if (filtroPago) base = base.filter(b => tienePago(b, filtroPago));
-          const cercanos = ordenarPorDistancia(base).slice(0, 5);
+          const conPin = base.filter(tieneUbicacion);
+          const pool = conPin.length ? conPin : base;
+          const cercanos = ordenarPorDistancia(pool).slice(0, 5);
           if (cercanos.length) {
             responderChat(q, `Estos son los <b>${cercanos.length} lugares más cercanos a tu ubicación</b>:`, cercanos, "", true);
           } else {
@@ -2452,7 +2599,7 @@
             <div style="flex:1;">
               ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
               <h3 class="card-title">${b.nombre}</h3>
-              <p class="card-meta">${b.horarioTexto}${textoDistanciaHTML(b)}</p>
+              <p class="card-meta">${b.horarioTexto}${textoUbicacionMetaHTML(b)}</p>
             </div>
             <button class="btn-sm btn-wa" style="flex:none;padding:8px 12px;" onclick="event.stopPropagation(); pedirWA('${b.id}')">WhatsApp</button>
           </div>
