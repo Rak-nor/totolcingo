@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Toto — Tu guía local</title>
+
+  <!-- SEO Principal -->
+  <title>Toto — Negocios, comida, servicios y rentas en San Miguel Totolcingo</title>
+  <meta name="description" content="Encuentra comida, farmacias, oficios, servicios, tiendas y rentas en San Miguel Totolcingo, Tepexpan y alrededores. Mapa interactivo con horarios, métodos de pago y WhatsApp directo." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://totolcingo.mx/" />
+
+  <!-- Geolocalización Local (SEO Local) -->
+  <meta name="geo.region" content="MX-MEX" />
+  <meta name="geo.placename" content="San Miguel Totolcingo, Acolman, Estado de México" />
+  <meta name="geo.position" content="19.617458;-98.960214" />
+  <meta name="ICBM" content="19.617458, -98.960214" />
 
   <!-- Modo App (PWA) e ícono de Toto -->
   <link rel="manifest" href="manifest.json" />
@@ -14,14 +25,88 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Toto" />
 
-  <!-- Vista previa para WhatsApp y redes sociales (Open Graph) -->
+  <!-- Vista previa para WhatsApp y redes sociales (Open Graph & Twitter) -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Totolcingo.mx — Toto" />
   <meta property="og:url" content="https://totolcingo.mx/" />
-  <meta property="og:title" content="Toto — Tu guía local" />
-  <meta property="og:description" content="Pregúntale a Toto: encuentra negocios, comida, servicios, rentas y lugares en San Miguel Totolcingo." />
+  <meta property="og:title" content="Toto — Guía local de negocios y servicios en San Miguel Totolcingo" />
+  <meta property="og:description" content="Pregúntale a Toto: encuentra comida, farmacias, oficios, servicios, rentas y negocios en San Miguel Totolcingo, Tepexpan y alrededores." />
   <meta property="og:image" content="https://totolcingo.mx/toto.jpg" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Toto — Tu guía local en San Miguel Totolcingo" />
+  <meta name="twitter:description" content="Mapa interactivo de negocios, comida, servicios y rentas en San Miguel Totolcingo y alrededores con contacto directo por WhatsApp." />
+  <meta name="twitter:image" content="https://totolcingo.mx/toto.jpg" />
+
+  <!-- Datos Estructurados (JSON-LD) para Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://totolcingo.mx/#website",
+        "url": "https://totolcingo.mx/",
+        "name": "Totolcingo.mx — Toto, tu guía local",
+        "alternateName": "Toto Totolcingo",
+        "inLanguage": "es-MX",
+        "description": "Directorio y mapa interactivo de negocios, comida, farmacias, oficios, servicios y rentas en San Miguel Totolcingo y alrededores (radio de 3 km)."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://totolcingo.mx/#organization",
+        "name": "Totolcingo.mx (Operado por ARMIR · Agencia de Bienes Raíces)",
+        "url": "https://totolcingo.mx/",
+        "logo": "https://totolcingo.mx/toto.jpg",
+        "telephone": "+52-55-6402-2455",
+        "areaServed": [
+          { "@type": "Place", "name": "San Miguel Totolcingo, Acolman, Estado de México" },
+          { "@type": "Place", "name": "Tepexpan, Acolman, Estado de México" },
+          { "@type": "Place", "name": "Real del Valle, Acolman, Estado de México" },
+          { "@type": "Place", "name": "Geovillas de Terranova, Acolman, Estado de México" },
+          { "@type": "Place", "name": "Cuanalán, Acolman, Estado de México" }
+        ],
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 19.617458,
+          "longitude": -98.960214
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://totolcingo.mx/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Tiene costo usar Totolcingo.mx (Toto)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para los vecinos usar Toto es 100% gratis. Puedes consultar negocios, horarios, métodos de pago, ubicación en el mapa y escribir directo por WhatsApp sin crear cuenta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué zonas abarca Totolcingo.mx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cubre un radio aproximado de 3 km alrededor de San Miguel Totolcingo, incluyendo zonas de Tepexpan, Real del Valle, Geovillas de Terranova, Cuanalán y alrededores en Acolman, Estado de México."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo puedo registrar mi negocio, oficio o renta en Totolcingo.mx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes registrarte enviando tus datos por WhatsApp al 55 6402 2455. Los primeros 2 meses son gratis y posteriormente el costo es de $150 MXN trimestrales o $500 MXN anuales."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -49,6 +134,19 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--dark);
+    }
+
+    /* Contenido semántico accesible e indexable para buscadores */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .topbar {
@@ -238,33 +336,6 @@
       border-color: #e2e8f0;
     }
 
-    /* Etiqueta de envío / servicio a domicilio debajo de pagos */
-    .domicilio-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .domicilio-wrap.compact {
-      margin-top: 2px;
-    }
-    .badge-domicilio {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid rgba(22, 163, 74, 0.28);
-      line-height: 1.1;
-    }
-    .domicilio-wrap.compact .badge-domicilio {
-      font-size: 10.5px;
-      padding: 3px 8px;
-    }
-
     .carousel-wrap {
       position: fixed; left: 0; right: 0;
       bottom: calc(env(safe-area-inset-bottom) + 74px);
@@ -278,7 +349,7 @@
       background: var(--white); border-radius: var(--radius);
       padding: 12px; box-shadow: var(--shadow);
       border: 2px solid transparent; cursor: pointer;
-      display: flex; flex-direction: column; gap: 7px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .biz-card.featured {
       border-color: #f59e0b;
@@ -470,7 +541,7 @@
     .chat-biz-card {
       background: var(--bg); border: 1px solid #e2e8f0;
       border-radius: 14px; padding: 10px;
-      display: flex; flex-direction: column; gap: 7px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .chat-biz-card.featured {
       border: 1.5px solid #f59e0b;
@@ -542,12 +613,12 @@
     /* Galería de fotos dentro del detalle */
     .photo-gallery {
       display: flex; gap: 8px; overflow-x: auto;
-      margin: 10px 0 4px; padding-bottom: 4px;
+      margin: 12px 0 4px; padding-bottom: 4px;
       scroll-snap-type: x mandatory; scrollbar-width: none;
     }
     .photo-gallery::-webkit-scrollbar { display: none; }
     .photo-gallery img {
-      flex: 0 0 175px; height: 115px;
+      flex: 0 0 185px; height: 130px;
       object-fit: cover; border-radius: 14px;
       scroll-snap-align: start;
       border: 1px solid #e2e8f0; cursor: zoom-in;
@@ -583,23 +654,23 @@
       width: 100%; max-width: 520px;
       background: var(--white);
       border-radius: 24px 24px 0 0;
-      padding: 14px 18px calc(env(safe-area-inset-bottom) + 18px);
-      max-height: 92dvh; overflow-y: auto;
+      padding: 18px 18px calc(env(safe-area-inset-bottom) + 20px);
+      max-height: 84dvh; overflow-y: auto;
       animation: slideUp 0.22s ease-out;
     }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
     .sheet-handle {
       width: 42px; height: 5px; border-radius: 999px;
-      background: #cbd5e1; margin: 0 auto 12px;
+      background: #cbd5e1; margin: 0 auto 14px;
     }
-    .menu-list { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
+    .menu-list { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
     .menu-item {
       display: flex; justify-content: space-between; align-items: center;
-      background: var(--bg); padding: 8px 12px; border-radius: 12px; font-size: 13px;
+      background: var(--bg); padding: 10px 12px; border-radius: 12px; font-size: 13.5px;
     }
-    .sheet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .sheet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
     .btn-full {
-      border: none; border-radius: 14px; padding: 11px;
+      border: none; border-radius: 14px; padding: 12px;
       font-size: 13.5px; font-weight: 800; cursor: pointer;
       text-align: center; text-decoration: none;
     }
@@ -789,7 +860,7 @@
     <div class="chat-scroll" id="chatScroll">
       <div class="toto-hero">
         <div class="toto-avatar" id="totoAvatar">
-          <img src="toto.webp" onerror="this.onerror=null;this.src='toto.jpg';" alt="Toto - Guía local de Totolcingo" />
+          <img src="toto.webp" onerror="this.onerror=null;this.src='toto.jpg';" alt="Toto - Guía local de San Miguel Totolcingo" />
         </div>
         <h2 style="margin:0 0 2px;font-size:19px;">¡Hola! Soy Toto</h2>
         <p style="margin:0;color:var(--muted);font-size:12.5px;">Lo que buscas en Totolcingo, yo te digo dónde.</p>
@@ -799,7 +870,7 @@
       <div class="quick-qs" id="quickQs">
         <!-- Filas 1 a 4 (Visibles al inicio) -->
         <button class="q-btn" data-q="abierto">🟢 Abierto ahora</button>
-        <button class="q-btn" data-q="envio">🏠 Servicio a domicilio</button>
+        <button class="q-btn" data-q="envio">🛵 Envío a domicilio</button>
         <button class="q-btn" data-q="antojo">🌮 Comida</button>
 
         <button class="q-btn" data-q="snacks_postres">🍨 Snacks y postres</button>
@@ -863,6 +934,50 @@
     <div id="favListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
   </section>
 
+  <!-- Contenido semántico accesible e indexable para buscadores -->
+  <section class="sr-only" aria-label="Información del directorio local Totolcingo.mx">
+    <h2>Directorio local y mapa interactivo de San Miguel Totolcingo, Acolman</h2>
+    <p>
+      Totolcingo.mx (Toto) es la guía local de negocios, comida, servicios, oficios y rentas en San Miguel Totolcingo y alrededores, cubriendo un radio de 3 km que incluye zonas de Tepexpan, Real del Valle, Geovillas de Terranova y Cuanalán en Acolman, Estado de México. Consulta horarios en tiempo real, negocios abiertos ahora, servicio a domicilio, métodos de pago aceptados (efectivo, transferencia y tarjeta) y contacto directo por WhatsApp.
+    </p>
+    <h3>Categorías disponibles en San Miguel Totolcingo</h3>
+    <ul>
+      <li>Comida en San Miguel Totolcingo</li>
+      <li>Snacks y postres</li>
+      <li>Tiendas y abarrotes</li>
+      <li>Agua purificada y gas LP</li>
+      <li>Farmacias abiertas en Totolcingo</li>
+      <li>Consultorios médicos y salud</li>
+      <li>Mandaditos y repartidores locales</li>
+      <li>Transporte privado y taxis</li>
+      <li>Mascotas y veterinarias</li>
+      <li>Tlapalerías y ferreterías</li>
+      <li>Oficios locales (plomería, electricidad, carpintería, herrería)</li>
+      <li>Servicios generales</li>
+      <li>Autos y talleres mecánicos</li>
+      <li>Refaccionarias</li>
+      <li>Servicios TIC’s, cómputo y reparación de celulares</li>
+      <li>Papelerías</li>
+      <li>Ropa y calzado</li>
+      <li>Belleza, estéticas, barberías y gym</li>
+      <li>Deportes y canchas</li>
+      <li>Regalos y florerías</li>
+      <li>Clases y cursos</li>
+      <li>Rentas de locales, casas, departamentos y bienes raíces (ARMIR)</li>
+      <li>Salones para fiestas</li>
+      <li>Entretenimiento</li>
+      <li>Eventos locales en Totolcingo</li>
+    </ul>
+  </section>
+
+  <noscript>
+    <div style="padding:20px;font-family:sans-serif;max-width:640px;margin:0 auto;">
+      <h1>Totolcingo.mx — Toto, tu guía local en San Miguel Totolcingo</h1>
+      <p>Activa JavaScript para usar el mapa interactivo y el chat de Toto. Encuentra comida, farmacias, oficios, servicios y rentas en San Miguel Totolcingo, Tepexpan y alrededores.</p>
+      <p>¿Quieres registrar tu negocio? Escríbenos por WhatsApp al <a href="https://wa.me/525564022455">55 6402 2455</a>.</p>
+    </div>
+  </noscript>
+
   <!-- Barra de navegación inferior: Mapa | Toto (avatar destacado) | Mi Lista -->
   <nav class="bottom-nav">
     <button class="nav-item" data-tab="map">
@@ -897,18 +1012,16 @@
 
       <div class="faq-group-title">Sobre un negocio en específico</div>
       <div class="faq-list">
-        <button class="faq-chip" data-ask="¿A qué hora cierra ARMIR?">🕒 ¿A qué hora cierra ARMIR?</button>
-        <button class="faq-chip" data-ask="¿Dónde está ARMIR?">📍 ¿Dónde está ARMIR?</button>
-        <button class="faq-chip" data-ask="¿ARMIR tiene servicio a domicilio?">🏠 ¿ARMIR tiene servicio a domicilio?</button>
-        <button class="faq-chip" data-ask="¿Qué métodos de pago acepta ARMIR?">💳 ¿Qué pagos acepta ARMIR?</button>
-        <button class="faq-chip" data-ask="¿Qué vende ARMIR?">📋 ¿Qué vende ARMIR?</button>
-        <button class="faq-chip" data-ask="¿Qué servicios tiene ARMIR?">🏢 ¿Qué servicios tiene ARMIR?</button>
+        <button class="faq-chip" data-ask="¿A qué hora cierra La Michoacana?">🕒 ¿A qué hora cierra La Michoacana?</button>
+        <button class="faq-chip" data-ask="¿Dónde está Farmacia San Miguel?">📍 ¿Dónde está Farmacia San Miguel?</button>
+        <button class="faq-chip" data-ask="¿Alitas y snacks Remi tiene envío a domicilio?">🛵 ¿Alitas Remi tiene envío?</button>
+        <button class="faq-chip" data-ask="¿Qué métodos de pago acepta Código y Máquina?">💳 ¿Qué pagos acepta Código y Máquina?</button>
+        <button class="faq-chip" data-ask="¿Qué vende Cremería Totolandia?">📋 ¿Qué vende Cremería Totolandia?</button>
       </div>
 
       <div class="faq-group-title">Búsquedas rápidas del día</div>
       <div class="faq-list">
         <button class="faq-chip" data-ask="¿Qué negocios están más cerca de mí?">📍 ¿Qué está más cerca de mí?</button>
-        <button class="faq-chip" data-ask="¿Qué eventos existen en la zona?">🎉 ¿Qué eventos existen en la zona?</button>
         <button class="faq-chip" data-ask="¿Qué negocios cierran tarde?">🌙 ¿Qué cierra tarde?</button>
         <button class="faq-chip" data-ask="¿Qué negocios abren temprano?">☀️ ¿Qué abre temprano?</button>
         <button class="faq-chip" data-ask="¿Qué negocios aceptan tarjeta?">💳 ¿Quién acepta tarjeta?</button>
@@ -945,7 +1058,7 @@
       <ul class="check-list">
         <li>✅ Hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
-        <li>✅ Horario, métodos de pago y si tienes envío o servicio a domicilio</li>
+        <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
         <li>✅ Ubicación exacta en el mapa y WhatsApp de contacto</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
@@ -984,7 +1097,57 @@
     const PITCH_INICIAL = 30;
     const WA_ADMIN = "525564022455";
 
-    let NEGOCIOS = [];
+    const RESPALDO_NEGOCIOS = [
+      {
+        id: "local-en-renta-totolcingo",
+        nombre: "Local en Renta (4x3 mts)",
+        categoria: "Inmuebles",
+        emoji: "🏠",
+        color: "#0d9488",
+        coords: [-98.9602220, 19.6170464],
+        direccion: "San Miguel Totolcingo",
+        horarioTexto: "Informes 9:00 AM – 8:00 PM",
+        openHour: 9, closeHour: 20,
+        envio: false,
+        whatsapp: "525564022455",
+        descripcion: "Local comercial en renta en excelente ubicación, medidas de 4x3 metros con baño incluido.",
+        menu: [
+          { item: "Renta mensual", precio: "$2,500" },
+          { item: "Medidas", precio: "4x3 mts" },
+          { item: "Baño", precio: "Incluido" }
+        ],
+        fotos: [],
+        vencimiento: "",
+        destacado: false,
+        pagos: [],
+        _rand: Math.random()
+      },
+      {
+        id: "codigo-y-maquina",
+        nombre: "Código y Máquina — Galería",
+        categoria: "Servicios",
+        emoji: "⚙️",
+        color: "#1e293b",
+        coords: [-98.9605344, 19.6178489],
+        direccion: "San Miguel Totolcingo",
+        horarioTexto: "10:00 AM – 7:00 PM",
+        openHour: 10, closeHour: 19,
+        envio: true,
+        whatsapp: "525564022455",
+        descripcion: "Galería de fabricación digital: impresión 3D, grabado láser y piezas personalizadas.",
+        menu: [
+          { item: "Grabado láser personalizado", precio: "Cotizar" },
+          { item: "Impresión 3D (PLA / PETG / Resina)", precio: "Cotizar" }
+        ],
+        fotos: [],
+        vencimiento: "",
+        destacado: false,
+        pagos: [],
+        _rand: Math.random()
+      }
+    ];
+
+    let NEGOCIOS = [...RESPALDO_NEGOCIOS];
     let filtroActual = "Todos";
     let busquedaActual = "";
     let seleccionadoId = "";
@@ -1095,11 +1258,6 @@
       return `<div class="pagos-wrap ${compact ? "compact" : ""}">${chips}</div>`;
     }
 
-    function renderDomicilioBadge(b, compact = false) {
-      if (!b || !b.envio) return "";
-      return `<div class="domicilio-wrap ${compact ? "compact" : ""}"><span class="badge-domicilio">${etiquetaDomicilio(b)}</span></div>`;
-    }
-
     function tienePago(b, tipo) {
       return (b.pagos || []).some(p => normalizarTexto(p).includes(tipo));
     }
@@ -1108,26 +1266,10 @@
       return /inmueble|renta|salón|salon|evento|feria|fiesta|ropa|boutique|zapater|calzado|servicio|clínica|clinica|sanatorio|consultorio|terapia|fisioterap|farmacia|oficio|taller|salud|gym|gimnasio|deporte|cancha|estética|estetica|barber|maquillaje|accesorio|veterinari|forrajer|mascota|tienda|abarrote|agua|gas|purificador|mandad|transport|taxi|auto|refaccion|tlapaler|ferreter|tic|cómputo|computo|papeler|regalo|flor|clase|curso|escuela|entretenimiento/i.test(b.categoria);
     }
 
-    function usaServicioDomicilio(b) {
-      return /inmueble|renta|servicio|oficio|clínica|clinica|sanatorio|consultorio|terapia|fisioterap|salud|taller|auto|estética|estetica|barber|belleza|gym|veterinari|tic|cómputo|computo|clase|curso|escuela|salón|salon|evento|transporte|armir/i.test(`${b.categoria} ${b.nombre}`);
-    }
-
-    function etiquetaDomicilio(b) {
-      return usaServicioDomicilio(b) ? "🏠 Servicio a domicilio" : "🛵 Envío a domicilio";
-    }
-
-    function textoDomicilio(b) {
-      return usaServicioDomicilio(b) ? "servicio a domicilio" : "envío a domicilio";
-    }
-
     function esAbierto(b) {
       const now = new Date();
       const h = now.getHours() + now.getMinutes() / 60;
       return h >= b.openHour && h < b.closeHour;
-    }
-
-    function esArmir(b) {
-      return /armir/i.test(b.id || "") || /armir/i.test(b.nombre || "");
     }
 
     function ordenarPorDistancia(lista) {
@@ -1135,13 +1277,9 @@
       return [...lista].sort((a, b) => distanciaMetros(userCoords, a.coords) - distanciaMetros(userCoords, b.coords));
     }
 
-    // Orden justo: 1) ARMIR, 2) Destacados, 3) Abiertos ahora, 4) Rotación aleatoria en cada visita
+    // Orden justo: 1) Destacados, 2) Abiertos ahora, 3) Rotación aleatoria en cada visita
     function ordenarNegocios(lista) {
       return [...lista].sort((a, b) => {
-        const aArmir = esArmir(a) ? 1 : 0;
-        const bArmir = esArmir(b) ? 1 : 0;
-        if (aArmir !== bArmir) return bArmir - aArmir;
-
         const aDest = a.destacado ? 1 : 0;
         const bDest = b.destacado ? 1 : 0;
         if (aDest !== bDest) return bDest - aDest;
@@ -1189,62 +1327,57 @@
     async function cargarNegociosDesdeSheet() {
       if (!SHEET_CSV_URL || !SHEET_CSV_URL.startsWith("http")) return;
       try {
-        let res;
-        try {
-          res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
-        } catch (_) {
-          res = await fetch(SHEET_CSV_URL);
-        }
+        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
-
         const csvText = await res.text();
         const rows = parseCSV(csvText);
-        if (rows.length < 2) throw new Error("Hoja sin registros");
+        if (rows.length < 2) return;
 
-        const headers = rows[0].map(h =>
-          h.replace(/^\uFEFF/, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
-        );
-        const get = (row, name) => {
-          const i = headers.indexOf(name);
-          return i >= 0 && row[i] !== undefined ? String(row[i]).trim() : "";
-        };
+        const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").toLowerCase().trim());
+        const idx = name => headers.indexOf(name);
 
-        const cargados = rows.slice(1).map((r, filaIdx) => {
-          const activoVal = get(r, "activo").toUpperCase();
-          if (headers.includes("activo") && !["SI", "SÍ", "TRUE", "1"].includes(activoVal)) return null;
+        const cargados = rows.slice(1).map(r => {
+          const activoVal = (r[idx("activo")] || "").trim().toUpperCase();
+          if (activoVal !== "SI" && activoVal !== "SÍ" && activoVal !== "TRUE") return null;
 
-          const lat = normalizarCoord(get(r, "latitud"), 90);
-          const lng = normalizarCoord(get(r, "longitud"), 180);
+          const lat = normalizarCoord(r[idx("latitud")], 90);
+          const lng = normalizarCoord(r[idx("longitud")], 180);
           if (isNaN(lat) || isNaN(lng)) return null;
 
-          const nombre = get(r, "nombre") || "Negocio local";
-          const id = get(r, "id") || `${normalizarTexto(nombre).replace(/\s+/g, "-")}-${filaIdx}`;
-
-          const menuRaw = get(r, "menu");
+          const menuRaw = r[idx("menu")] || "";
           const menu = menuRaw.split(";").map(p => p.trim()).filter(Boolean).map(p => {
             const [item, precio] = p.split("|");
             return { item: (item || "").trim(), precio: (precio || "").trim() };
           });
 
-          const fotos = get(r, "fotos").split(";").map(u => u.trim()).filter(Boolean).slice(0, 3);
-          const vencimiento = get(r, "vencimiento");
-          const destacado = ["SI", "SÍ", "TRUE", "1"].includes(get(r, "destacado").toUpperCase());
-          const pagos = get(r, "pagos").split(/[;,]/).map(p => p.trim()).filter(Boolean);
+          const fotosIdx = idx("fotos");
+          const fotosRaw = fotosIdx >= 0 ? (r[fotosIdx] || "") : "";
+          const fotos = fotosRaw.split(";").map(u => u.trim()).filter(Boolean).slice(0, 3);
+
+          const vencIdx = idx("vencimiento");
+          const vencimiento = vencIdx >= 0 ? (r[vencIdx] || "").trim() : "";
+
+          const destIdx = idx("destacado");
+          const destacado = destIdx >= 0 && ["SI", "SÍ", "TRUE"].includes((r[destIdx] || "").trim().toUpperCase());
+
+          const pagosIdx = idx("pagos");
+          const pagosRaw = pagosIdx >= 0 ? (r[pagosIdx] || "") : "";
+          const pagos = pagosRaw.split(/[;,]/).map(p => p.trim()).filter(Boolean);
 
           return {
-            id,
-            nombre,
-            categoria: get(r, "categoria") || "Local",
-            emoji: get(r, "emoji") || "📍",
-            color: get(r, "color") || "#0f172a",
+            id: r[idx("id")] || r[idx("nombre")].toLowerCase().replace(/\s+/g, "-"),
+            nombre: r[idx("nombre")] || "Negocio local",
+            categoria: r[idx("categoria")] || "Local",
+            emoji: r[idx("emoji")] || "📍",
+            color: r[idx("color")] || "#0f172a",
             coords: [lng, lat],
-            direccion: get(r, "direccion") || "San Miguel Totolcingo",
-            horarioTexto: get(r, "horario_texto") || "Horario por confirmar",
-            openHour: parseFloat((get(r, "hora_apertura") || "8").replace(",", ".")) || 8,
-            closeHour: parseFloat((get(r, "hora_cierre") || "21").replace(",", ".")) || 21,
-            envio: ["SI", "SÍ", "TRUE", "1"].includes(get(r, "envio").toUpperCase()),
-            whatsapp: get(r, "whatsapp").replace(/\D/g, ""),
-            descripcion: get(r, "descripcion"),
+            direccion: r[idx("direccion")] || "San Miguel Totolcingo",
+            horarioTexto: r[idx("horario_texto")] || "Horario por confirmar",
+            openHour: parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8,
+            closeHour: parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21,
+            envio: ["SI", "SÍ", "TRUE"].includes((r[idx("envio")] || "").trim().toUpperCase()),
+            whatsapp: (r[idx("whatsapp")] || "").replace(/\D/g, ""),
+            descripcion: r[idx("descripcion")] || "",
             menu,
             fotos,
             vencimiento,
@@ -1254,11 +1387,11 @@
           };
         }).filter(Boolean);
 
-        NEGOCIOS = cargados;
+        if (cargados.length > 0) {
+          NEGOCIOS = cargados;
+        }
       } catch (err) {
-        NEGOCIOS = [];
-        console.error("Error al cargar Google Sheet:", err);
-        showToast("Error cargando Sheet: " + err.message);
+        console.warn("Usando respaldo local:", err);
       }
     }
 
@@ -1315,7 +1448,7 @@
     });
 
     map.on("load", async () => {
-      // Círculo de cobertura activo en tono verde (3 km a la redonda)
+      // Círculo sutil de cobertura (3 km a la redonda)
       const radioGeoJSON = crearCirculoGeoJSON(CENTRO_TOTOLCINGO, RADIO_COBERTURA_KM);
       map.addSource("zona-cobertura", { type: "geojson", data: radioGeoJSON });
       map.addLayer({
@@ -1323,8 +1456,8 @@
         type: "fill",
         source: "zona-cobertura",
         paint: {
-          "fill-color": "#22c55e",
-          "fill-opacity": 0.12
+          "fill-color": "#d97706",
+          "fill-opacity": 0.06
         }
       });
       map.addLayer({
@@ -1332,16 +1465,16 @@
         type: "line",
         source: "zona-cobertura",
         paint: {
-          "line-color": "#16a34a",
+          "line-color": "#d97706",
           "line-width": 2,
-          "line-opacity": 0.6,
+          "line-opacity": 0.45,
           "line-dasharray": [4, 3]
         }
       });
 
       await cargarNegociosDesdeSheet();
-      const armir = NEGOCIOS.find(esArmir);
-      seleccionadoId = armir ? armir.id : (NEGOCIOS[0]?.id || "");
+      const galeria = NEGOCIOS.find(n => n.id === "codigo-y-maquina" || /código y máquina/i.test(n.nombre));
+      seleccionadoId = galeria ? galeria.id : (NEGOCIOS[0]?.id || "");
       renderChips();
       renderTodo();
       map.jumpTo({ center: CENTRO_TOTOLCINGO, zoom: ZOOM_INICIAL, pitch: PITCH_INICIAL, bearing: -15 });
@@ -1413,7 +1546,6 @@
               </div>
             </div>
             ${renderPagos(b.pagos, true)}
-            ${renderDomicilioBadge(b, true)}
             <div class="card-actions">
               <button class="btn-sm btn-wa" onclick="event.stopPropagation(); pedirWA('${b.id}')">💬 WhatsApp</button>
               <button class="btn-sm btn-info" onclick="event.stopPropagation(); abrirDetalle('${b.id}')">${labelInfo}</button>
@@ -1499,26 +1631,25 @@
           </div>`
         : "";
 
-      const detailEl = document.getElementById("detailContent");
-      detailEl.innerHTML = `
+      document.getElementById("detailContent").innerHTML = `
         <div class="sheet-handle"></div>
         <div style="display:flex;align-items:center;gap:12px;">
-          <div class="card-avatar" style="width:50px;height:50px;font-size:24px;background:${b.color}">${b.emoji}</div>
-          <div style="min-width:0;">
+          <div class="card-avatar" style="width:52px;height:52px;font-size:26px;background:${b.color}">${b.emoji}</div>
+          <div>
             ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
-            <h2 style="margin:0;font-size:18.5px;">${b.nombre}</h2>
+            <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
-              ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoDistanciaHTML(b)}
+              ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
+              ${b.envio ? " · 🛵 Envío disponible" : ""}${textoDistanciaHTML(b)}
             </p>
           </div>
         </div>
         ${galeriaHTML}
-        <p style="font-size:13.5px;color:#334155;margin:10px 0 6px;">${b.descripcion}</p>
+        <p style="font-size:13.5px;color:#334155;margin:12px 0 8px;">${b.descripcion}</p>
         <p style="font-size:12.5px;color:var(--muted);margin:0;">🕒 ${b.horarioTexto} · 📍 ${b.direccion}</p>
         ${renderPagos(b.pagos)}
-        ${renderDomicilioBadge(b, false)}
         ${b.menu.length ? `
-          <h4 style="margin:12px 0 6px;font-size:12.5px;text-transform:uppercase;color:var(--muted);">${tituloSeccion}</h4>
+          <h4 style="margin:14px 0 6px;font-size:13px;text-transform:uppercase;color:var(--muted);">${tituloSeccion}</h4>
           <ul class="menu-list">
             ${b.menu.map(m => `<li class="menu-item"><span>${m.item}</span><b>${m.precio}</b></li>`).join("")}
           </ul>
@@ -1530,7 +1661,6 @@
         </div>
       `;
       document.getElementById("detailBackdrop").classList.add("open");
-      detailEl.scrollTop = 0;
     }
 
     function renderTarjetasChat(lista, respetarOrden = false) {
@@ -1554,7 +1684,6 @@
                   </div>
                 </div>
                 ${renderPagos(b.pagos, true)}
-                ${renderDomicilioBadge(b, true)}
                 <div class="chat-biz-btns">
                   <button class="c-btn c-btn-map" onclick="irAlMapaDesdeChat('${b.id}')">📍 Ver en mapa</button>
                   <button class="c-btn c-btn-menu" onclick="abrirDetalle('${b.id}')">${labelBtn}</button>
@@ -1625,10 +1754,10 @@
     /* Ejemplos rotativos en el buscador de Toto */
     const PLACEHOLDERS_TOTO = [
       "Pregúntale a Toto...",
-      "Ej. ¿Qué servicios tiene ARMIR?",
-      "Ej. ¿Qué eventos existen en la zona?",
+      "Ej. ¿A qué hora cierra La Michoacana?",
       "Ej. ¿Qué negocios aceptan tarjeta?",
-      "Ej. ¿Qué está más cerca de mí?"
+      "Ej. ¿Qué está más cerca de mí?",
+      "Ej. ¿Cuánto cuesta anunciarse?"
     ];
     let phIdx = 0;
     setInterval(() => {
@@ -1653,13 +1782,12 @@
       "acepta","aceptan","acepten","recibe","reciben","pagar","pago","pagos","metodo","metodos",
       "negocio","negocios","local","locales","hora","horas","hr","hrs","cierra","cierran","abre","abren",
       "horario","horarios","direccion","ubicacion","llego","llegar","numero","telefono","whatsapp",
-      "cuesta","cuestan","precio","precios","menu","mas","muy","son","es","existe","existen","zona","zonas"
+      "cuesta","cuestan","precio","precios","menu","mas","muy","estan","son","es"
     ]);
 
     const PALABRAS_INTENCION = new Set([
       "abierto","abiertos","abierta","abiertas","ahorita","ahora","todavia","disponible","disponibles",
-      "envio","envios","domicilio","domicilios","traigan","traen","llevan","lleven","reparto","delivery",
-      "visita","visitas","casa","vienen","viene","van","va","acuden","atencion",
+      "envio","domicilio","traigan","llevan","lleven","reparto","delivery",
       "comer","cenar","desayunar","almorzar","hambre","antojo","antojos","comida",
       "rentar","alquilar","renta","rentas",
       "tarjeta","tarjetas","credito","debito","terminal","tdc","tdd",
@@ -1951,11 +2079,13 @@
       const norm = normalizarTexto(q);
       const tokens = norm.split(" ").filter(Boolean);
 
+      // 1. Despedidas y agradecimientos
       if (/^(muchas )?(gracias|grx|te agradezco|mil gracias|ok gracias|vale gracias|adios|bye|hasta luego|nos vemos|chao)\b/.test(norm)) {
         responderChat(q, "¡Para servirte! Aquí ando en <b>Totolcingo.mx</b> cuando se te ofrezca algo más.");
         return;
       }
 
+      // 2. BLOQUE C — Compendio FAQ sobre Toto, cobertura, registro, app, ARMIR y reportes
       if (/\b(tiene costo|es gratis|cuesta usar|cobran por usar|gratis usar)\b/.test(norm)) {
         responderChat(
           q,
@@ -1984,7 +2114,7 @@
         return;
       }
 
-      if (/\b(quien hace|quien respalda|quien opera|quien creo|de quien es)\b/.test(norm)) {
+      if (/\b(quien hace|quien respalda|quien opera|armir|quien creo|de quien es)\b/.test(norm)) {
         responderChat(
           q,
           "<b>Totolcingo.mx (Toto)</b> es un proyecto local operado y respaldado por <b>ARMIR · Agencia de Bienes Raíces</b> aquí en San Miguel Totolcingo, pensado para impulsar el comercio y los servicios de la zona."
@@ -2014,7 +2144,7 @@
       if (/\b(quien eres|que eres|que haces|como funcionas|ayuda|que puedo preguntar)\b/.test(norm)) {
         responderChat(
           q,
-          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo. Puedes preguntarme horarios (<i>“¿a qué hora cierra ARMIR?”</i>), ubicación, métodos de pago, eventos en la zona, qué está abierto o qué queda cerca de ti.",
+          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo. Puedes preguntarme horarios (<i>“¿a qué hora cierra La Michoacana?”</i>), ubicación, métodos de pago, qué está abierto o qué queda cerca de ti.",
           [],
           `<button class="chat-extra-btn" onclick="document.getElementById('faqBackdrop').classList.add('open')">💡 Ver ejemplos de preguntas</button>`
         );
@@ -2030,11 +2160,12 @@
         return;
       }
 
+      // 3. BLOQUE A — Preguntas directas sobre un negocio en específico
       const negocioMencionado = encontrarNegocioMencionado(norm);
       const preguntaHorario = /\b(hora|horas|hr|hrs|cierra|cierran|abre|abren|horario|horarios|esta abierto|abierto)\b/.test(norm);
       const preguntaUbicacion = /\b(donde esta|donde queda|direccion|ubicacion|como llego|como llegar|mapa)\b/.test(norm);
       const preguntaContacto = /\b(whatsapp|numero|telefono|contacto|tel|llamar|marcar)\b/.test(norm);
-      const preguntaEnvio = /\b(envio|envios|domicilio|domicilios|reparto|llevan|traen|traigan|delivery|servicio a domicilio|va a domicilio|van a domicilio|viene a casa|vienen a casa|visita a domicilio|visitas a domicilio|atencion a domicilio)\b/.test(norm);
+      const preguntaEnvio = /\b(envio|domicilio|reparto|llevan|traen|delivery)\b/.test(norm);
       const preguntaPagos = /\b(pago|pagos|tarjeta|transferencia|efectivo|acepta|aceptan|terminal|cobran)\b/.test(norm);
       const preguntaMenu = /\b(vende|venden|ofrece|ofrecen|menu|precios|precio|cuesta|cuestan|productos|servicios)\b/.test(norm);
 
@@ -2070,13 +2201,11 @@
           return;
         }
         if (preguntaEnvio) {
-          const txtDom = textoDomicilio(b);
-          const iconoDom = usaServicioDomicilio(b) ? "🏠" : "🛵";
           responderChat(
             q,
             b.envio
-              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>${txtDom}</b> ${iconoDom}.`
-              : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con ${txtDom} activo, pero puedes confirmar directo por WhatsApp.`,
+              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>envío a domicilio</b> 🛵.`
+              : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con envío a domicilio activo, pero puedes confirmar directo por WhatsApp.`,
             [b]
           );
           return;
@@ -2102,11 +2231,12 @@
         }
       }
 
+      // 4. BLOQUE B — Búsquedas prácticas del día (cercanía, cierra tarde, abre temprano, pagos, envío)
       const quiereCerca = /\b(cerca de mi|mas cerca|cercano|cercanos|cercana|cercanas|cerquita)\b/.test(norm);
       const quiereTarde = /\b(cierra tarde|cierran tarde|noche|nocturno|despues de las 9|despues de las 10|de noche)\b/.test(norm);
       const quiereTemprano = /\b(abre temprano|abren temprano|temprano|en la manana|muy temprano)\b/.test(norm);
       const quiereAbierto = /\b(abierto|abiertos|abierta|abiertas|ahorita|ahora|todavia|disponible|disponibles)\b/.test(norm);
-      const quiereEnvio = /\b(envio|envios|domicilio|domicilios|traigan|traen|llevan|lleven|reparto|delivery|servicio a domicilio|va a domicilio|van a domicilio|viene a casa|vienen a casa|visita a domicilio|visitas a domicilio|atencion a domicilio)\b/.test(norm);
+      const quiereEnvio = /\b(envio|domicilio|traigan|llevan|lleven|reparto|delivery)\b/.test(norm);
       const quiereTarjeta = /\b(tarjeta|tarjetas|credito|debito|terminal|tdc|tdd)\b/.test(norm);
       const quiereTransferencia = /\b(transferencia|transferencias|spei|deposito|clabe)\b/.test(norm);
       const quiereEfectivo = /\b(efectivo|cash)\b/.test(norm);
@@ -2123,19 +2253,9 @@
           if (filtroPago) base = base.filter(b => tienePago(b, filtroPago));
           const cercanos = ordenarPorDistancia(base).slice(0, 5);
           if (cercanos.length) {
-            const tituloCerca = giro
-              ? `Estos son los <b>${cercanos.length} resultados de ${GIROS_TOTO[giro].nombre}</b> más cercanos a tu ubicación:`
-              : `Estos son los <b>${cercanos.length} lugares más cercanos a tu ubicación</b>:`;
-            responderChat(q, tituloCerca, cercanos, "", true);
+            responderChat(q, `Estos son los <b>${cercanos.length} lugares más cercanos a tu ubicación</b>:`, cercanos, "", true);
           } else {
-            responderChat(
-              q,
-              giro === "eventos"
-                ? "Por el momento no hay eventos registrados cerca de tu ubicación. ¡Si conoces uno, avísanos para subirlo!"
-                : "No encontré locales con ese filtro cerca de ti por ahora.",
-              [],
-              giro === "eventos" ? botonRecomendarWA("eventos en la zona") : ""
-            );
+            responderChat(q, "No encontré locales con ese filtro cerca de ti por ahora.");
           }
         };
 
@@ -2147,20 +2267,6 @@
             () => responderChat(q, "Necesito permiso de ubicación para calcular qué queda más cerca de ti. También puedes explorar el mapa directo:", [], `<button class="chat-extra-btn" onclick="irAlMapaDesdeChat('')">🗺️ Abrir mapa</button>`)
           );
         }
-        return;
-      }
-
-      if (giro === "eventos" && !negocioMencionado) {
-        let base = filtrarPorGiro("eventos");
-        if (quiereAbierto) base = base.filter(esAbierto);
-        responderChat(
-          q,
-          base.length
-            ? `Esto es lo que tengo en <b>${GIROS_TOTO.eventos.nombre}</b>:`
-            : `Por el momento no hay eventos registrados en la zona. ¡Si conoces uno, avísanos para subirlo!`,
-          base,
-          base.length ? "" : botonRecomendarWA("eventos en la zona")
-        );
         return;
       }
 
@@ -2186,7 +2292,7 @@
 
       const etiquetasFiltro = [];
       if (quiereAbierto) etiquetasFiltro.push("abiertos ahora");
-      if (quiereEnvio) etiquetasFiltro.push("con envío o servicio a domicilio");
+      if (quiereEnvio) etiquetasFiltro.push("con envío a domicilio");
       if (filtroPago) etiquetasFiltro.push(`que aceptan ${filtroPago}`);
       const textoFiltros = etiquetasFiltro.join(" y ");
 
@@ -2281,7 +2387,7 @@
           const env = NEGOCIOS.filter(b => b.envio);
           responderChat(
             btn.textContent,
-            env.length ? "Estos negocios y servicios cuentan con <b>envío o servicio a domicilio</b>:" : "Por ahora ninguno tiene envío o servicio a domicilio activo.",
+            env.length ? "Estos negocios cuentan con <b>envío a domicilio</b>:" : "Por ahora ninguno tiene envío activo.",
             env
           );
         } else {
@@ -2351,7 +2457,6 @@
             <button class="btn-sm btn-wa" style="flex:none;padding:8px 12px;" onclick="event.stopPropagation(); pedirWA('${b.id}')">WhatsApp</button>
           </div>
           ${renderPagos(b.pagos, true)}
-          ${renderDomicilioBadge(b, true)}
         </div>
       `).join("");
     }
