@@ -870,16 +870,18 @@
 
       <div class="faq-group-title">Sobre un negocio en específico</div>
       <div class="faq-list">
-        <button class="faq-chip" data-ask="¿A qué hora cierra La Michoacana?">🕒 ¿A qué hora cierra La Michoacana?</button>
-        <button class="faq-chip" data-ask="¿Dónde está Farmacia San Miguel?">📍 ¿Dónde está Farmacia San Miguel?</button>
-        <button class="faq-chip" data-ask="¿Alitas y snacks Remi tiene envío a domicilio?">🛵 ¿Alitas Remi tiene envío?</button>
-        <button class="faq-chip" data-ask="¿Qué métodos de pago acepta Código y Máquina?">💳 ¿Qué pagos acepta Código y Máquina?</button>
-        <button class="faq-chip" data-ask="¿Qué vende Cremería Totolandia?">📋 ¿Qué vende Cremería Totolandia?</button>
+        <button class="faq-chip" data-ask="¿A qué hora cierra ARMIR?">🕒 ¿A qué hora cierra ARMIR?</button>
+        <button class="faq-chip" data-ask="¿Dónde está ARMIR?">📍 ¿Dónde está ARMIR?</button>
+        <button class="faq-chip" data-ask="¿ARMIR tiene envío a domicilio?">🛵 ¿ARMIR tiene envío?</button>
+        <button class="faq-chip" data-ask="¿Qué métodos de pago acepta ARMIR?">💳 ¿Qué pagos acepta ARMIR?</button>
+        <button class="faq-chip" data-ask="¿Qué vende ARMIR?">📋 ¿Qué vende ARMIR?</button>
+        <button class="faq-chip" data-ask="¿Qué servicios tiene ARMIR?">🏢 ¿Qué servicios tiene ARMIR?</button>
       </div>
 
       <div class="faq-group-title">Búsquedas rápidas del día</div>
       <div class="faq-list">
         <button class="faq-chip" data-ask="¿Qué negocios están más cerca de mí?">📍 ¿Qué está más cerca de mí?</button>
+        <button class="faq-chip" data-ask="¿Qué eventos existen en la zona?">🎉 ¿Qué eventos existen en la zona?</button>
         <button class="faq-chip" data-ask="¿Qué negocios cierran tarde?">🌙 ¿Qué cierra tarde?</button>
         <button class="faq-chip" data-ask="¿Qué negocios abren temprano?">☀️ ¿Qué abre temprano?</button>
         <button class="faq-chip" data-ask="¿Qué negocios aceptan tarjeta?">💳 ¿Quién acepta tarjeta?</button>
@@ -1575,10 +1577,10 @@
     /* Ejemplos rotativos en el buscador de Toto */
     const PLACEHOLDERS_TOTO = [
       "Pregúntale a Toto...",
-      "Ej. ¿A qué hora cierra La Michoacana?",
+      "Ej. ¿Qué servicios tiene ARMIR?",
+      "Ej. ¿Qué eventos existen en la zona?",
       "Ej. ¿Qué negocios aceptan tarjeta?",
-      "Ej. ¿Qué está más cerca de mí?",
-      "Ej. ¿Cuánto cuesta anunciarse?"
+      "Ej. ¿Qué está más cerca de mí?"
     ];
     let phIdx = 0;
     setInterval(() => {
@@ -1603,7 +1605,7 @@
       "acepta","aceptan","acepten","recibe","reciben","pagar","pago","pagos","metodo","metodos",
       "negocio","negocios","local","locales","hora","horas","hr","hrs","cierra","cierran","abre","abren",
       "horario","horarios","direccion","ubicacion","llego","llegar","numero","telefono","whatsapp",
-      "cuesta","cuestan","precio","precios","menu","mas","muy","estan","son","es"
+      "cuesta","cuestan","precio","precios","menu","mas","muy","son","es","existe","existen","zona","zonas"
     ]);
 
     const PALABRAS_INTENCION = new Set([
@@ -1933,7 +1935,7 @@
         return;
       }
 
-      if (/\b(quien hace|quien respalda|quien opera|armir|quien creo|de quien es)\b/.test(norm)) {
+      if (/\b(quien hace|quien respalda|quien opera|quien creo|de quien es)\b/.test(norm)) {
         responderChat(
           q,
           "<b>Totolcingo.mx (Toto)</b> es un proyecto local operado y respaldado por <b>ARMIR · Agencia de Bienes Raíces</b> aquí en San Miguel Totolcingo, pensado para impulsar el comercio y los servicios de la zona."
@@ -1963,7 +1965,7 @@
       if (/\b(quien eres|que eres|que haces|como funcionas|ayuda|que puedo preguntar)\b/.test(norm)) {
         responderChat(
           q,
-          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo. Puedes preguntarme horarios (<i>“¿a qué hora cierra La Michoacana?”</i>), ubicación, métodos de pago, qué está abierto o qué queda cerca de ti.",
+          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo. Puedes preguntarme horarios (<i>“¿a qué hora cierra ARMIR?”</i>), ubicación, métodos de pago, eventos en la zona, qué está abierto o qué queda cerca de ti.",
           [],
           `<button class="chat-extra-btn" onclick="document.getElementById('faqBackdrop').classList.add('open')">💡 Ver ejemplos de preguntas</button>`
         );
@@ -2070,9 +2072,19 @@
           if (filtroPago) base = base.filter(b => tienePago(b, filtroPago));
           const cercanos = ordenarPorDistancia(base).slice(0, 5);
           if (cercanos.length) {
-            responderChat(q, `Estos son los <b>${cercanos.length} lugares más cercanos a tu ubicación</b>:`, cercanos, "", true);
+            const tituloCerca = giro
+              ? `Estos son los <b>${cercanos.length} resultados de ${GIROS_TOTO[giro].nombre}</b> más cercanos a tu ubicación:`
+              : `Estos son los <b>${cercanos.length} lugares más cercanos a tu ubicación</b>:`;
+            responderChat(q, tituloCerca, cercanos, "", true);
           } else {
-            responderChat(q, "No encontré locales con ese filtro cerca de ti por ahora.");
+            responderChat(
+              q,
+              giro === "eventos"
+                ? "Por el momento no hay eventos registrados cerca de tu ubicación. ¡Si conoces uno, avísanos para subirlo!"
+                : "No encontré locales con ese filtro cerca de ti por ahora.",
+              [],
+              giro === "eventos" ? botonRecomendarWA("eventos en la zona") : ""
+            );
           }
         };
 
@@ -2084,6 +2096,20 @@
             () => responderChat(q, "Necesito permiso de ubicación para calcular qué queda más cerca de ti. También puedes explorar el mapa directo:", [], `<button class="chat-extra-btn" onclick="irAlMapaDesdeChat('')">🗺️ Abrir mapa</button>`)
           );
         }
+        return;
+      }
+
+      if (giro === "eventos" && !negocioMencionado) {
+        let base = filtrarPorGiro("eventos");
+        if (quiereAbierto) base = base.filter(esAbierto);
+        responderChat(
+          q,
+          base.length
+            ? `Esto es lo que tengo en <b>${GIROS_TOTO.eventos.nombre}</b>:`
+            : `Por el momento no hay eventos registrados en la zona. ¡Si conoces uno, avísanos para subirlo!`,
+          base,
+          base.length ? "" : botonRecomendarWA("eventos en la zona")
+        );
         return;
       }
 
