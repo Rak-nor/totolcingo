@@ -772,7 +772,7 @@
       <div class="quick-qs" id="quickQs">
         <!-- Filas 1 a 4 (Visibles al inicio) -->
         <button class="q-btn" data-q="abierto">🟢 Abierto ahora</button>
-        <button class="q-btn" data-q="envio">🛵 Envío a domicilio</button>
+        <button class="q-btn" data-q="envio">🏠 Servicio a domicilio</button>
         <button class="q-btn" data-q="antojo">🌮 Comida</button>
 
         <button class="q-btn" data-q="snacks_postres">🍨 Snacks y postres</button>
@@ -872,7 +872,7 @@
       <div class="faq-list">
         <button class="faq-chip" data-ask="¿A qué hora cierra ARMIR?">🕒 ¿A qué hora cierra ARMIR?</button>
         <button class="faq-chip" data-ask="¿Dónde está ARMIR?">📍 ¿Dónde está ARMIR?</button>
-        <button class="faq-chip" data-ask="¿ARMIR tiene envío a domicilio?">🛵 ¿ARMIR tiene envío?</button>
+        <button class="faq-chip" data-ask="¿ARMIR tiene servicio a domicilio?">🏠 ¿ARMIR tiene servicio a domicilio?</button>
         <button class="faq-chip" data-ask="¿Qué métodos de pago acepta ARMIR?">💳 ¿Qué pagos acepta ARMIR?</button>
         <button class="faq-chip" data-ask="¿Qué vende ARMIR?">📋 ¿Qué vende ARMIR?</button>
         <button class="faq-chip" data-ask="¿Qué servicios tiene ARMIR?">🏢 ¿Qué servicios tiene ARMIR?</button>
@@ -918,7 +918,7 @@
       <ul class="check-list">
         <li>✅ Hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
-        <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
+        <li>✅ Horario, métodos de pago y si tienes envío o servicio a domicilio</li>
         <li>✅ Ubicación exacta en el mapa y WhatsApp de contacto</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
@@ -1074,6 +1074,18 @@
 
     function esNoComida(b) {
       return /inmueble|renta|salón|salon|evento|feria|fiesta|ropa|boutique|zapater|calzado|servicio|clínica|clinica|sanatorio|consultorio|terapia|fisioterap|farmacia|oficio|taller|salud|gym|gimnasio|deporte|cancha|estética|estetica|barber|maquillaje|accesorio|veterinari|forrajer|mascota|tienda|abarrote|agua|gas|purificador|mandad|transport|taxi|auto|refaccion|tlapaler|ferreter|tic|cómputo|computo|papeler|regalo|flor|clase|curso|escuela|entretenimiento/i.test(b.categoria);
+    }
+
+    function usaServicioDomicilio(b) {
+      return /inmueble|renta|servicio|oficio|clínica|clinica|sanatorio|consultorio|terapia|fisioterap|salud|taller|auto|estética|estetica|barber|belleza|gym|veterinari|tic|cómputo|computo|clase|curso|escuela|salón|salon|evento|transporte|armir/i.test(`${b.categoria} ${b.nombre}`);
+    }
+
+    function etiquetaDomicilio(b) {
+      return usaServicioDomicilio(b) ? "🏠 Servicio a domicilio" : "🛵 Envío a domicilio";
+    }
+
+    function textoDomicilio(b) {
+      return usaServicioDomicilio(b) ? "servicio a domicilio" : "envío a domicilio";
     }
 
     function esAbierto(b) {
@@ -1463,7 +1475,7 @@
             <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
               ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
-              ${b.envio ? " · 🛵 Envío disponible" : ""}${textoDistanciaHTML(b)}
+              ${b.envio ? ` · ${etiquetaDomicilio(b)}` : ""}${textoDistanciaHTML(b)}
             </p>
           </div>
         </div>
@@ -1610,7 +1622,8 @@
 
     const PALABRAS_INTENCION = new Set([
       "abierto","abiertos","abierta","abiertas","ahorita","ahora","todavia","disponible","disponibles",
-      "envio","domicilio","traigan","llevan","lleven","reparto","delivery",
+      "envio","envios","domicilio","domicilios","traigan","traen","llevan","lleven","reparto","delivery",
+      "visita","visitas","casa","vienen","viene","van","va","acuden","atencion",
       "comer","cenar","desayunar","almorzar","hambre","antojo","antojos","comida",
       "rentar","alquilar","renta","rentas",
       "tarjeta","tarjetas","credito","debito","terminal","tdc","tdd",
@@ -1985,7 +1998,7 @@
       const preguntaHorario = /\b(hora|horas|hr|hrs|cierra|cierran|abre|abren|horario|horarios|esta abierto|abierto)\b/.test(norm);
       const preguntaUbicacion = /\b(donde esta|donde queda|direccion|ubicacion|como llego|como llegar|mapa)\b/.test(norm);
       const preguntaContacto = /\b(whatsapp|numero|telefono|contacto|tel|llamar|marcar)\b/.test(norm);
-      const preguntaEnvio = /\b(envio|domicilio|reparto|llevan|traen|delivery)\b/.test(norm);
+      const preguntaEnvio = /\b(envio|envios|domicilio|domicilios|reparto|llevan|traen|traigan|delivery|servicio a domicilio|va a domicilio|van a domicilio|viene a casa|vienen a casa|visita a domicilio|visitas a domicilio|atencion a domicilio)\b/.test(norm);
       const preguntaPagos = /\b(pago|pagos|tarjeta|transferencia|efectivo|acepta|aceptan|terminal|cobran)\b/.test(norm);
       const preguntaMenu = /\b(vende|venden|ofrece|ofrecen|menu|precios|precio|cuesta|cuestan|productos|servicios)\b/.test(norm);
 
@@ -2021,11 +2034,13 @@
           return;
         }
         if (preguntaEnvio) {
+          const txtDom = textoDomicilio(b);
+          const iconoDom = usaServicioDomicilio(b) ? "🏠" : "🛵";
           responderChat(
             q,
             b.envio
-              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>envío a domicilio</b> 🛵.`
-              : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con envío a domicilio activo, pero puedes confirmar directo por WhatsApp.`,
+              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>${txtDom}</b> ${iconoDom}.`
+              : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con ${txtDom} activo, pero puedes confirmar directo por WhatsApp.`,
             [b]
           );
           return;
@@ -2055,7 +2070,7 @@
       const quiereTarde = /\b(cierra tarde|cierran tarde|noche|nocturno|despues de las 9|despues de las 10|de noche)\b/.test(norm);
       const quiereTemprano = /\b(abre temprano|abren temprano|temprano|en la manana|muy temprano)\b/.test(norm);
       const quiereAbierto = /\b(abierto|abiertos|abierta|abiertas|ahorita|ahora|todavia|disponible|disponibles)\b/.test(norm);
-      const quiereEnvio = /\b(envio|domicilio|traigan|llevan|lleven|reparto|delivery)\b/.test(norm);
+      const quiereEnvio = /\b(envio|envios|domicilio|domicilios|traigan|traen|llevan|lleven|reparto|delivery|servicio a domicilio|va a domicilio|van a domicilio|viene a casa|vienen a casa|visita a domicilio|visitas a domicilio|atencion a domicilio)\b/.test(norm);
       const quiereTarjeta = /\b(tarjeta|tarjetas|credito|debito|terminal|tdc|tdd)\b/.test(norm);
       const quiereTransferencia = /\b(transferencia|transferencias|spei|deposito|clabe)\b/.test(norm);
       const quiereEfectivo = /\b(efectivo|cash)\b/.test(norm);
@@ -2135,7 +2150,7 @@
 
       const etiquetasFiltro = [];
       if (quiereAbierto) etiquetasFiltro.push("abiertos ahora");
-      if (quiereEnvio) etiquetasFiltro.push("con envío a domicilio");
+      if (quiereEnvio) etiquetasFiltro.push("con envío o servicio a domicilio");
       if (filtroPago) etiquetasFiltro.push(`que aceptan ${filtroPago}`);
       const textoFiltros = etiquetasFiltro.join(" y ");
 
@@ -2230,7 +2245,7 @@
           const env = NEGOCIOS.filter(b => b.envio);
           responderChat(
             btn.textContent,
-            env.length ? "Estos negocios cuentan con <b>envío a domicilio</b>:" : "Por ahora ninguno tiene envío activo.",
+            env.length ? "Estos negocios y servicios cuentan con <b>envío o servicio a domicilio</b>:" : "Por ahora ninguno tiene envío o servicio a domicilio activo.",
             env
           );
         } else {
