@@ -955,57 +955,7 @@
     const PITCH_INICIAL = 30;
     const WA_ADMIN = "525564022455";
 
-    const RESPALDO_NEGOCIOS = [
-      {
-        id: "local-en-renta-totolcingo",
-        nombre: "Local en Renta (4x3 mts)",
-        categoria: "Inmuebles",
-        emoji: "🏠",
-        color: "#0d9488",
-        coords: [-98.9602220, 19.6170464],
-        direccion: "San Miguel Totolcingo",
-        horarioTexto: "Informes 9:00 AM – 8:00 PM",
-        openHour: 9, closeHour: 20,
-        envio: false,
-        whatsapp: "525564022455",
-        descripcion: "Local comercial en renta en excelente ubicación, medidas de 4x3 metros con baño incluido.",
-        menu: [
-          { item: "Renta mensual", precio: "$2,500" },
-          { item: "Medidas", precio: "4x3 mts" },
-          { item: "Baño", precio: "Incluido" }
-        ],
-        fotos: [],
-        vencimiento: "",
-        destacado: false,
-        pagos: [],
-        _rand: Math.random()
-      },
-      {
-        id: "codigo-y-maquina",
-        nombre: "Código y Máquina — Galería",
-        categoria: "Servicios",
-        emoji: "⚙️",
-        color: "#1e293b",
-        coords: [-98.9605344, 19.6178489],
-        direccion: "San Miguel Totolcingo",
-        horarioTexto: "10:00 AM – 7:00 PM",
-        openHour: 10, closeHour: 19,
-        envio: true,
-        whatsapp: "525564022455",
-        descripcion: "Galería de fabricación digital: impresión 3D, grabado láser y piezas personalizadas.",
-        menu: [
-          { item: "Grabado láser personalizado", precio: "Cotizar" },
-          { item: "Impresión 3D (PLA / PETG / Resina)", precio: "Cotizar" }
-        ],
-        fotos: [],
-        vencimiento: "",
-        destacado: false,
-        pagos: [],
-        _rand: Math.random()
-      }
-    ];
-
-    let NEGOCIOS = [...RESPALDO_NEGOCIOS];
+    let NEGOCIOS = [];
     let filtroActual = "Todos";
     let busquedaActual = "";
     let seleccionadoId = "";
@@ -1130,14 +1080,22 @@
       return h >= b.openHour && h < b.closeHour;
     }
 
+    function esArmir(b) {
+      return /armir/i.test(b.id || "") || /armir/i.test(b.nombre || "");
+    }
+
     function ordenarPorDistancia(lista) {
       if (!userCoords) return ordenarNegocios(lista);
       return [...lista].sort((a, b) => distanciaMetros(userCoords, a.coords) - distanciaMetros(userCoords, b.coords));
     }
 
-    // Orden justo: 1) Destacados, 2) Abiertos ahora, 3) Rotación aleatoria en cada visita
+    // Orden justo: 1) ARMIR, 2) Destacados, 3) Abiertos ahora, 4) Rotación aleatoria en cada visita
     function ordenarNegocios(lista) {
       return [...lista].sort((a, b) => {
+        const aArmir = esArmir(a) ? 1 : 0;
+        const bArmir = esArmir(b) ? 1 : 0;
+        if (aArmir !== bArmir) return bArmir - aArmir;
+
         const aDest = a.destacado ? 1 : 0;
         const bDest = b.destacado ? 1 : 0;
         if (aDest !== bDest) return bDest - aDest;
@@ -1185,57 +1143,62 @@
     async function cargarNegociosDesdeSheet() {
       if (!SHEET_CSV_URL || !SHEET_CSV_URL.startsWith("http")) return;
       try {
-        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+        let res;
+        try {
+          res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
+        } catch (_) {
+          res = await fetch(SHEET_CSV_URL);
+        }
         if (!res.ok) throw new Error("HTTP " + res.status);
+
         const csvText = await res.text();
         const rows = parseCSV(csvText);
-        if (rows.length < 2) return;
+        if (rows.length < 2) throw new Error("Hoja sin registros");
 
-        const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").toLowerCase().trim());
-        const idx = name => headers.indexOf(name);
+        const headers = rows[0].map(h =>
+          h.replace(/^\uFEFF/, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
+        );
+        const get = (row, name) => {
+          const i = headers.indexOf(name);
+          return i >= 0 && row[i] !== undefined ? String(row[i]).trim() : "";
+        };
 
-        const cargados = rows.slice(1).map(r => {
-          const activoVal = (r[idx("activo")] || "").trim().toUpperCase();
-          if (activoVal !== "SI" && activoVal !== "SÍ" && activoVal !== "TRUE") return null;
+        const cargados = rows.slice(1).map((r, filaIdx) => {
+          const activoVal = get(r, "activo").toUpperCase();
+          if (headers.includes("activo") && !["SI", "SÍ", "TRUE", "1"].includes(activoVal)) return null;
 
-          const lat = normalizarCoord(r[idx("latitud")], 90);
-          const lng = normalizarCoord(r[idx("longitud")], 180);
+          const lat = normalizarCoord(get(r, "latitud"), 90);
+          const lng = normalizarCoord(get(r, "longitud"), 180);
           if (isNaN(lat) || isNaN(lng)) return null;
 
-          const menuRaw = r[idx("menu")] || "";
+          const nombre = get(r, "nombre") || "Negocio local";
+          const id = get(r, "id") || `${normalizarTexto(nombre).replace(/\s+/g, "-")}-${filaIdx}`;
+
+          const menuRaw = get(r, "menu");
           const menu = menuRaw.split(";").map(p => p.trim()).filter(Boolean).map(p => {
             const [item, precio] = p.split("|");
             return { item: (item || "").trim(), precio: (precio || "").trim() };
           });
 
-          const fotosIdx = idx("fotos");
-          const fotosRaw = fotosIdx >= 0 ? (r[fotosIdx] || "") : "";
-          const fotos = fotosRaw.split(";").map(u => u.trim()).filter(Boolean).slice(0, 3);
-
-          const vencIdx = idx("vencimiento");
-          const vencimiento = vencIdx >= 0 ? (r[vencIdx] || "").trim() : "";
-
-          const destIdx = idx("destacado");
-          const destacado = destIdx >= 0 && ["SI", "SÍ", "TRUE"].includes((r[destIdx] || "").trim().toUpperCase());
-
-          const pagosIdx = idx("pagos");
-          const pagosRaw = pagosIdx >= 0 ? (r[pagosIdx] || "") : "";
-          const pagos = pagosRaw.split(/[;,]/).map(p => p.trim()).filter(Boolean);
+          const fotos = get(r, "fotos").split(";").map(u => u.trim()).filter(Boolean).slice(0, 3);
+          const vencimiento = get(r, "vencimiento");
+          const destacado = ["SI", "SÍ", "TRUE", "1"].includes(get(r, "destacado").toUpperCase());
+          const pagos = get(r, "pagos").split(/[;,]/).map(p => p.trim()).filter(Boolean);
 
           return {
-            id: r[idx("id")] || r[idx("nombre")].toLowerCase().replace(/\s+/g, "-"),
-            nombre: r[idx("nombre")] || "Negocio local",
-            categoria: r[idx("categoria")] || "Local",
-            emoji: r[idx("emoji")] || "📍",
-            color: r[idx("color")] || "#0f172a",
+            id,
+            nombre,
+            categoria: get(r, "categoria") || "Local",
+            emoji: get(r, "emoji") || "📍",
+            color: get(r, "color") || "#0f172a",
             coords: [lng, lat],
-            direccion: r[idx("direccion")] || "San Miguel Totolcingo",
-            horarioTexto: r[idx("horario_texto")] || "Horario por confirmar",
-            openHour: parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8,
-            closeHour: parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21,
-            envio: ["SI", "SÍ", "TRUE"].includes((r[idx("envio")] || "").trim().toUpperCase()),
-            whatsapp: (r[idx("whatsapp")] || "").replace(/\D/g, ""),
-            descripcion: r[idx("descripcion")] || "",
+            direccion: get(r, "direccion") || "San Miguel Totolcingo",
+            horarioTexto: get(r, "horario_texto") || "Horario por confirmar",
+            openHour: parseFloat((get(r, "hora_apertura") || "8").replace(",", ".")) || 8,
+            closeHour: parseFloat((get(r, "hora_cierre") || "21").replace(",", ".")) || 21,
+            envio: ["SI", "SÍ", "TRUE", "1"].includes(get(r, "envio").toUpperCase()),
+            whatsapp: get(r, "whatsapp").replace(/\D/g, ""),
+            descripcion: get(r, "descripcion"),
             menu,
             fotos,
             vencimiento,
@@ -1245,11 +1208,11 @@
           };
         }).filter(Boolean);
 
-        if (cargados.length > 0) {
-          NEGOCIOS = cargados;
-        }
+        NEGOCIOS = cargados;
       } catch (err) {
-        console.warn("Usando respaldo local:", err);
+        NEGOCIOS = [];
+        console.error("Error al cargar Google Sheet:", err);
+        showToast("Error cargando Sheet: " + err.message);
       }
     }
 
@@ -1306,7 +1269,7 @@
     });
 
     map.on("load", async () => {
-      // Círculo sutil de cobertura (3 km a la redonda)
+      // Círculo de cobertura activo en tono verde (3 km a la redonda)
       const radioGeoJSON = crearCirculoGeoJSON(CENTRO_TOTOLCINGO, RADIO_COBERTURA_KM);
       map.addSource("zona-cobertura", { type: "geojson", data: radioGeoJSON });
       map.addLayer({
@@ -1314,8 +1277,8 @@
         type: "fill",
         source: "zona-cobertura",
         paint: {
-          "fill-color": "#d97706",
-          "fill-opacity": 0.06
+          "fill-color": "#22c55e",
+          "fill-opacity": 0.12
         }
       });
       map.addLayer({
@@ -1323,16 +1286,16 @@
         type: "line",
         source: "zona-cobertura",
         paint: {
-          "line-color": "#d97706",
+          "line-color": "#16a34a",
           "line-width": 2,
-          "line-opacity": 0.45,
+          "line-opacity": 0.6,
           "line-dasharray": [4, 3]
         }
       });
 
       await cargarNegociosDesdeSheet();
-      const galeria = NEGOCIOS.find(n => n.id === "codigo-y-maquina" || /código y máquina/i.test(n.nombre));
-      seleccionadoId = galeria ? galeria.id : (NEGOCIOS[0]?.id || "");
+      const armir = NEGOCIOS.find(esArmir);
+      seleccionadoId = armir ? armir.id : (NEGOCIOS[0]?.id || "");
       renderChips();
       renderTodo();
       map.jumpTo({ center: CENTRO_TOTOLCINGO, zoom: ZOOM_INICIAL, pitch: PITCH_INICIAL, bearing: -15 });
@@ -1871,19 +1834,16 @@
         const nomNorm = normalizarTexto(b.nombre);
         if (!nomNorm) return;
 
-        // Coincidencia exacta del nombre completo dentro de la pregunta
         if (norm.includes(nomNorm)) {
           const score = 100 + nomNorm.length;
           if (score > mejorScore) { mejorScore = score; mejor = b; }
           return;
         }
 
-        // Coincidencia por palabras distintivas del nombre
         const palabrasNom = nomNorm.split(" ").filter(w => w.length >= 3 && !GENERICOS_NOMBRE.has(w));
         const coincidencias = palabrasNom.filter(w => new RegExp(`\\b${w}`).test(norm));
         if (coincidencias.length > 0) {
           const score = coincidencias.length * 20 + coincidencias.join("").length;
-          // Evitar falsos positivos si el nombre tenía muchas palabras y solo coincidió una muy corta
           if (coincidencias.length >= 1 && (coincidencias[0].length >= 4 || coincidencias.length >= 2)) {
             if (score > mejorScore) { mejorScore = score; mejor = b; }
           }
@@ -1940,13 +1900,11 @@
       const norm = normalizarTexto(q);
       const tokens = norm.split(" ").filter(Boolean);
 
-      // 1. Despedidas y agradecimientos
       if (/^(muchas )?(gracias|grx|te agradezco|mil gracias|ok gracias|vale gracias|adios|bye|hasta luego|nos vemos|chao)\b/.test(norm)) {
         responderChat(q, "¡Para servirte! Aquí ando en <b>Totolcingo.mx</b> cuando se te ofrezca algo más.");
         return;
       }
 
-      // 2. BLOQUE C — Compendio FAQ sobre Toto, cobertura, registro, app, ARMIR y reportes
       if (/\b(tiene costo|es gratis|cuesta usar|cobran por usar|gratis usar)\b/.test(norm)) {
         responderChat(
           q,
@@ -2021,7 +1979,6 @@
         return;
       }
 
-      // 3. BLOQUE A — Preguntas directas sobre un negocio en específico
       const negocioMencionado = encontrarNegocioMencionado(norm);
       const preguntaHorario = /\b(hora|horas|hr|hrs|cierra|cierran|abre|abren|horario|horarios|esta abierto|abierto)\b/.test(norm);
       const preguntaUbicacion = /\b(donde esta|donde queda|direccion|ubicacion|como llego|como llegar|mapa)\b/.test(norm);
@@ -2092,7 +2049,6 @@
         }
       }
 
-      // 4. BLOQUE B — Búsquedas prácticas del día (cercanía, cierra tarde, abre temprano, pagos, envío)
       const quiereCerca = /\b(cerca de mi|mas cerca|cercano|cercanos|cercana|cercanas|cerquita)\b/.test(norm);
       const quiereTarde = /\b(cierra tarde|cierran tarde|noche|nocturno|despues de las 9|despues de las 10|de noche)\b/.test(norm);
       const quiereTemprano = /\b(abre temprano|abren temprano|temprano|en la manana|muy temprano)\b/.test(norm);
@@ -2106,7 +2062,6 @@
       const giro = detectarGiro(norm, tokens);
       const keywords = tokens.filter(t => t.length >= 2 && !STOPWORDS_TOTO.has(t) && !PALABRAS_INTENCION.has(t));
 
-      // Búsqueda por cercanía con GPS
       if (quiereCerca) {
         const responderCercanos = () => {
           let base = giro ? filtrarPorGiro(giro) : [...NEGOCIOS];
@@ -2132,7 +2087,6 @@
         return;
       }
 
-      // Búsqueda por horario nocturno o matutino
       if (quiereTarde && keywords.length === 0) {
         const base = (giro ? filtrarPorGiro(giro) : NEGOCIOS).filter(b => b.closeHour >= 21);
         responderChat(
