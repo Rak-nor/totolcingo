@@ -117,24 +117,45 @@
       box-shadow: 0 3px 10px rgba(15,23,42,0.1);
       cursor: pointer; transition: all 0.15s;
     }
-    .chip.active { background: var(--primary); color: var(--white); }
+    .chip.chip-near {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      font-weight: 800;
+    }
+    .chip.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .chip.chip-near.active { background: #2563eb; color: var(--white); border-color: #2563eb; }
 
     #map { position: fixed; inset: 0; width: 100%; height: 100%; }
     .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { display: none !important; }
 
+    /* 3 botones limpios con micro-etiqueta a la derecha */
     .map-controls {
       position: fixed; right: 12px; top: calc(env(safe-area-inset-top) + 182px);
       z-index: 20; display: none; flex-direction: column; gap: 8px;
     }
     .ctrl-btn {
-      width: 44px; height: 44px; border-radius: 14px; border: none;
+      width: 54px; height: 50px; border-radius: 14px; border: 1px solid #e2e8f0;
       background: var(--white); color: var(--dark);
       box-shadow: var(--shadow); cursor: pointer;
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 13px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 4px 2px;
+      transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .ctrl-btn svg {
+      width: 19px; height: 19px;
+      display: block; flex-shrink: 0;
+    }
+    .ctrl-btn .ctrl-icon-txt {
+      font-size: 13px; font-weight: 900; line-height: 1;
+    }
+    .ctrl-btn .ctrl-label {
+      font-size: 9.5px; font-weight: 800; line-height: 1;
+      letter-spacing: -0.1px;
     }
     .ctrl-btn:active { transform: scale(0.94); }
-    .ctrl-btn.active { background: var(--primary); color: var(--white); }
+    .ctrl-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .ctrl-btn.gps-active { background: #2563eb; color: var(--white); border-color: #2563eb; }
 
     .biz-pin-wrap { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
     .biz-pin-label {
@@ -179,6 +200,10 @@
       font-size: 10px; font-weight: 800;
       padding: 2px 7px; border-radius: 999px;
       margin-bottom: 3px;
+    }
+    .dist-pill {
+      color: #2563eb;
+      font-weight: 700;
     }
 
     /* Etiquetas de métodos de pago */
@@ -375,21 +400,30 @@
     .q-btn.extra-cat { display: none; }
     .quick-qs.expanded .q-btn.extra-cat { display: flex; }
 
-    .toggle-cats-btn {
-      align-self: center;
+    .chat-actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin: 2px 0 12px;
+    }
+    .toggle-cats-btn, .faq-open-btn {
       background: transparent;
       border: 1px solid #cbd5e1;
       color: var(--muted);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .toggle-cats-btn:active {
-      background: #f1f5f9;
-      color: var(--dark);
+    .faq-open-btn {
+      background: var(--accent-soft);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: #92400e;
+    }
+    .toggle-cats-btn:active, .faq-open-btn:active {
+      transform: scale(0.96);
     }
 
     .chat-log { display: flex; flex-direction: column; gap: 10px; }
@@ -431,7 +465,7 @@
     .c-btn-wa { background: #dcfce7; color: #15803d; padding: 7px 11px; }
 
     .chat-extra-btn {
-      display: inline-block; margin-top: 9px;
+      display: inline-block; margin-top: 9px; margin-right: 6px;
       background: var(--accent-soft); color: #92400e;
       border: 1px solid #fcd34d;
       padding: 8px 12px; border-radius: 11px;
@@ -545,6 +579,36 @@
     .btn-wa-solid { background: #16a34a; color: var(--white); grid-column: 1 / -1; }
     .btn-maps { background: #f1f5f9; color: var(--primary); }
     .btn-fav { background: var(--accent-soft); color: #92400e; }
+
+    /* Modal Compendio de Preguntas Frecuentes */
+    .faq-group-title {
+      margin: 14px 0 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+    .faq-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .faq-chip {
+      border: 1px solid #e2e8f0;
+      background: var(--bg);
+      color: var(--dark);
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .faq-chip:active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
 
     .register-modal {
       background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
@@ -665,11 +729,30 @@
 
   <div id="map"></div>
 
+  <!-- Solo 3 botones limpios con micro-etiqueta -->
   <div class="map-controls" id="mapControls">
-    <button class="ctrl-btn active" id="btn3D" title="Cambiar 2D/3D">3D</button>
-    <button class="ctrl-btn" id="btnCenter" title="Centrar en Totolcingo">🎯</button>
-    <button class="ctrl-btn" id="btnGPS" title="Mi ubicación real">🧭</button>
-    <button class="ctrl-btn" id="btnNorth" title="Apuntar al Norte">N</button>
+    <button class="ctrl-btn" id="btnGPS" title="Ir a mi ubicación">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <circle cx="12" cy="12" r="7"></circle>
+        <line x1="12" y1="2" x2="12" y2="5"></line>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="5" y2="12"></line>
+        <line x1="19" y1="12" x2="22" y2="12"></line>
+      </svg>
+      <span class="ctrl-label">Mi ub.</span>
+    </button>
+    <button class="ctrl-btn" id="btnCenter" title="Ver zona de cobertura de 3 km">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"></circle>
+        <path d="M12 8a2.5 2.5 0 0 0-2.5 2.5C9.5 12.6 12 15.5 12 15.5s2.5-2.9 2.5-5A2.5 2.5 0 0 0 12 8z"></path>
+      </svg>
+      <span class="ctrl-label">Ver 3 km</span>
+    </button>
+    <button class="ctrl-btn active" id="btn3D" title="Cambiar vista 3D / 2D">
+      <span class="ctrl-icon-txt" id="btn3DVal">3D</span>
+      <span class="ctrl-label">Vista</span>
+    </button>
   </div>
 
   <div class="carousel-wrap" id="carousel"></div>
@@ -726,7 +809,10 @@
         <button class="q-btn extra-cat" data-q="eventos">🎉 Eventos</button>
       </div>
 
-      <button type="button" class="toggle-cats-btn" id="toggleCatsBtn">Ver más categorías ▾</button>
+      <div class="chat-actions-row">
+        <button type="button" class="toggle-cats-btn" id="toggleCatsBtn">Ver más categorías ▾</button>
+        <button type="button" class="faq-open-btn" id="openFaqBtn">💡 ¿Qué puedo preguntar?</button>
+      </div>
 
       <div class="chat-log" id="chatLog">
         <div class="bubble bot">¿Qué buscas hoy en <b>Totolcingo</b>?</div>
@@ -773,6 +859,43 @@
 
   <div class="sheet-backdrop" id="detailBackdrop">
     <div class="sheet" id="detailContent"></div>
+  </div>
+
+  <!-- Modal Compendio de Preguntas Frecuentes -->
+  <div class="sheet-backdrop" id="faqBackdrop">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h2 style="margin:0 0 4px;font-size:19px;">💡 ¿Qué le puedes preguntar a Toto?</h2>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted);">Toca cualquier ejemplo para probarlo o escribe el nombre de cualquier negocio.</p>
+
+      <div class="faq-group-title">Sobre un negocio en específico</div>
+      <div class="faq-list">
+        <button class="faq-chip" data-ask="¿A qué hora cierra La Michoacana?">🕒 ¿A qué hora cierra La Michoacana?</button>
+        <button class="faq-chip" data-ask="¿Dónde está Farmacia San Miguel?">📍 ¿Dónde está Farmacia San Miguel?</button>
+        <button class="faq-chip" data-ask="¿Alitas y snacks Remi tiene envío a domicilio?">🛵 ¿Alitas Remi tiene envío?</button>
+        <button class="faq-chip" data-ask="¿Qué métodos de pago acepta Código y Máquina?">💳 ¿Qué pagos acepta Código y Máquina?</button>
+        <button class="faq-chip" data-ask="¿Qué vende Cremería Totolandia?">📋 ¿Qué vende Cremería Totolandia?</button>
+      </div>
+
+      <div class="faq-group-title">Búsquedas rápidas del día</div>
+      <div class="faq-list">
+        <button class="faq-chip" data-ask="¿Qué negocios están más cerca de mí?">📍 ¿Qué está más cerca de mí?</button>
+        <button class="faq-chip" data-ask="¿Qué negocios cierran tarde?">🌙 ¿Qué cierra tarde?</button>
+        <button class="faq-chip" data-ask="¿Qué negocios abren temprano?">☀️ ¿Qué abre temprano?</button>
+        <button class="faq-chip" data-ask="¿Qué negocios aceptan tarjeta?">💳 ¿Quién acepta tarjeta?</button>
+        <button class="faq-chip" data-ask="¿Qué negocios aceptan transferencia?">🏦 ¿Quién acepta transferencia?</button>
+      </div>
+
+      <div class="faq-group-title">Sobre Toto y cómo anunciarse</div>
+      <div class="faq-list">
+        <button class="faq-chip" data-ask="¿Tiene costo usar Toto?">🆓 ¿Tiene costo usar Toto?</button>
+        <button class="faq-chip" data-ask="¿Qué zonas abarca totolcingo.mx?">🗺️ ¿Qué zonas abarca?</button>
+        <button class="faq-chip" data-ask="¿Cuánto cuesta anunciar mi negocio?">🚀 ¿Cuánto cuesta anunciarse?</button>
+        <button class="faq-chip" data-ask="¿Cómo instalo Toto en mi celular?">📲 ¿Cómo la instalo como app?</button>
+        <button class="faq-chip" data-ask="¿Quién respalda totolcingo.mx?">🏢 ¿Quién respalda Totolcingo.mx?</button>
+        <button class="faq-chip" data-ask="Quiero reportar un horario o dato incorrecto">🛠️ Reportar un dato</button>
+      </div>
+    </div>
   </div>
 
   <!-- Visor pantalla completa para fotos -->
@@ -890,6 +1013,7 @@
     let favoritos = JSON.parse(localStorage.getItem("totolcingo_favs") || "[]");
     let markersMap = [];
     let userMarker = null;
+    let userCoords = null;
 
     function escapeHTML(str) {
       return String(str).replace(/[&<>"']/g, m => ({
@@ -925,6 +1049,58 @@
       };
     }
 
+    function distanciaMetros(coordsA, coordsB) {
+      if (!coordsA || !coordsB) return Infinity;
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(coordsB[1] - coordsA[1]);
+      const dLng = toRad(coordsB[0] - coordsA[0]);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(coordsA[1])) * Math.cos(toRad(coordsB[1])) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatearDistancia(metros) {
+      if (!isFinite(metros)) return "";
+      if (metros < 1000) return `a ${Math.round(metros / 10) * 10 || 10} m`;
+      return `a ${(metros / 1000).toFixed(1)} km`;
+    }
+
+    function textoDistanciaHTML(b) {
+      if (!userCoords) return "";
+      const dist = formatearDistancia(distanciaMetros(userCoords, b.coords));
+      return dist ? ` · <span class="dist-pill">📍 ${dist}</span>` : "";
+    }
+
+    function solicitarUbicacion(onSuccess, onError) {
+      if (!navigator.geolocation) {
+        showToast("Tu navegador no soporta GPS");
+        if (onError) onError();
+        return;
+      }
+      showToast("Buscando tu ubicación...");
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = [pos.coords.longitude, pos.coords.latitude];
+          if (!userMarker) {
+            const dot = document.createElement("div");
+            dot.className = "user-dot";
+            userMarker = new maplibregl.Marker({ element: dot }).setLngLat(userCoords).addTo(map);
+          } else {
+            userMarker.setLngLat(userCoords);
+          }
+          document.getElementById("btnGPS").classList.add("gps-active");
+          if (onSuccess) onSuccess(userCoords);
+        },
+        () => {
+          showToast("Activa el permiso de ubicación en tu navegador");
+          if (onError) onError();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
     function renderPagos(pagos = [], compact = false) {
       if (!pagos || !pagos.length) return "";
       const iconos = {
@@ -952,6 +1128,11 @@
       const now = new Date();
       const h = now.getHours() + now.getMinutes() / 60;
       return h >= b.openHour && h < b.closeHour;
+    }
+
+    function ordenarPorDistancia(lista) {
+      if (!userCoords) return ordenarNegocios(lista);
+      return [...lista].sort((a, b) => distanciaMetros(userCoords, a.coords) - distanciaMetros(userCoords, b.coords));
     }
 
     // Orden justo: 1) Destacados, 2) Abiertos ahora, 3) Rotación aleatoria en cada visita
@@ -1101,6 +1282,7 @@
 
       const cont = document.getElementById("chipsContainer");
       cont.innerHTML = `
+        <button class="chip chip-near ${filtroActual === "Cerca" ? "active" : ""}" data-filter="Cerca">📍 Cerca de mí</button>
         <button class="chip ${filtroActual === "Todos" ? "active" : ""}" data-filter="Todos">Todos</button>
         <button class="chip ${filtroActual === "Abierto" ? "active" : ""}" data-filter="Abierto">🟢 Abierto ahora</button>
         <button class="chip ${filtroActual === "Tarjeta" ? "active" : ""}" data-filter="Tarjeta">💳 Tarjeta</button>
@@ -1159,7 +1341,7 @@
     function obtenerFiltrados() {
       const filtrados = NEGOCIOS.filter(b => {
         const matchCat =
-          filtroActual === "Todos" ? true :
+          filtroActual === "Todos" || filtroActual === "Cerca" ? true :
           filtroActual === "Abierto" ? esAbierto(b) :
           filtroActual === "Tarjeta" ? tienePago(b, "tarjeta") :
           filtroActual === "Transferencia" ? tienePago(b, "transferencia") :
@@ -1171,6 +1353,9 @@
         const matchQ = !q || textoNegocio.includes(q);
         return matchCat && matchQ;
       });
+      if (filtroActual === "Cerca" && userCoords) {
+        return ordenarPorDistancia(filtrados);
+      }
       return ordenarNegocios(filtrados);
     }
 
@@ -1214,7 +1399,7 @@
                 <h3 class="card-title">${b.nombre}</h3>
                 <p class="card-meta">
                   ${b.categoria} ·
-                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
+                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoDistanciaHTML(b)}
                 </p>
               </div>
             </div>
@@ -1259,7 +1444,11 @@
       renderChips();
       cambiarTab("map");
       setTimeout(() => {
-        seleccionarNegocio(id, false);
+        if (id) {
+          seleccionarNegocio(id, false);
+        } else {
+          map.flyTo({ center: CENTRO_TOTOLCINGO, zoom: ZOOM_INICIAL, pitch: vista3D ? PITCH_INICIAL : 0, bearing: -15 });
+        }
       }, 140);
     }
 
@@ -1309,7 +1498,7 @@
             <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
               ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
-              ${b.envio ? " · 🛵 Envío disponible" : ""}
+              ${b.envio ? " · 🛵 Envío disponible" : ""}${textoDistanciaHTML(b)}
             </p>
           </div>
         </div>
@@ -1332,9 +1521,9 @@
       document.getElementById("detailBackdrop").classList.add("open");
     }
 
-    function renderTarjetasChat(lista) {
+    function renderTarjetasChat(lista, respetarOrden = false) {
       if (!lista.length) return "";
-      const ordenada = ordenarNegocios(lista);
+      const ordenada = respetarOrden ? lista : ordenarNegocios(lista);
       return `
         <div class="chat-cards">
           ${ordenada.map(b => {
@@ -1348,7 +1537,7 @@
                     ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                     <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.nombre}</div>
                     <div style="font-size:11.5px;color:var(--muted);">
-                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
+                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoDistanciaHTML(b)}
                     </div>
                   </div>
                 </div>
@@ -1375,20 +1564,19 @@
       window._totoAnimTimer = setTimeout(() => avatar.classList.remove("excited"), 800);
     }
 
-    function responderChat(preguntaUsuario, textoBot, negociosEncontrados = [], extraHTML = "") {
+    function responderChat(preguntaUsuario, textoBot, negociosEncontrados = [], extraHTML = "", respetarOrden = false) {
       const log = document.getElementById("chatLog");
       const scroll = document.getElementById("chatScroll");
       log.innerHTML += `
         <div class="bubble user">${escapeHTML(preguntaUsuario)}</div>
         <div class="bubble bot">
           <div>${textoBot}</div>
-          ${renderTarjetasChat(negociosEncontrados)}
+          ${renderTarjetasChat(negociosEncontrados, respetarOrden)}
           ${extraHTML}
         </div>
       `;
       animarToto();
       document.getElementById("chatResetBtn").style.display = "inline-block";
-      document.getElementById("chatInput").placeholder = "Escribe otra pregunta...";
       setTimeout(() => { scroll.scrollTop = scroll.scrollHeight; }, 40);
     }
 
@@ -1396,7 +1584,6 @@
       document.getElementById("chatLog").innerHTML = `<div class="bubble bot">¿Qué buscas hoy en <b>Totolcingo</b>?</div>`;
       document.getElementById("chatScroll").scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("chatResetBtn").style.display = "none";
-      document.getElementById("chatInput").placeholder = "Pregúntale a Toto...";
       animarToto();
     };
 
@@ -1408,8 +1595,39 @@
       btn.textContent = abierto ? "Ver menos categorías ▴" : "Ver más categorías ▾";
     };
 
+    /* Modal de preguntas frecuentes */
+    document.getElementById("openFaqBtn").onclick = () => {
+      document.getElementById("faqBackdrop").classList.add("open");
+    };
+    document.getElementById("faqBackdrop").onclick = e => {
+      if (e.target.id === "faqBackdrop") e.target.classList.remove("open");
+    };
+    document.querySelectorAll(".faq-chip").forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById("faqBackdrop").classList.remove("open");
+        procesarMensajeToto(btn.dataset.ask);
+      };
+    });
+
+    /* Ejemplos rotativos en el buscador de Toto */
+    const PLACEHOLDERS_TOTO = [
+      "Pregúntale a Toto...",
+      "Ej. ¿A qué hora cierra La Michoacana?",
+      "Ej. ¿Qué negocios aceptan tarjeta?",
+      "Ej. ¿Qué está más cerca de mí?",
+      "Ej. ¿Cuánto cuesta anunciarse?"
+    ];
+    let phIdx = 0;
+    setInterval(() => {
+      const inp = document.getElementById("chatInput");
+      if (inp && document.activeElement !== inp && !inp.value) {
+        phIdx = (phIdx + 1) % PLACEHOLDERS_TOTO.length;
+        inp.placeholder = PLACEHOLDERS_TOTO[phIdx];
+      }
+    }, 3600);
+
     /* ============================================================
-       CEREBRO INTELIGENTE DE TOTO
+       CEREBRO INTELIGENTE DE TOTO + COMPENDIO DE PREGUNTAS FRECUENTES
        ============================================================ */
     const STOPWORDS_TOTO = new Set([
       "donde","puedo","quiero","necesito","busco","buscar","hay","algun","alguna","algunos","algunas",
@@ -1419,7 +1637,10 @@
       "oiga","oye","disculpa","saber","ver","ir","a","al","y","o","mi","mis","tu","su","estoy",
       "esta","estan","tienen","tiene","venden","vende","hacer","comprar","pedir","tomar","encontrar",
       "recomiendas","recomienda","pasame","dime","sabes","si","deja","quien","quienes","algo",
-      "acepta","aceptan","acepten","recibe","reciben","pagar","pago","pagos","metodo","metodos","negocio","negocios"
+      "acepta","aceptan","acepten","recibe","reciben","pagar","pago","pagos","metodo","metodos",
+      "negocio","negocios","local","locales","hora","horas","hr","hrs","cierra","cierran","abre","abren",
+      "horario","horarios","direccion","ubicacion","llego","llegar","numero","telefono","whatsapp",
+      "cuesta","cuestan","precio","precios","menu","mas","muy","estan","son","es"
     ]);
 
     const PALABRAS_INTENCION = new Set([
@@ -1429,7 +1650,7 @@
       "rentar","alquilar","renta","rentas",
       "tarjeta","tarjetas","credito","debito","terminal","tdc","tdd",
       "transferencia","transferencias","spei","deposito","clabe",
-      "efectivo","cash"
+      "efectivo","cash","tarde","noche","temprano","manana","cercano","cercanos","cercana","cercanas"
     ]);
 
     const GIROS_TOTO = {
@@ -1638,6 +1859,40 @@
       }
     };
 
+    const GENERICOS_NOMBRE = new Set([
+      "la","el","los","las","de","del","y","en","san","miguel","totolcingo","local","galeria","renta","farmacia","cremeria","purificadora","sanatorio","alitas","snacks","4x3","mts"
+    ]);
+
+    function encontrarNegocioMencionado(norm) {
+      let mejor = null;
+      let mejorScore = 0;
+
+      NEGOCIOS.forEach(b => {
+        const nomNorm = normalizarTexto(b.nombre);
+        if (!nomNorm) return;
+
+        // Coincidencia exacta del nombre completo dentro de la pregunta
+        if (norm.includes(nomNorm)) {
+          const score = 100 + nomNorm.length;
+          if (score > mejorScore) { mejorScore = score; mejor = b; }
+          return;
+        }
+
+        // Coincidencia por palabras distintivas del nombre
+        const palabrasNom = nomNorm.split(" ").filter(w => w.length >= 3 && !GENERICOS_NOMBRE.has(w));
+        const coincidencias = palabrasNom.filter(w => new RegExp(`\\b${w}`).test(norm));
+        if (coincidencias.length > 0) {
+          const score = coincidencias.length * 20 + coincidencias.join("").length;
+          // Evitar falsos positivos si el nombre tenía muchas palabras y solo coincidió una muy corta
+          if (coincidencias.length >= 1 && (coincidencias[0].length >= 4 || coincidencias.length >= 2)) {
+            if (score > mejorScore) { mejorScore = score; mejor = b; }
+          }
+        }
+      });
+
+      return mejor;
+    }
+
     function obtenerSaludoPorHora() {
       const h = new Date().getHours();
       if (h < 12) return "¡Buenos días!";
@@ -1685,25 +1940,74 @@
       const norm = normalizarTexto(q);
       const tokens = norm.split(" ").filter(Boolean);
 
+      // 1. Despedidas y agradecimientos
       if (/^(muchas )?(gracias|grx|te agradezco|mil gracias|ok gracias|vale gracias|adios|bye|hasta luego|nos vemos|chao)\b/.test(norm)) {
         responderChat(q, "¡Para servirte! Aquí ando en <b>Totolcingo.mx</b> cuando se te ofrezca algo más.");
         return;
       }
 
-      if (/\b(registrar|registrarme|anunciar|anunciarme|subir mi negocio|publicar|cuanto cuesta|suscripcion|promocionarme)\b/.test(norm)) {
+      // 2. BLOQUE C — Compendio FAQ sobre Toto, cobertura, registro, app, ARMIR y reportes
+      if (/\b(tiene costo|es gratis|cuesta usar|cobran por usar|gratis usar)\b/.test(norm)) {
         responderChat(
           q,
-          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b>; después son <b>$150 trimestrales</b> o <b>$500 anuales</b> (y también tenemos Promo Semanal de $50).",
+          "¡Para los vecinos usar <b>Toto</b> es <b>100% gratis</b>! Puedes buscar negocios, ver horarios, precios, mapa y mandar WhatsApp sin pagar nada ni crear cuenta."
+        );
+        return;
+      }
+
+      if (/\b(zonas abarca|cobertura|donde funciona|que colonias|que area|cuantos km|radio|alrededores)\b/.test(norm)) {
+        responderChat(
+          q,
+          "Cubrimos un radio aproximado de <b>3 km alrededor de San Miguel Totolcingo</b>, incluyendo zonas cercanas como partes de <b>Tepexpan, Real del Valle, Terranova, Cuanalán</b> y alrededores.",
+          [],
+          `<button class="chat-extra-btn" onclick="irAlMapaDesdeChat('')">🗺️ Ver zona de 3 km en el mapa</button>`
+        );
+        return;
+      }
+
+      if (/\b(registrar|registrarme|anunciar|anunciarme|subir mi negocio|publicar|cuanto cuesta|suscripcion|promocionarme|que incluye)\b/.test(norm)) {
+        responderChat(
+          q,
+          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa, hasta 3 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
           [],
           `<button class="chat-extra-btn" onclick="document.getElementById('registerBackdrop').classList.add('open')">🚀 Ver requisitos y registrar</button>`
         );
         return;
       }
 
-      if (/\b(quien eres|que eres|que haces|como funcionas|ayuda)\b/.test(norm)) {
+      if (/\b(quien hace|quien respalda|quien opera|armir|quien creo|de quien es)\b/.test(norm)) {
         responderChat(
           q,
-          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo y alrededores. Escríbeme lo que buscas (ej. <i>alitas, helados, farmacia abierta, negocios con tarjeta, renta de local</i>) o toca cualquiera de los botones de arriba."
+          "<b>Totolcingo.mx (Toto)</b> es un proyecto local operado y respaldado por <b>ARMIR · Agencia de Bienes Raíces</b> aquí en San Miguel Totolcingo, pensado para impulsar el comercio y los servicios de la zona."
+        );
+        return;
+      }
+
+      if (/\b(instalo|instalar|tienen app|aplicacion|descargar|pantalla de inicio)\b/.test(norm)) {
+        responderChat(
+          q,
+          "¡Sí puedes tener a <b>Toto como app</b> en tu celular sin ocupar espacio!<br>• <b>En iPhone (Safari):</b> toca <b>Compartir</b> (cuadrito con flecha) y elige <b>“Agregar a inicio”</b>.<br>• <b>En Android (Chrome):</b> toca los <b>3 puntitos</b> arriba a la derecha y elige <b>“Instalar app”</b> o <b>“Agregar a pantalla principal”</b>."
+        );
+        return;
+      }
+
+      if (/\b(reportar|corregir|esta mal|incorrecto|ya cerro|cerrado permanentemente|actualizar dato|error)\b/.test(norm)) {
+        const msgRep = "Hola ARMIR, quiero reportar o corregir un dato en totolcingo.mx:";
+        responderChat(
+          q,
+          "¡Muchas gracias por ayudarnos a mantener actualizado el mapa! Escríbenos directo por WhatsApp qué dato o negocio hay que corregir y lo actualizamos de volada:",
+          [],
+          `<a class="chat-extra-btn" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msgRep)}" target="_blank" rel="noopener">🛠️ Reportar por WhatsApp</a>`
+        );
+        return;
+      }
+
+      if (/\b(quien eres|que eres|que haces|como funcionas|ayuda|que puedo preguntar)\b/.test(norm)) {
+        responderChat(
+          q,
+          "Soy <b>Toto</b>, tu guía local de San Miguel Totolcingo. Puedes preguntarme horarios (<i>“¿a qué hora cierra La Michoacana?”</i>), ubicación, métodos de pago, qué está abierto o qué queda cerca de ti.",
+          [],
+          `<button class="chat-extra-btn" onclick="document.getElementById('faqBackdrop').classList.add('open')">💡 Ver ejemplos de preguntas</button>`
         );
         return;
       }
@@ -1717,6 +2021,81 @@
         return;
       }
 
+      // 3. BLOQUE A — Preguntas directas sobre un negocio en específico
+      const negocioMencionado = encontrarNegocioMencionado(norm);
+      const preguntaHorario = /\b(hora|horas|hr|hrs|cierra|cierran|abre|abren|horario|horarios|esta abierto|abierto)\b/.test(norm);
+      const preguntaUbicacion = /\b(donde esta|donde queda|direccion|ubicacion|como llego|como llegar|mapa)\b/.test(norm);
+      const preguntaContacto = /\b(whatsapp|numero|telefono|contacto|tel|llamar|marcar)\b/.test(norm);
+      const preguntaEnvio = /\b(envio|domicilio|reparto|llevan|traen|delivery)\b/.test(norm);
+      const preguntaPagos = /\b(pago|pagos|tarjeta|transferencia|efectivo|acepta|aceptan|terminal|cobran)\b/.test(norm);
+      const preguntaMenu = /\b(vende|venden|ofrece|ofrecen|menu|precios|precio|cuesta|cuestan|productos|servicios)\b/.test(norm);
+
+      if (negocioMencionado && (preguntaHorario || preguntaUbicacion || preguntaContacto || preguntaEnvio || preguntaPagos || preguntaMenu)) {
+        const b = negocioMencionado;
+        const abierto = esAbierto(b);
+
+        if (preguntaHorario) {
+          responderChat(
+            q,
+            `<b>${escapeHTML(b.nombre)}</b> atiende en horario de <b>${escapeHTML(b.horarioTexto)}</b>. Ahorita aparece como <b style="color:${abierto ? "#16a34a" : "#dc2626"}">${abierto ? "disponible" : "cerrado"}</b>.`,
+            [b]
+          );
+          return;
+        }
+        if (preguntaUbicacion) {
+          const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${b.coords[1]},${b.coords[0]}`;
+          const distTxt = userCoords ? ` (está <b>${formatearDistancia(distanciaMetros(userCoords, b.coords))}</b> de ti)` : "";
+          responderChat(
+            q,
+            `<b>${escapeHTML(b.nombre)}</b> está en <b>${escapeHTML(b.direccion)}</b>${distTxt}.`,
+            [b],
+            `<a class="chat-extra-btn" href="${mapsUrl}" target="_blank" rel="noopener">🧭 Abrir ruta en Google Maps</a>`
+          );
+          return;
+        }
+        if (preguntaContacto) {
+          responderChat(
+            q,
+            `Puedes escribirle directo por WhatsApp a <b>${escapeHTML(b.nombre)}</b> tocando el botón 💬 en su tarjeta:`,
+            [b]
+          );
+          return;
+        }
+        if (preguntaEnvio) {
+          responderChat(
+            q,
+            b.envio
+              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>envío a domicilio</b> 🛵.`
+              : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con envío a domicilio activo, pero puedes confirmar directo por WhatsApp.`,
+            [b]
+          );
+          return;
+        }
+        if (preguntaPagos) {
+          const listaPagos = (b.pagos || []);
+          const txtPagos = listaPagos.length
+            ? `<b>${escapeHTML(b.nombre)}</b> acepta: <b>${listaPagos.map(escapeHTML).join(", ")}</b>.`
+            : `Todavía no tenemos confirmados los métodos de pago de <b>${escapeHTML(b.nombre)}</b>; puedes preguntarles directo por WhatsApp.`;
+          responderChat(q, txtPagos, [b]);
+          return;
+        }
+        if (preguntaMenu) {
+          const resumenMenu = b.menu.length
+            ? `<br><br>${b.menu.map(m => `• ${escapeHTML(m.item)} — <b>${escapeHTML(m.precio)}</b>`).join("<br>")}`
+            : "";
+          responderChat(
+            q,
+            `<b>${escapeHTML(b.nombre)}</b>: ${escapeHTML(b.descripcion)}${resumenMenu}`,
+            [b]
+          );
+          return;
+        }
+      }
+
+      // 4. BLOQUE B — Búsquedas prácticas del día (cercanía, cierra tarde, abre temprano, pagos, envío)
+      const quiereCerca = /\b(cerca de mi|mas cerca|cercano|cercanos|cercana|cercanas|cerquita)\b/.test(norm);
+      const quiereTarde = /\b(cierra tarde|cierran tarde|noche|nocturno|despues de las 9|despues de las 10|de noche)\b/.test(norm);
+      const quiereTemprano = /\b(abre temprano|abren temprano|temprano|en la manana|muy temprano)\b/.test(norm);
       const quiereAbierto = /\b(abierto|abiertos|abierta|abiertas|ahorita|ahora|todavia|disponible|disponibles)\b/.test(norm);
       const quiereEnvio = /\b(envio|domicilio|traigan|llevan|lleven|reparto|delivery)\b/.test(norm);
       const quiereTarjeta = /\b(tarjeta|tarjetas|credito|debito|terminal|tdc|tdd)\b/.test(norm);
@@ -1725,8 +2104,54 @@
 
       const filtroPago = quiereTarjeta ? "tarjeta" : quiereTransferencia ? "transferencia" : quiereEfectivo ? "efectivo" : null;
       const giro = detectarGiro(norm, tokens);
-
       const keywords = tokens.filter(t => t.length >= 2 && !STOPWORDS_TOTO.has(t) && !PALABRAS_INTENCION.has(t));
+
+      // Búsqueda por cercanía con GPS
+      if (quiereCerca) {
+        const responderCercanos = () => {
+          let base = giro ? filtrarPorGiro(giro) : [...NEGOCIOS];
+          if (quiereEnvio) base = base.filter(b => b.envio);
+          if (quiereAbierto) base = base.filter(esAbierto);
+          if (filtroPago) base = base.filter(b => tienePago(b, filtroPago));
+          const cercanos = ordenarPorDistancia(base).slice(0, 5);
+          if (cercanos.length) {
+            responderChat(q, `Estos son los <b>${cercanos.length} lugares más cercanos a tu ubicación</b>:`, cercanos, "", true);
+          } else {
+            responderChat(q, "No encontré locales con ese filtro cerca de ti por ahora.");
+          }
+        };
+
+        if (userCoords) {
+          responderCercanos();
+        } else {
+          solicitarUbicacion(
+            () => responderCercanos(),
+            () => responderChat(q, "Necesito permiso de ubicación para calcular qué queda más cerca de ti. También puedes explorar el mapa directo:", [], `<button class="chat-extra-btn" onclick="irAlMapaDesdeChat('')">🗺️ Abrir mapa</button>`)
+          );
+        }
+        return;
+      }
+
+      // Búsqueda por horario nocturno o matutino
+      if (quiereTarde && keywords.length === 0) {
+        const base = (giro ? filtrarPorGiro(giro) : NEGOCIOS).filter(b => b.closeHour >= 21);
+        responderChat(
+          q,
+          base.length ? `Estos lugares <b>cierran tarde</b> (9:00 PM o después):` : "Por el momento no hay negocios registrados que cierren después de las 9:00 PM.",
+          base
+        );
+        return;
+      }
+
+      if (quiereTemprano && keywords.length === 0) {
+        const base = (giro ? filtrarPorGiro(giro) : NEGOCIOS).filter(b => b.openHour <= 8.5);
+        responderChat(
+          q,
+          base.length ? `Estos lugares <b>abren temprano</b> (8:30 AM o antes):` : "Por el momento no hay negocios registrados que abran antes de las 8:30 AM.",
+          base
+        );
+        return;
+      }
 
       const etiquetasFiltro = [];
       if (quiereAbierto) etiquetasFiltro.push("abiertos ahora");
@@ -1890,7 +2315,7 @@
             <div style="flex:1;">
               ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
               <h3 class="card-title">${b.nombre}</h3>
-              <p class="card-meta">${b.horarioTexto}</p>
+              <p class="card-meta">${b.horarioTexto}${textoDistanciaHTML(b)}</p>
             </div>
             <button class="btn-sm btn-wa" style="flex:none;padding:8px 12px;" onclick="event.stopPropagation(); pedirWA('${b.id}')">WhatsApp</button>
           </div>
@@ -1904,9 +2329,36 @@
       renderTodo();
     });
 
+    function activarModoCerca() {
+      const aplicar = coords => {
+        filtroActual = "Cerca";
+        renderChips();
+        renderTodo();
+        const cercanos = ordenarPorDistancia(NEGOCIOS);
+        if (cercanos.length) {
+          seleccionadoId = cercanos[0].id;
+          renderTodo();
+          const card = document.querySelector(`.biz-card[data-id="${seleccionadoId}"]`);
+          if (card) card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+        map.flyTo({ center: coords, zoom: 15.5, pitch: vista3D ? 40 : 0 });
+        showToast("Ordenado del más cercano a ti 📍");
+      };
+
+      if (userCoords) {
+        aplicar(userCoords);
+      } else {
+        solicitarUbicacion(aplicar);
+      }
+    }
+
     document.getElementById("chipsContainer").addEventListener("click", e => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
+      if (btn.dataset.filter === "Cerca") {
+        activarModoCerca();
+        return;
+      }
       filtroActual = btn.dataset.filter;
       renderChips();
       renderTodo();
@@ -1915,7 +2367,7 @@
     document.getElementById("btn3D").onclick = () => {
       vista3D = !vista3D;
       const btn = document.getElementById("btn3D");
-      btn.textContent = vista3D ? "3D" : "2D";
+      document.getElementById("btn3DVal").textContent = vista3D ? "3D" : "2D";
       btn.classList.toggle("active", vista3D);
       const targetPitch = vista3D ? (map.getZoom() > 15 ? 50 : PITCH_INICIAL) : 0;
       map.easeTo({ pitch: targetPitch, bearing: vista3D ? -15 : 0, duration: 500 });
@@ -1926,27 +2378,12 @@
       showToast("Zona de cobertura (3 km) 📍");
     };
 
-    document.getElementById("btnNorth").onclick = () => map.easeTo({ bearing: 0, duration: 400 });
-
     document.getElementById("btnGPS").onclick = () => {
-      if (!navigator.geolocation) return showToast("Tu navegador no soporta GPS");
-      showToast("Buscando tu ubicación...");
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const coords = [pos.coords.longitude, pos.coords.latitude];
-          if (!userMarker) {
-            const dot = document.createElement("div");
-            dot.className = "user-dot";
-            userMarker = new maplibregl.Marker({ element: dot }).setLngLat(coords).addTo(map);
-          } else {
-            userMarker.setLngLat(coords);
-          }
-          map.flyTo({ center: coords, zoom: 17.5 });
-          showToast("Ubicación actualizada 📍");
-        },
-        () => showToast("Activa el permiso de ubicación en tu navegador"),
-        { enableHighAccuracy: true, timeout: 8000 }
-      );
+      solicitarUbicacion(coords => {
+        map.flyTo({ center: coords, zoom: 16.8, pitch: vista3D ? 45 : 0 });
+        renderTodo();
+        showToast("Ubicación actualizada 📍");
+      });
     };
 
     document.querySelectorAll(".nav-item").forEach(btn => {
