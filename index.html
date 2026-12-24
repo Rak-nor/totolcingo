@@ -16,29 +16,30 @@
   <meta name="geo.position" content="19.617458;-98.960214" />
   <meta name="ICBM" content="19.617458, -98.960214" />
 
-  <!-- Modo App (PWA) e ícono de Toto -->
+  <!-- Modo App (PWA) e ícono oficial de Totolcingo.mx -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/jpeg" href="toto.jpg" />
-  <link rel="apple-touch-icon" href="toto.jpg" />
+  <link rel="icon" type="image/png" href="logo-pin.png" />
+  <link rel="apple-touch-icon" href="logo-pin.png" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Toto" />
+  <meta name="apple-mobile-web-app-title" content="Totolcingo.mx" />
 
   <!-- Vista previa para WhatsApp y redes sociales (Open Graph & Twitter) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="Totolcingo.mx — Toto" />
   <meta property="og:url" content="https://totolcingo.mx/" />
-  <meta property="og:title" content="Toto — Guía local de negocios y servicios en San Miguel Totolcingo" />
+  <meta property="og:title" content="Totolcingo.mx — Tu guía local • Siempre al día" />
   <meta property="og:description" content="Pregúntale a Toto: encuentra comida, farmacias, oficios, servicios, rentas y negocios en San Miguel Totolcingo, Tepexpan y alrededores." />
-  <meta property="og:image" content="https://totolcingo.mx/toto.jpg" />
+  <meta property="og:image" content="https://totolcingo.mx/logo-pin.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Toto — Tu guía local en San Miguel Totolcingo" />
+  <meta name="twitter:title" content="Totolcingo.mx — Tu guía local • Siempre al día" />
   <meta name="twitter:description" content="Mapa interactivo de negocios, comida, servicios y rentas en San Miguel Totolcingo y alrededores con contacto directo por WhatsApp." />
-  <meta name="twitter:image" content="https://totolcingo.mx/toto.jpg" />
+  <meta name="twitter:image" content="https://totolcingo.mx/logo-pin.png" />
 
   <!-- Datos Estructurados (JSON-LD) para Google -->
   <script type="application/ld+json">
@@ -59,7 +60,7 @@
         "@id": "https://totolcingo.mx/#organization",
         "name": "Totolcingo.mx (Operado por ARMIR · Agencia de Bienes Raíces)",
         "url": "https://totolcingo.mx/",
-        "logo": "https://totolcingo.mx/toto.jpg",
+        "logo": "https://totolcingo.mx/logo-pin.png",
         "telephone": "+52-55-6402-2455",
         "areaServed": [
           { "@type": "Place", "name": "San Miguel Totolcingo, Acolman, Estado de México" },
@@ -155,22 +156,23 @@
       border-bottom: 1.5px solid rgba(217, 119, 6, 0.55);
       border-radius: 0 0 18px 18px;
       color: var(--white);
-      padding: calc(env(safe-area-inset-top) + 10px) 14px 13px;
-      display: flex; align-items: center; justify-content: space-between;
+      padding: calc(env(safe-area-inset-top) + 9px) 14px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, #f59e0b, #b45309);
+      width: 42px; height: 42px; border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: grid; place-items: center; font-size: 18px;
       flex-shrink: 0;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
     }
     .brand-icon img {
       width: 100%; height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
     }
     .brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.3px; }
@@ -187,7 +189,7 @@
     .btn-register:active { transform: scale(0.96); }
 
     .search-wrap {
-      position: fixed; top: calc(env(safe-area-inset-top) + 70px);
+      position: fixed; top: calc(env(safe-area-inset-top) + 72px);
       left: 12px; right: 12px; z-index: 25;
       display: none; flex-direction: column; gap: 8px;
       pointer-events: none;
@@ -236,7 +238,7 @@
 
     /* 3 botones limpios con micro-etiqueta a la derecha */
     .map-controls {
-      position: fixed; right: 12px; top: calc(env(safe-area-inset-top) + 184px);
+      position: fixed; right: 12px; top: calc(env(safe-area-inset-top) + 186px);
       z-index: 20; display: none; flex-direction: column; gap: 8px;
     }
     .ctrl-btn {
@@ -412,7 +414,7 @@
       font-weight: 700;
     }
 
-    /* Etiquetas de métodos de pago */
+    /* Etiquetas de métodos de pago (una sola fila limpia en tarjetas compactas) */
     .pagos-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -420,9 +422,13 @@
       margin-top: 8px;
     }
     .pagos-wrap.compact {
-      margin-top: 2px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 1px;
       gap: 4px;
     }
+    .pagos-wrap.compact::-webkit-scrollbar { display: none; }
     .badge-pago {
       display: inline-flex;
       align-items: center;
@@ -435,13 +441,15 @@
       color: #92400e;
       border: 1px solid rgba(217, 119, 6, 0.28);
       line-height: 1.1;
+      white-space: nowrap;
     }
     .pagos-wrap.compact .badge-pago {
-      font-size: 10.5px;
-      padding: 3px 7px;
+      font-size: 10px;
+      padding: 3px 6.5px;
       background: #f1f5f9;
       color: #334155;
       border-color: #e2e8f0;
+      flex-shrink: 0;
     }
 
     .carousel-wrap {
@@ -453,7 +461,9 @@
     }
     .carousel-wrap::-webkit-scrollbar { display: none; }
     .biz-card {
-      flex: 0 0 265px; scroll-snap-align: center;
+      flex: 0 0 292px;
+      max-width: calc(100vw - 56px);
+      scroll-snap-align: center;
       background: var(--white); border-radius: var(--radius);
       padding: 12px; box-shadow: var(--shadow);
       border: 2px solid transparent; cursor: pointer;
@@ -470,7 +480,7 @@
       display: grid; place-items: center; font-size: 22px;
       color: var(--white); flex-shrink: 0;
     }
-    .card-title { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .card-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.25; }
     .card-meta { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .status-open { color: var(--green); font-weight: 700; }
     .status-closed { color: #dc2626; font-weight: 700; }
@@ -482,7 +492,7 @@
     .btn-wa { background: #dcfce7; color: #15803d; }
     .btn-info { background: #f1f5f9; color: var(--primary); }
 
-    /* Barra inferior con ícono grande (80x80) y destacado de Toto */
+    /* Barra inferior: Mi Lista (izq) | Mapa (centro) | Toto 80x80 (der) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
       background: var(--white); border-top: 1px solid #e2e8f0;
@@ -554,7 +564,7 @@
 
     .panel-view {
       position: fixed;
-      top: calc(env(safe-area-inset-top) + 46px);
+      top: calc(env(safe-area-inset-top) + 48px);
       bottom: calc(env(safe-area-inset-bottom) + 62px);
       left: 0; right: 0; z-index: 28;
       background: var(--bg);
@@ -672,7 +682,7 @@
     .chat-footer {
       background: var(--white);
       border-top: 1px solid #e2e8f0;
-      padding: 10px 12px 48px;
+      padding: 10px 12px 54px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -853,8 +863,8 @@
     #toto-install-banner img {
       width: 42px;
       height: 42px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
+      border-radius: 12px;
+      border: 1.5px solid var(--accent);
       object-fit: cover;
       flex-shrink: 0;
     }
@@ -907,11 +917,11 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">
-        <img src="logo-toto.png" alt="Logo Totolcingo.mx" onerror="this.onerror=null;this.parentElement.textContent='📍';" />
+        <img src="logo-pin.png" alt="Logo Totolcingo.mx" onerror="this.onerror=null;this.parentElement.textContent='📍';" />
       </div>
       <div style="min-width:0;">
         <h1>Totolcingo.mx</h1>
-        <p>Una Guía actualizada y local</p>
+        <p>Tu guía local • Siempre al día</p>
       </div>
     </div>
     <button class="btn-register" id="openRegisterBtn">+ Registra tu negocio</button>
@@ -1076,8 +1086,15 @@
     </div>
   </noscript>
 
-  <!-- Barra de navegación inferior: Mapa | Toto (avatar grande 80x80 destacado) | Mi Lista -->
+  <!-- Barra de navegación inferior: Mi Lista (izq) | Mapa (centro) | Toto 80x80 (der) -->
   <nav class="bottom-nav">
+    <button class="nav-item" data-tab="list">
+      <span class="nav-icon">
+        ❤️
+        <span class="fav-badge" id="favBadge">0</span>
+      </span>
+      <span>Mi Lista</span>
+    </button>
     <button class="nav-item" data-tab="map">
       <span class="nav-icon">🗺️</span>
       <span>Mapa</span>
@@ -1087,13 +1104,6 @@
         <img src="toto.webp" onerror="this.onerror=null;this.src='toto.jpg';" alt="Toto" />
       </span>
       <span>Toto</span>
-    </button>
-    <button class="nav-item" data-tab="list">
-      <span class="nav-icon">
-        ❤️
-        <span class="fav-badge" id="favBadge">0</span>
-      </span>
-      <span>Mi Lista</span>
     </button>
   </nav>
 
@@ -1176,7 +1186,7 @@
 
   <!-- Banner inteligente de instalación (PWA) -->
   <div id="toto-install-banner">
-    <img src="toto.jpg" alt="Toto" />
+    <img src="logo-pin.png" onerror="this.onerror=null;this.src='toto.jpg';" alt="Totolcingo.mx" />
     <div id="toto-install-text">
       <strong>Ten a Toto en tu celular</strong>
       <span id="toto-install-msg">Instala la guía en tu pantalla de inicio.</span>
@@ -2875,7 +2885,7 @@
         return;
       }
       cont.innerHTML = guardados.map(b => `
-        <div class="biz-card ${b.destacado ? "featured" : ""}" style="flex:none;width:100%;" onclick="abrirDetalle('${b.id}')">
+        <div class="biz-card ${b.destacado ? "featured" : ""}" style="flex:none;width:100%;max-width:none;" onclick="abrirDetalle('${b.id}')">
           <div class="card-top">
             ${renderLogoAvatar(b, "card-avatar")}
             <div style="flex:1;">
