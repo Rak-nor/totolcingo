@@ -1,17 +1,21 @@
 {
-  "name": "Toto — Tu guía local",
-  "short_name": "Toto",
-  "description": "Pregúntale a Toto: negocios, comida, servicios y rentas en San Miguel Totolcingo.",
+  "name": "Totolcingo.mx — Tu guía local",
+  "short_name": "Totolcingo.mx",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "/toto.jpg",
+      "src": "logo-pin.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo-pin.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
