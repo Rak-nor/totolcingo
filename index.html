@@ -308,12 +308,26 @@
       box-shadow: 0 4px 12px rgba(15,23,42,0.32);
       display: grid; place-items: center;
       transition: transform 0.15s ease;
+      overflow: hidden;
     }
     .biz-pin span { transform: rotate(45deg); font-size: 15px; line-height: 1; }
+    .biz-pin.has-logo {
+      background: #ffffff !important;
+    }
+    .biz-pin .pin-logo {
+      width: 24px; height: 24px;
+      object-fit: contain;
+      border-radius: 50%;
+      transform: rotate(45deg);
+      display: block;
+    }
     .biz-pin-wrap.cluster .biz-pin {
       width: 38px; height: 38px;
     }
     .biz-pin-wrap.cluster .biz-pin span { font-size: 17px; }
+    .biz-pin-wrap.cluster .biz-pin .pin-logo {
+      width: 26px; height: 26px;
+    }
     .biz-pin-count {
       position: absolute;
       top: -6px;
@@ -339,6 +353,25 @@
     .biz-pin-wrap.selected .biz-pin {
       transform: rotate(-45deg) scale(1.22);
       box-shadow: 0 6px 18px rgba(217, 119, 6, 0.55);
+    }
+
+    /* Logos personales de cada negocio en tarjetas y avatares */
+    .card-avatar.has-logo,
+    .chat-biz-icon.has-logo,
+    .zone-card-icon.has-logo {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0;
+      padding: 3px;
+      overflow: hidden;
+    }
+    .card-avatar.has-logo img,
+    .chat-biz-icon.has-logo img,
+    .zone-card-icon.has-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
     }
 
     .cluster-list {
@@ -1126,7 +1159,7 @@
       <h2 style="margin:12px 0 6px;font-size:23px;line-height:1.15;">Manda tus datos.<br>Nosotros te subimos a Toto.</h2>
       <p style="margin:0;color:#cbd5e1;font-size:13.5px;">Negocios, oficios, consultorios, servicios, rentas, salones o eventos. Tus vecinos te encuentran en el mapa y te escriben directo por WhatsApp.</p>
       <ul class="check-list">
-        <li>✅ Hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
+        <li>✅ Tu logo y hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
         <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
         <li>✅ Ubicación en el mapa (o zona de atención si no tienes local físico) y WhatsApp</li>
@@ -1192,6 +1225,7 @@
         vencimiento: "",
         destacado: false,
         pagos: ["Transferencia", "Efectivo"],
+        logo: "",
         _rand: Math.random()
       },
       {
@@ -1215,6 +1249,7 @@
         vencimiento: "",
         destacado: false,
         pagos: [],
+        logo: "",
         _rand: Math.random()
       }
     ];
@@ -1245,6 +1280,46 @@
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    /* Helpers para logos personales de cada negocio con respaldo automático al emoji */
+    function resolverLogoSrc(valor) {
+      const limpio = String(valor || "").trim();
+      if (!limpio) return "";
+      if (/^(https?:|data:|\/)/i.test(limpio) || limpio.includes("/")) return limpio;
+      return `logos/${limpio}`;
+    }
+
+    function fallbackLogoEl(img, color, emoji) {
+      const parent = img.parentElement;
+      if (!parent) return;
+      parent.classList.remove("has-logo");
+      parent.style.background = color || "#0f172a";
+      parent.textContent = emoji || "📍";
+    }
+
+    function fallbackPinEl(img, color, emoji) {
+      const parent = img.parentElement;
+      if (!parent) return;
+      parent.classList.remove("has-logo");
+      parent.style.background = color || "#0f172a";
+      parent.innerHTML = `<span>${emoji || "📍"}</span>`;
+    }
+
+    function renderLogoAvatar(b, claseBase = "card-avatar", extraStyle = "") {
+      const styleAttr = extraStyle ? `style="${extraStyle}"` : "";
+      if (b && b.logo) {
+        return `<div class="${claseBase} has-logo" ${styleAttr}><img src="${escapeHTML(b.logo)}" alt="${escapeHTML(b.nombre || "Logo")}" loading="lazy" data-color="${escapeHTML(b.color || "#0f172a")}" data-emoji="${escapeHTML(b.emoji || "📍")}" onerror="fallbackLogoEl(this, this.dataset.color, this.dataset.emoji)" /></div>`;
+      }
+      const bgStyle = `${extraStyle ? extraStyle + ";" : ""}background:${(b && b.color) || "#0f172a"}`;
+      return `<div class="${claseBase}" style="${bgStyle}">${(b && b.emoji) || "📍"}</div>`;
+    }
+
+    function renderPinHTML(logo, color, emoji, altText = "Negocio") {
+      if (logo) {
+        return `<div class="biz-pin has-logo"><img class="pin-logo" src="${escapeHTML(logo)}" alt="${escapeHTML(altText)}" loading="lazy" data-color="${escapeHTML(color || "#0f172a")}" data-emoji="${escapeHTML(emoji || "📍")}" onerror="fallbackPinEl(this, this.dataset.color, this.dataset.emoji)" /></div>`;
+      }
+      return `<div class="biz-pin" style="background:${color || "#0f172a"}"><span>${emoji || "📍"}</span></div>`;
     }
 
     function tieneUbicacion(b) {
@@ -1334,6 +1409,11 @@
     }
 
     function obtenerVisualGrupo(items) {
+      const logos = [...new Set(items.map(b => b.logo).filter(Boolean))];
+      let logo = "";
+      if (logos.length === 1 && items.every(b => b.logo === logos[0])) {
+        logo = logos[0];
+      }
       const cats = [...new Set(items.map(b => normalizarTexto(b.categoria)))];
       const mismaCat = cats.length === 1;
       let emoji = "🏢";
@@ -1342,7 +1422,7 @@
         else emoji = items[0].emoji || "📍";
       }
       const color = mismaCat ? (items[0].color || "#0f172a") : "#0f172a";
-      return { emoji, color };
+      return { emoji, color, logo };
     }
 
     function abrirGrupoEnMapa(idsGrupo, coords) {
@@ -1365,7 +1445,7 @@
       }
 
       const titulo = obtenerTituloGrupo(items);
-      const { emoji, color } = obtenerVisualGrupo(items);
+      const { emoji, color, logo } = obtenerVisualGrupo(items);
       const direccion = items[0].direccion || "San Miguel Totolcingo";
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coords[1]},${coords[0]}`;
       const distTxt = userCoords ? ` · <span class="dist-pill">📍 ${formatearDistancia(distanciaMetros(userCoords, coords))}</span>` : "";
@@ -1373,7 +1453,7 @@
       document.getElementById("detailContent").innerHTML = `
         <div class="sheet-handle"></div>
         <div style="display:flex;align-items:center;gap:12px;">
-          <div class="card-avatar" style="width:50px;height:50px;font-size:24px;background:${color}">${emoji}</div>
+          ${renderLogoAvatar({ logo, color, emoji, nombre: titulo }, "card-avatar", "width:50px;height:50px;font-size:24px")}
           <div style="min-width:0;">
             <h2 style="margin:0;font-size:18.5px;">${escapeHTML(titulo)}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
@@ -1389,7 +1469,7 @@
             return `
               <div class="chat-biz-card ${b.destacado ? "featured" : ""}">
                 <div class="chat-biz-top">
-                  <div class="chat-biz-icon" style="background:${b.color}">${b.emoji}</div>
+                  ${renderLogoAvatar(b, "chat-biz-icon")}
                   <div style="min-width:0;flex:1;">
                     ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                     <div style="font-weight:800;font-size:13.5px;line-height:1.25;">${escapeHTML(b.nombre)}</div>
@@ -1446,8 +1526,12 @@
       // Tarjeta interna donde sí controlamos el desvanecimiento
       const card = document.createElement("div");
       card.className = "zone-card-marker";
+      const iconHTML = armir.logo
+        ? `<div class="zone-card-icon has-logo"><img src="${escapeHTML(armir.logo)}" alt="${escapeHTML(armir.nombre)}" loading="lazy" data-color="#16a34a" data-emoji="${escapeHTML(armir.emoji || "🏢")}" onerror="fallbackLogoEl(this, this.dataset.color, this.dataset.emoji)" /></div>`
+        : `<div class="zone-card-icon">${armir.emoji || "🏢"}</div>`;
+
       card.innerHTML = `
-        <div class="zone-card-icon">${armir.emoji || "🏢"}</div>
+        ${iconHTML}
         <div style="min-width:0;">
           <div class="zone-card-title">${escapeHTML(armir.nombre)}</div>
           <div class="zone-card-sub">🌐 Cobertura en la zona · 3 km</div>
@@ -1629,6 +1713,10 @@
           const pagosRaw = pagosIdx >= 0 ? (r[pagosIdx] || "") : "";
           const pagos = pagosRaw.split(/[;,]/).map(p => p.trim()).filter(Boolean);
 
+          const logoIdx = idx("logo");
+          const logoRaw = logoIdx >= 0 ? (r[logoIdx] || "").trim() : "";
+          const logo = resolverLogoSrc(logoRaw);
+
           const dirDefault = coords ? "San Miguel Totolcingo" : "Atención en San Miguel Totolcingo y alrededores";
 
           return {
@@ -1650,6 +1738,7 @@
             vencimiento,
             destacado,
             pagos,
+            logo,
             _rand: Math.random()
           };
         }).filter(Boolean);
@@ -1789,7 +1878,7 @@
           wrap.innerHTML = `
             <div class="biz-pin-label">${b.destacado ? "⭐ " : ""}${escapeHTML(b.nombre)}</div>
             <div class="biz-pin-stage">
-              <div class="biz-pin" style="background:${b.color}"><span>${b.emoji}</span></div>
+              ${renderPinHTML(b.logo, b.color, b.emoji, b.nombre)}
             </div>
           `;
           wrap.onclick = () => seleccionarNegocio(b.id, true);
@@ -1802,7 +1891,7 @@
           const haySeleccionado = grupo.items.some(b => b.id === seleccionadoId);
           const hayDestacado = grupo.items.some(b => b.destacado);
           const tituloGrupo = obtenerTituloGrupo(grupo.items);
-          const { emoji, color } = obtenerVisualGrupo(grupo.items);
+          const { emoji, color, logo } = obtenerVisualGrupo(grupo.items);
           const labelGrupo = tituloGrupo.includes("opciones aquí")
             ? tituloGrupo
             : `${tituloGrupo} (${grupo.items.length})`;
@@ -1813,7 +1902,7 @@
           wrap.innerHTML = `
             <div class="biz-pin-label">${hayDestacado ? "⭐ " : ""}${escapeHTML(labelGrupo)}</div>
             <div class="biz-pin-stage">
-              <div class="biz-pin" style="background:${color}"><span>${emoji}</span></div>
+              ${renderPinHTML(logo, color, emoji, tituloGrupo)}
               <span class="biz-pin-count">${grupo.items.length}</span>
             </div>
           `;
@@ -1841,7 +1930,7 @@
         return `
           <article class="biz-card ${b.destacado ? "featured" : ""} ${b.id === seleccionadoId ? "selected" : ""}" data-id="${b.id}" onclick="seleccionarNegocio('${b.id}', false)">
             <div class="card-top">
-              <div class="card-avatar" style="background:${b.color}">${b.emoji}</div>
+              ${renderLogoAvatar(b, "card-avatar")}
               <div style="min-width:0;">
                 ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                 <h3 class="card-title">${b.nombre}</h3>
@@ -1958,7 +2047,7 @@
       document.getElementById("detailContent").innerHTML = `
         <div class="sheet-handle"></div>
         <div style="display:flex;align-items:center;gap:12px;">
-          <div class="card-avatar" style="width:52px;height:52px;font-size:26px;background:${b.color}">${b.emoji}</div>
+          ${renderLogoAvatar(b, "card-avatar", "width:52px;height:52px;font-size:26px")}
           <div>
             ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
             <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
@@ -1999,7 +2088,7 @@
             return `
               <div class="chat-biz-card ${b.destacado ? "featured" : ""}">
                 <div class="chat-biz-top">
-                  <div class="chat-biz-icon" style="background:${b.color}">${b.emoji}</div>
+                  ${renderLogoAvatar(b, "chat-biz-icon")}
                   <div style="min-width:0;flex:1;">
                     ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                     <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.nombre}</div>
@@ -2432,7 +2521,7 @@
       if (/\b(registrar|registrarme|anunciar|anunciarme|subir mi negocio|publicar|cuanto cuesta|suscripcion|promocionarme|que incluye)\b/.test(norm)) {
         responderChat(
           q,
-          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa (o ficha de servicio en zona si no tienes local físico), hasta 3 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
+          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa (o ficha de servicio en zona si no tienes local físico), tu logo, hasta 3 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
           [],
           `<button class="chat-extra-btn" onclick="document.getElementById('registerBackdrop').classList.add('open')">🚀 Ver requisitos y registrar</button>`
         );
@@ -2784,7 +2873,7 @@
       cont.innerHTML = guardados.map(b => `
         <div class="biz-card ${b.destacado ? "featured" : ""}" style="flex:none;width:100%;" onclick="abrirDetalle('${b.id}')">
           <div class="card-top">
-            <div class="card-avatar" style="background:${b.color}">${b.emoji}</div>
+            ${renderLogoAvatar(b, "card-avatar")}
             <div style="flex:1;">
               ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
               <h3 class="card-title">${b.nombre}</h3>
