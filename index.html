@@ -523,31 +523,29 @@
 
     .nav-toto-avatar {
       width: 80px; height: 80px;
-      border-radius: 50%;
-      overflow: hidden;
       margin-top: -42px;
-      background: #0f172a;
-      border: 3px solid #cbd5e1;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.30);
-      transition: all 0.18s ease;
+      background: transparent;
+      border: none;
+      overflow: visible;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.28));
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
     .nav-toto-avatar img {
       width: 100%; height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
     .nav-item.active .nav-toto-avatar {
-      border-color: var(--accent);
-      transform: scale(1.04);
-      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.44);
+      transform: scale(1.05);
+      filter: drop-shadow(0 8px 14px rgba(217, 119, 6, 0.42));
     }
     .nav-toto-avatar.excited {
       animation: totoExcited 0.65s ease-out;
     }
     @keyframes totoExcited {
-      0% { transform: scale(1.04); }
-      40% { transform: scale(1.12); }
-      100% { transform: scale(1.04); }
+      0% { transform: scale(1.05); }
+      40% { transform: scale(1.13); }
+      100% { transform: scale(1.05); }
     }
     @media (prefers-reduced-motion: reduce) {
       .nav-toto-avatar.excited { animation: none; }
@@ -1101,7 +1099,7 @@
     </button>
     <button class="nav-item active" data-tab="chat">
       <span class="nav-toto-avatar" id="navTotoAvatar">
-        <img src="toto.webp" onerror="this.onerror=null;this.src='toto.jpg';" alt="Toto" />
+        <img src="toto-animado.webp" onerror="this.onerror=null;this.src='logo-pin.png';" alt="Toto" />
       </span>
       <span>Toto</span>
     </button>
@@ -1167,7 +1165,7 @@
         <li>✅ Tu logo y hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
         <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
-        <li>✅ Ubicación en el mapa (o zona de atención si no tienes local físico) y WhatsApp</li>
+        <li>✅ Ubicación en el mapa (y si es el caso, menciona si tienes servicio en la zona, sin local físico) — ¡la ubicación es necesaria aunque no tengas establecimiento! — y WhatsApp</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
          href="https://wa.me/525564022455?text=Hola%20ARMIR,%20vengo%20de%20Toto%20(totolcingo.mx)%20y%20quiero%20registrar%20mi%20negocio,%20servicio,%20renta%20o%20evento"
