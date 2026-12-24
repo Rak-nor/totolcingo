@@ -2275,7 +2275,7 @@
       },
       comida: {
         nombre: "comida y antojos",
-        regexNegocio: /pan|snack|postre|never|antoj|comida|café|cafe|taco|cremer|restaurante|pollo|pizza|hamburguesa|alita|torta|helado|paleta|dulce|barbacoa|birria|tamal|elote|fonda|cocina/i,
+        regexNegocio: /\bpan\b|panader|snack|postre|never|antoj|comida|café|cafe|taco|cremer|restaurante|pollo|pizza|hamburguesa|alita|torta|helado|paleta|dulce|barbacoa|birria|tamal|elote|fonda|cocina/i,
         palabras: [
           "comer","cenar","desayunar","almorzar","hambre","antojo","antojos","antojitos","comida","cena","desayuno",
           "torta","tortas","taco","tacos","hamburguesa","hamburguesas","pizza","pizzas","cremeria","queso","tamal","tamales",
@@ -2285,7 +2285,7 @@
       },
       tiendas: {
         nombre: "tiendas y abarrotes",
-        regexNegocio: /tienda|abarrote|miscel|minisuper|super|verdul|fruter|carnicer|tortiller|poller|cremer/i,
+        regexNegocio: /tienda|abarrote|miscel|minisuper|\bs[uú]per\b|supermercado|verdul|fruter|carnicer|tortiller|poller|cremer/i,
         palabras: [
           "tienda","tiendas","abarrotes","miscelanea","minisuper","super","despensa","verduras","frutas","carniceria",
           "tortilleria","polleria","refresco","leche","huevo","mandado"
@@ -2293,7 +2293,7 @@
       },
       agua_gas: {
         nombre: "agua y gas",
-        regexNegocio: /agua|purificador|garraf|gas\b|gas lp|pipa/i,
+        regexNegocio: /agua|purificador|garraf|\bgas\b|gas lp|pipa/i,
         palabras: [
           "agua","purificadora","purificadoras","garrafon","garrafones","gas","gas lp","tanque","cilindro","pipa","estacionario"
         ]
@@ -2325,14 +2325,14 @@
       },
       transporte: {
         nombre: "transporte privado",
-        regexNegocio: /transporte|taxi|chofer|viaje|traslado|uber|didi|flete|mudanza/i,
+        regexNegocio: /transporte|taxi|chofer|viaje|traslado|\buber\b|didi|flete|mudanza/i,
         palabras: [
           "transporte","transporte privado","taxi","taxis","chofer","viaje","viajes","traslado","aeropuerto","flete","mudanza","auto privado"
         ]
       },
       mascotas: {
         nombre: "mascotas",
-        regexNegocio: /mascota|veterinari|forrajer|croqueta|perro|gato|estética canina/i,
+        regexNegocio: /mascota|veterinari|forrajer|croqueta|perro|\bgatos?\b|estética canina/i,
         palabras: [
           "mascota","mascotas","veterinario","veterinaria","veterinarias","forrajeria","forrajerias","forraje",
           "croqueta","croquetas","perro","perros","perrito","gato","gatos","gatito","vacuna","desparasitar",
@@ -2357,7 +2357,7 @@
       },
       servicios: {
         nombre: "servicios",
-        regexNegocio: /servicio|3d|láser|laser|imprenta|lavander|tintorer|fotograf|notar|contad|abogad|gestor/i,
+        regexNegocio: /\bservicios\b|3d|láser|laser|imprenta|lavander|tintorer|fotograf|notar|contad|abogad|gestor/i,
         palabras: [
           "servicio","servicios","3d","laser","grabado","personalizado","lavanderia","tintoreria","imprenta",
           "fotografia","contador","abogado","tramite","gestoria"
@@ -2365,7 +2365,7 @@
       },
       autos: {
         nombre: "autos y talleres",
-        regexNegocio: /auto|taller|mecánic|mecanic|vulcaniz|autolavado|lavado de autos|hojalater|eléctrico automotriz|llanta/i,
+        regexNegocio: /\bautos?\b|automotriz|autolavado|taller|mecánic|mecanic|vulcaniz|lavado de autos|hojalater|eléctrico automotriz|llanta/i,
         palabras: [
           "auto","autos","carro","coche","taller","talleres","mecanico","mecanica","vulcanizadora","llanta","llantas",
           "autolavado","lavado","afinacion","frenos","hojalateria","bateria","ponchadura"
@@ -2380,7 +2380,7 @@
       },
       tics: {
         nombre: "servicios TIC’s y tecnología",
-        regexNegocio: /tic|tecnolog|cómputo|computo|computadora|celular|reparación de cel|internet|ciber|soporte técnico|redes|cámaras/i,
+        regexNegocio: /\btics?\b|tecnolog|cómputo|computo|computadora|celular|reparación de cel|internet|ciber|soporte técnico|\bredes\b|cámaras/i,
         palabras: [
           "tic","tics","servicios tics","tecnologia","computadora","computadoras","laptop","pc","celular","celulares",
           "telefono","pantalla","soporte","internet","wifi","redes","camaras","cctv","ciber","impresora","software"
@@ -2396,7 +2396,7 @@
       },
       ropa: {
         nombre: "ropa y calzado",
-        regexNegocio: /ropa|boutique|zapater|calzado|moda|vestido|tenis|uniforme/i,
+        regexNegocio: /ropa|boutique|zapater|calzado|\bmoda\b|vestido|tenis|uniforme/i,
         palabras: [
           "ropa","boutique","vestido","vestidos","playera","playeras","pantalon","pantalones","blusa","blusas",
           "chamarra","sudadera","zapateria","zapatos","calzado","tenis","moda","tienda de ropa","uniformes"
@@ -2404,7 +2404,7 @@
       },
       belleza: {
         nombre: "belleza y gym",
-        regexNegocio: /estética|estetica|barber|uñas|unas|maquillaje|accesorio|gym|gimnasio|spa|belleza|salón de belleza|cosmeatr|cosmiatr|facial/i,
+        regexNegocio: /estética|estetica|barber|\buñas\b|\bunas\b|maquillaje|accesorio|\bgym\b|gimnasio|\bspa\b|belleza|salón de belleza|cosmeatr|cosmiatr|facial/i,
         palabras: [
           "belleza","estetica","esteticas","barber","barberia","peluqueria","corte","cabello","pelo","barba",
           "unas","manicure","pedicure","pestanas","cejas","maquillaje","cosmeticos","accesorios","bolsas","joyeria",
@@ -2414,7 +2414,7 @@
       },
       deportes: {
         nombre: "deportes",
-        regexNegocio: /deporte|deportiv|cancha|fútbol|futbol|básquet|basquet|vóley|voley|natación|natacion|box|karate|taekwondo|ciclismo|bicicleta|balón|balon/i,
+        regexNegocio: /deporte|deportiv|cancha|fútbol|futbol|básquet|basquet|vóley|voley|natación|natacion|\bbox\b|boxeo|karate|taekwondo|ciclismo|bicicleta|balón|balon/i,
         palabras: [
           "deporte","deportes","deportivo","deportivos","cancha","canchas","futbol","basquet","basquetbol","voleibol",
           "natacion","alberca","box","boxeo","karate","taekwondo","ciclismo","bicicleta","balon","balones","liga","torneo deportivo"
@@ -2438,7 +2438,7 @@
       },
       inmuebles: {
         nombre: "inmuebles y rentas",
-        regexNegocio: /inmueble|renta|local|casa|depa|cuarto|terreno|bodega|bienes raíces|bienes raices|inmobiliaria/i,
+        regexNegocio: /inmueble|\brentas?\b|\blocal(es)?\b|casa|depa|cuarto|terreno|bodega|bienes raíces|bienes raices|inmobiliaria/i,
         palabras: [
           "renta","rentas","rentar","alquilar","alquiler","inmueble","inmuebles","local","locales","casa","casas",
           "depa","departamento","departamentos","cuarto","cuartos","terreno","bodega","espacio","inmobiliaria","bienes raices"
@@ -2454,7 +2454,7 @@
       },
       entretenimiento: {
         nombre: "entretenimiento",
-        regexNegocio: /entretenimiento|videojuego|billar|cine|karaoke|bar|juegos|recreativ|parque/i,
+        regexNegocio: /entretenimiento|videojuego|billar|\bcine\b|karaoke|\bbar(es)?\b|juegos|recreativ|parque/i,
         palabras: [
           "entretenimiento","diversion","videojuegos","xbox","playstation","billar","karaoke","juegos","recreativo","salir"
         ]
