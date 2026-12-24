@@ -1206,11 +1206,40 @@
     const PITCH_INICIAL = 30;
     const WA_ADMIN = "525564022455";
 
+    const EMOJI_POR_CATEGORIA = {
+      "comida": "🌮",
+      "snacks y postres": "🍨",
+      "tiendas": "🛒",
+      "agua y gas": "💧",
+      "farmacias": "💊",
+      "consultorios y salud": "🏥",
+      "mandaditos": "📦",
+      "transporte privado": "🚕",
+      "mascotas": "🐾",
+      "tlapalerias": "🛠️",
+      "oficios": "🔧",
+      "servicios": "⚙️",
+      "autos y talleres": "🚗",
+      "refaccionarias": "🔩",
+      "servicios tic s": "💻",
+      "papelerias": "📚",
+      "ropa": "👕",
+      "belleza y gym": "✨",
+      "deportes": "⚽",
+      "regalos": "🎁",
+      "clases y cursos": "🎓",
+      "rentas": "🏠",
+      "salones para fiestas": "🎈",
+      "entretenimiento": "🎮",
+      "eventos": "🎉"
+    };
+
     const RESPALDO_NEGOCIOS = [
       {
         id: "armir-bienes-raices",
         nombre: "ARMIR · Bienes Raíces",
         categoria: "Rentas",
+        categorias: ["Rentas"],
         emoji: "🏢",
         color: "#0f172a",
         coords: null,
@@ -1237,6 +1266,7 @@
         id: "codigo-y-maquina",
         nombre: "Código y Máquina — Galería",
         categoria: "Servicios",
+        categorias: ["Servicios"],
         emoji: "⚙️",
         color: "#1e293b",
         coords: [-98.9605344, 19.6178489],
@@ -1285,6 +1315,14 @@
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    /* Soporte para múltiples categorías separadas por ";" */
+    function obtenerCategorias(b) {
+      if (b && Array.isArray(b.categorias) && b.categorias.length) return b.categorias;
+      const raw = String((b && b.categoria) || "Local");
+      const lista = raw.split(/[;·]/).map(c => c.trim()).filter(Boolean);
+      return lista.length ? lista : ["Local"];
     }
 
     /* Helpers para logos personales de cada negocio con respaldo automático al emoji */
@@ -1419,7 +1457,7 @@
       if (logos.length === 1 && items.every(b => b.logo === logos[0])) {
         logo = logos[0];
       }
-      const cats = [...new Set(items.map(b => normalizarTexto(b.categoria)))];
+      const cats = [...new Set(items.map(b => normalizarTexto(obtenerCategorias(b)[0])))];
       const mismaCat = cats.length === 1;
       let emoji = "🏢";
       if (mismaCat) {
@@ -1698,6 +1736,11 @@
           const lng = normalizarCoord(r[idx("longitud")], 180);
           const coords = (!isNaN(lat) && !isNaN(lng)) ? [lng, lat] : null;
 
+          const categoriaRaw = r[idx("categoria")] || "Local";
+          const categorias = categoriaRaw.split(";").map(c => c.trim()).filter(Boolean);
+          if (!categorias.length) categorias.push("Local");
+          const categoria = categorias.join(" · ");
+
           const menuRaw = r[idx("menu")] || "";
           const menu = menuRaw.split(";").map(p => p.trim()).filter(Boolean).map(p => {
             const [item, precio] = p.split("|");
@@ -1727,7 +1770,8 @@
           return {
             id: r[idx("id")] || nombreVal.toLowerCase().replace(/\s+/g, "-"),
             nombre: nombreVal,
-            categoria: r[idx("categoria")] || "Local",
+            categoria,
+            categorias,
             emoji: r[idx("emoji")] || "📍",
             color: r[idx("color")] || "#0f172a",
             coords,
@@ -1777,10 +1821,13 @@
       const categoriasUnicas = [];
       const emojiPorCat = {};
       NEGOCIOS.forEach(b => {
-        if (!categoriasUnicas.includes(b.categoria)) {
-          categoriasUnicas.push(b.categoria);
-          emojiPorCat[b.categoria] = b.emoji;
-        }
+        const cats = obtenerCategorias(b);
+        cats.forEach((cat, idxCat) => {
+          if (!categoriasUnicas.includes(cat)) {
+            categoriasUnicas.push(cat);
+            emojiPorCat[cat] = EMOJI_POR_CATEGORIA[normalizarTexto(cat)] || (idxCat === 0 ? b.emoji : "📍");
+          }
+        });
       });
 
       const cont = document.getElementById("chipsContainer");
@@ -1791,8 +1838,8 @@
         <button class="chip ${filtroActual === "Tarjeta" ? "active" : ""}" data-filter="Tarjeta">💳 Tarjeta</button>
         <button class="chip ${filtroActual === "Transferencia" ? "active" : ""}" data-filter="Transferencia">🏦 Transferencia</button>
         ${categoriasUnicas.map(cat => `
-          <button class="chip ${filtroActual === cat ? "active" : ""}" data-filter="${cat}">
-            ${emojiPorCat[cat]} ${cat}
+          <button class="chip ${filtroActual === cat ? "active" : ""}" data-filter="${escapeHTML(cat)}">
+            ${emojiPorCat[cat]} ${escapeHTML(cat)}
           </button>
         `).join("")}
       `;
@@ -1852,7 +1899,7 @@
           filtroActual === "Abierto" ? esAbierto(b) :
           filtroActual === "Tarjeta" ? tienePago(b, "tarjeta") :
           filtroActual === "Transferencia" ? tienePago(b, "transferencia") :
-          b.categoria === filtroActual;
+          obtenerCategorias(b).includes(filtroActual);
         const q = normalizarTexto(busquedaActual);
         const textoNegocio = normalizarTexto(
           `${b.nombre} ${b.categoria} ${b.descripcion} ${b.menu.map(m => m.item).join(" ")} ${(b.pagos || []).join(" ")}`
@@ -2357,11 +2404,12 @@
       },
       belleza: {
         nombre: "belleza y gym",
-        regexNegocio: /estética|estetica|barber|uñas|unas|maquillaje|accesorio|gym|gimnasio|spa|belleza|salón de belleza/i,
+        regexNegocio: /estética|estetica|barber|uñas|unas|maquillaje|accesorio|gym|gimnasio|spa|belleza|salón de belleza|cosmeatr|cosmiatr|facial/i,
         palabras: [
           "belleza","estetica","esteticas","barber","barberia","peluqueria","corte","cabello","pelo","barba",
           "unas","manicure","pedicure","pestanas","cejas","maquillaje","cosmeticos","accesorios","bolsas","joyeria",
-          "gym","gimnasio","ejercicio","entrenar","pesas","spa","masaje","tinte","peinado"
+          "gym","gimnasio","ejercicio","entrenar","pesas","spa","masaje","tinte","peinado",
+          "cosmeatra","cosmiatria","facial","faciales","limpieza facial","tratamiento facial","tratamientos faciales"
         ]
       },
       deportes: {
