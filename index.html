@@ -299,6 +299,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.25);
     }
     .biz-pin-wrap.selected .biz-pin-label { display: block; }
+    .biz-pin-stage { position: relative; display: inline-flex; }
     .biz-pin {
       width: 34px; height: 34px;
       border-radius: 50% 50% 50% 0;
@@ -309,6 +310,28 @@
       transition: transform 0.15s ease;
     }
     .biz-pin span { transform: rotate(45deg); font-size: 15px; line-height: 1; }
+    .biz-pin-wrap.cluster .biz-pin {
+      width: 38px; height: 38px;
+    }
+    .biz-pin-wrap.cluster .biz-pin span { font-size: 17px; }
+    .biz-pin-count {
+      position: absolute;
+      top: -6px;
+      right: -7px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--white);
+      border: 2px solid var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.32);
+      z-index: 2;
+    }
     .biz-pin-wrap.featured .biz-pin {
       border-color: #f59e0b;
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.55);
@@ -316,6 +339,13 @@
     .biz-pin-wrap.selected .biz-pin {
       transform: rotate(-45deg) scale(1.22);
       box-shadow: 0 6px 18px rgba(217, 119, 6, 0.55);
+    }
+
+    .cluster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 14px 0 4px;
     }
 
     .user-dot {
@@ -716,7 +746,7 @@
     .btn-wa-solid { background: #16a34a; color: var(--white); grid-column: 1 / -1; }
     .btn-maps { background: #f1f5f9; color: var(--primary); }
     .btn-fav { background: var(--accent-soft); color: #92400e; }
-    .btn-fav.full-span { grid-column: 1 / -1; }
+    .btn-fav.full-span, .btn-maps.full-span { grid-column: 1 / -1; }
 
     /* Modal Compendio de Preguntas Frecuentes */
     .faq-group-title {
@@ -1133,6 +1163,7 @@
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSVLglYPIbl3rYzO2g7zKY8lpIqP3tOdyn-XP7T7Zled0zCy6EBnUojSzoksM5yBzCS_wkUGJc3K5vj/pub?gid=0&single=true&output=csv";
     const CENTRO_TOTOLCINGO = [-98.96021399516981, 19.61745846053816];
     const RADIO_COBERTURA_KM = 3;
+    const RADIO_AGRUPAR_PINES_M = 10; // Agrupa negocios a menos de ~10 metros en un solo pin
     const ZOOM_INICIAL = 11.9;
     const PITCH_INICIAL = 30;
     const WA_ADMIN = "525564022455";
@@ -1263,6 +1294,125 @@
       if (!userCoords) return "";
       const dist = formatearDistancia(distanciaMetros(userCoords, b.coords));
       return dist ? ` · <span class="dist-pill">📍 ${dist}</span>` : "";
+    }
+
+    /* Agrupación inteligente de pines a menos de ~10 metros */
+    function agruparPinesPorProximidad(lista, radioM = RADIO_AGRUPAR_PINES_M) {
+      const grupos = [];
+      lista.forEach(b => {
+        if (!tieneUbicacion(b)) return;
+        let grupoEncontrado = null;
+        for (const g of grupos) {
+          if (distanciaMetros(g.coords, b.coords) <= radioM) {
+            grupoEncontrado = g;
+            break;
+          }
+        }
+        if (grupoEncontrado) {
+          grupoEncontrado.items.push(b);
+          const n = grupoEncontrado.items.length;
+          grupoEncontrado.coords = [
+            grupoEncontrado.items.reduce((acc, it) => acc + it.coords[0], 0) / n,
+            grupoEncontrado.items.reduce((acc, it) => acc + it.coords[1], 0) / n
+          ];
+        } else {
+          grupos.push({ coords: [...b.coords], items: [b] });
+        }
+      });
+      return grupos;
+    }
+
+    function obtenerTituloGrupo(items) {
+      const prefijos = items.map(b => {
+        const partes = String(b.nombre || "").split(/\s+[—–-]\s+/);
+        return partes.length > 1 ? partes[0].trim() : "";
+      });
+      if (prefijos[0] && prefijos.every(p => p && normalizarTexto(p) === normalizarTexto(prefijos[0]))) {
+        return prefijos[0];
+      }
+      return `${items.length} opciones aquí`;
+    }
+
+    function obtenerVisualGrupo(items) {
+      const cats = [...new Set(items.map(b => normalizarTexto(b.categoria)))];
+      const mismaCat = cats.length === 1;
+      let emoji = "🏢";
+      if (mismaCat) {
+        if (/consultorio|salud/.test(cats[0])) emoji = "🏥";
+        else emoji = items[0].emoji || "📍";
+      }
+      const color = mismaCat ? (items[0].color || "#0f172a") : "#0f172a";
+      return { emoji, color };
+    }
+
+    function abrirGrupoEnMapa(idsGrupo, coords) {
+      const items = idsGrupo.map(id => NEGOCIOS.find(n => n.id === id)).filter(Boolean);
+      if (!items.length) return;
+      if (items.length === 1) {
+        seleccionarNegocio(items[0].id, true);
+        return;
+      }
+
+      if (!idsGrupo.includes(seleccionadoId)) {
+        seleccionadoId = items[0].id;
+      }
+      map.flyTo({ center: coords, zoom: 18, pitch: vista3D ? 55 : 0, speed: 1.2 });
+      renderTodo();
+
+      const card = document.querySelector(`.biz-card[data-id="${seleccionadoId}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      const titulo = obtenerTituloGrupo(items);
+      const { emoji, color } = obtenerVisualGrupo(items);
+      const direccion = items[0].direccion || "San Miguel Totolcingo";
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coords[1]},${coords[0]}`;
+      const distTxt = userCoords ? ` · <span class="dist-pill">📍 ${formatearDistancia(distanciaMetros(userCoords, coords))}</span>` : "";
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="sheet-handle"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-avatar" style="width:50px;height:50px;font-size:24px;background:${color}">${emoji}</div>
+          <div style="min-width:0;">
+            <h2 style="margin:0;font-size:18.5px;">${escapeHTML(titulo)}</h2>
+            <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
+              ${items.length} opciones en esta ubicación${distTxt}
+            </p>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;">📍 ${escapeHTML(direccion)}</p>
+        <div class="cluster-list">
+          ${items.map(b => {
+            const abierto = esAbierto(b);
+            const labelBtn = esNoComida(b) ? "📋 Ver detalles" : "📋 Ver menú";
+            return `
+              <div class="chat-biz-card ${b.destacado ? "featured" : ""}">
+                <div class="chat-biz-top">
+                  <div class="chat-biz-icon" style="background:${b.color}">${b.emoji}</div>
+                  <div style="min-width:0;flex:1;">
+                    ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
+                    <div style="font-weight:800;font-size:13.5px;line-height:1.25;">${escapeHTML(b.nombre)}</div>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
+                      ${escapeHTML(b.categoria)} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:2px;">🕒 ${escapeHTML(b.horarioTexto)}</div>
+                  </div>
+                </div>
+                ${renderPagos(b.pagos, true)}
+                <div class="chat-biz-btns no-map">
+                  <button class="c-btn c-btn-menu" onclick="abrirDetalle('${b.id}')">${labelBtn}</button>
+                  <button class="c-btn c-btn-wa" onclick="pedirWA('${b.id}')">💬 WhatsApp</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div class="sheet-btns">
+          <a class="btn-full btn-maps full-span" href="${mapsUrl}" target="_blank" rel="noopener">📍 Cómo llegar a esta ubicación</a>
+        </div>
+      `;
+      document.getElementById("detailBackdrop").classList.add("open");
     }
 
     function actualizarVisibilidadTarjetaZona() {
@@ -1629,21 +1779,51 @@
       markersMap.forEach(m => m.remove());
       markersMap = [];
 
-      // Solo dibujar pines en el mapa para negocios con coordenadas reales
-      lista.forEach(b => {
-        if (!tieneUbicacion(b)) return;
-        const wrap = document.createElement("div");
-        wrap.className = `biz-pin-wrap ${b.destacado ? "featured" : ""} ${b.id === seleccionadoId ? "selected" : ""}`;
-        wrap.innerHTML = `
-          <div class="biz-pin-label">${b.destacado ? "⭐ " : ""}${b.nombre}</div>
-          <div class="biz-pin" style="background:${b.color}"><span>${b.emoji}</span></div>
-        `;
-        wrap.onclick = () => seleccionarNegocio(b.id, true);
-        markersMap.push(
-          new maplibregl.Marker({ element: wrap, anchor: "bottom" })
-            .setLngLat(b.coords)
-            .addTo(map)
-        );
+      // Agrupar negocios con coordenadas a menos de ~10 m en un solo pin con contador
+      const grupos = agruparPinesPorProximidad(lista, RADIO_AGRUPAR_PINES_M);
+      grupos.forEach(grupo => {
+        if (grupo.items.length === 1) {
+          const b = grupo.items[0];
+          const wrap = document.createElement("div");
+          wrap.className = `biz-pin-wrap ${b.destacado ? "featured" : ""} ${b.id === seleccionadoId ? "selected" : ""}`;
+          wrap.innerHTML = `
+            <div class="biz-pin-label">${b.destacado ? "⭐ " : ""}${escapeHTML(b.nombre)}</div>
+            <div class="biz-pin-stage">
+              <div class="biz-pin" style="background:${b.color}"><span>${b.emoji}</span></div>
+            </div>
+          `;
+          wrap.onclick = () => seleccionarNegocio(b.id, true);
+          markersMap.push(
+            new maplibregl.Marker({ element: wrap, anchor: "bottom" })
+              .setLngLat(b.coords)
+              .addTo(map)
+          );
+        } else {
+          const haySeleccionado = grupo.items.some(b => b.id === seleccionadoId);
+          const hayDestacado = grupo.items.some(b => b.destacado);
+          const tituloGrupo = obtenerTituloGrupo(grupo.items);
+          const { emoji, color } = obtenerVisualGrupo(grupo.items);
+          const labelGrupo = tituloGrupo.includes("opciones aquí")
+            ? tituloGrupo
+            : `${tituloGrupo} (${grupo.items.length})`;
+          const ids = grupo.items.map(b => b.id);
+
+          const wrap = document.createElement("div");
+          wrap.className = `biz-pin-wrap cluster ${hayDestacado ? "featured" : ""} ${haySeleccionado ? "selected" : ""}`;
+          wrap.innerHTML = `
+            <div class="biz-pin-label">${hayDestacado ? "⭐ " : ""}${escapeHTML(labelGrupo)}</div>
+            <div class="biz-pin-stage">
+              <div class="biz-pin" style="background:${color}"><span>${emoji}</span></div>
+              <span class="biz-pin-count">${grupo.items.length}</span>
+            </div>
+          `;
+          wrap.onclick = () => abrirGrupoEnMapa(ids, grupo.coords);
+          markersMap.push(
+            new maplibregl.Marker({ element: wrap, anchor: "bottom" })
+              .setLngLat(grupo.coords)
+              .addTo(map)
+          );
+        }
       });
 
       // Tarjeta simulada de ARMIR en la zona verde (se desvanece al hacer zoom)
@@ -1744,10 +1924,19 @@
 
     function pedirWA(id) {
       const b = NEGOCIOS.find(n => n.id === id);
+      if (!b || !b.whatsapp) {
+        showToast("Este negocio aún no tiene WhatsApp registrado");
+        return;
+      }
+      let num = String(b.whatsapp).replace(/\D/g, "");
+      if (num.length === 10) num = "52" + num;
+
       const mensaje = esNoComida(b)
         ? `Hola, me interesa información sobre ${b.nombre} que vi en totolcingo.mx.`
         : `Hola ${b.nombre}, te vi en totolcingo.mx y quiero hacer un pedido.`;
-      window.open(`https://wa.me/${b.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+
+      const url = `https://wa.me/${num}?text=${encodeURIComponent(mensaje)}`;
+      window.location.href = url;
     }
 
     function abrirDetalle(id) {
