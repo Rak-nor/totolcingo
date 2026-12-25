@@ -30,14 +30,14 @@
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="Totolcingo.mx — Toto" />
   <meta property="og:url" content="https://totolcingo.mx/" />
-  <meta property="og:title" content="Totolcingo.mx — Tu guía local • Siempre al día" />
+  <meta property="og:title" content="Totolcingo.mx — Tu guía local - Siempre al día" />
   <meta property="og:description" content="Pregúntale a Toto: encuentra comida, farmacias, oficios, servicios, rentas y negocios en San Miguel Totolcingo, Tepexpan y alrededores." />
   <meta property="og:image" content="https://totolcingo.mx/logo-pin.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Totolcingo.mx — Tu guía local • Siempre al día" />
+  <meta name="twitter:title" content="Totolcingo.mx — Tu guía local - Siempre al día" />
   <meta name="twitter:description" content="Mapa interactivo de negocios, comida, servicios y rentas en San Miguel Totolcingo y alrededores con contacto directo por WhatsApp." />
   <meta name="twitter:image" content="https://totolcingo.mx/logo-pin.png" />
 
@@ -150,33 +150,49 @@
       border: 0;
     }
 
+    /* Encabezado con banner PNG transparente y subtítulo arriba de Totolcingo.mx */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 30;
       background: linear-gradient(105deg, #0f172a 0%, #1e293b 65%, #334155 100%);
       border-bottom: 1.5px solid rgba(217, 119, 6, 0.55);
       border-radius: 0 0 18px 18px;
       color: var(--white);
-      padding: calc(env(safe-area-inset-top) + 9px) 14px 12px;
+      padding: calc(env(safe-area-inset-top) + 6px) 12px 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: grid; place-items: center; font-size: 18px;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
     }
-    .brand-icon img {
-      width: 100%; height: 100%;
-      object-fit: cover;
+    .brand-banner {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .brand-banner-img {
+      height: 62px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
       display: block;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
     }
-    .brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.3px; }
-    .brand p { margin: 1px 0 0; font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-tagline {
+      position: absolute;
+      top: 6px;
+      left: 31%;
+      margin: 0;
+      font-size: clamp(8.5px, 2.35vw, 10.5px);
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: -0.15px;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 1px 3px rgba(15, 23, 42, 0.85);
+    }
     .btn-register {
       background: var(--accent);
       border: none;
@@ -189,7 +205,7 @@
     .btn-register:active { transform: scale(0.96); }
 
     .search-wrap {
-      position: fixed; top: calc(env(safe-area-inset-top) + 72px);
+      position: fixed; top: calc(env(safe-area-inset-top) + 86px);
       left: 12px; right: 12px; z-index: 25;
       display: none; flex-direction: column; gap: 8px;
       pointer-events: none;
@@ -238,7 +254,7 @@
 
     /* 3 botones limpios con micro-etiqueta a la derecha */
     .map-controls {
-      position: fixed; right: 12px; top: calc(env(safe-area-inset-top) + 186px);
+      position: fixed; right: 12px; top: calc(env(safe-area-inset-top) + 200px);
       z-index: 20; display: none; flex-direction: column; gap: 8px;
     }
     .ctrl-btn {
@@ -454,7 +470,7 @@
 
     .carousel-wrap {
       position: fixed; left: 0; right: 0;
-      bottom: calc(env(safe-area-inset-bottom) + 96px);
+      bottom: calc(env(safe-area-inset-bottom) + 82px);
       z-index: 20; display: none; gap: 10px;
       overflow-x: auto; padding: 6px 12px 10px;
       scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -492,42 +508,52 @@
     .btn-wa { background: #dcfce7; color: #15803d; }
     .btn-info { background: #f1f5f9; color: var(--primary); }
 
-    /* Barra inferior: Mi Lista (izq) | Mapa (centro) | Toto 80x80 (der) */
+    /* Barra inferior delgada a juego con el encabezado: Mi Lista (izq) | Mapa (centro) | Toto (der) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      background: var(--white); border-top: 1px solid #e2e8f0;
-      padding: 6px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: linear-gradient(105deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+      border-top: 1.5px solid rgba(217, 119, 6, 0.55);
+      border-radius: 18px 18px 0 0;
+      padding: 4px 12px calc(env(safe-area-inset-bottom) + 4px);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       align-items: end;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.24);
     }
     .nav-item {
-      border: none; background: transparent; color: var(--muted);
+      border: none; background: transparent; color: #cbd5e1;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      gap: 3px; padding: 2px 0;
-      font-size: 11px; font-weight: 700; cursor: pointer; position: relative;
+      gap: 2px; padding: 0;
+      font-size: 10.5px; font-weight: 700; cursor: pointer; position: relative;
       transition: color 0.15s ease;
     }
-    .nav-item.active { color: var(--accent); }
+    .nav-item.active { color: #fbbf24; }
     .nav-icon {
       position: relative;
-      height: 28px;
+      height: 26px;
+      min-width: 26px;
       display: grid; place-items: center;
-      font-size: 22px; line-height: 1;
+      font-size: 20px; line-height: 1;
       transition: transform 0.15s ease;
+    }
+    .nav-custom-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
     }
     .nav-item.active .nav-icon { transform: scale(1.1); }
     .nav-item:active .nav-icon,
     .nav-item:active .nav-toto-avatar { transform: scale(0.94); }
 
     .nav-toto-avatar {
-      width: 80px; height: 80px;
-      margin-top: -42px;
+      width: 78px; height: 78px;
+      margin-top: -52px;
       background: transparent;
       border: none;
       overflow: visible;
-      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.28));
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.38));
       transition: transform 0.18s ease, filter 0.18s ease;
     }
     .nav-toto-avatar img {
@@ -537,7 +563,7 @@
     }
     .nav-item.active .nav-toto-avatar {
       transform: scale(1.05);
-      filter: drop-shadow(0 8px 14px rgba(217, 119, 6, 0.42));
+      filter: drop-shadow(0 8px 14px rgba(251, 191, 36, 0.45));
     }
     .nav-toto-avatar.excited {
       animation: totoExcited 0.65s ease-out;
@@ -552,18 +578,18 @@
     }
 
     .fav-badge {
-      position: absolute; top: -3px; right: -10px;
+      position: absolute; top: -4px; right: -10px;
       background: var(--accent); color: var(--white);
       font-size: 10px; font-weight: 800;
       min-width: 17px; height: 17px; border-radius: 999px;
       display: none; place-items: center; padding: 0 4px;
-      border: 1.5px solid var(--white);
+      border: 1.5px solid #0f172a;
     }
 
     .panel-view {
       position: fixed;
-      top: calc(env(safe-area-inset-top) + 48px);
-      bottom: calc(env(safe-area-inset-bottom) + 62px);
+      top: calc(env(safe-area-inset-top) + 64px);
+      bottom: calc(env(safe-area-inset-bottom) + 46px);
       left: 0; right: 0; z-index: 28;
       background: var(--bg);
       display: none; flex-direction: column;
@@ -578,7 +604,7 @@
     .toto-hero {
       text-align: center;
       margin: 0 -14px 10px;
-      padding: 26px 14px 14px;
+      padding: 24px 14px 14px;
       background: linear-gradient(180deg, rgba(217, 119, 6, 0.08) 0%, rgba(248, 250, 252, 0) 100%);
     }
 
@@ -843,7 +869,7 @@
     #toto-install-banner {
       display: none;
       position: fixed;
-      bottom: calc(env(safe-area-inset-bottom) + 168px);
+      bottom: calc(env(safe-area-inset-bottom) + 158px);
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
@@ -902,7 +928,7 @@
 
     .toast {
       position: fixed; left: 50%; transform: translateX(-50%);
-      bottom: calc(env(safe-area-inset-bottom) + 166px);
+      bottom: calc(env(safe-area-inset-bottom) + 156px);
       z-index: 60; background: var(--dark); color: var(--white);
       padding: 10px 16px; border-radius: 999px;
       font-size: 12.5px; font-weight: 700;
@@ -914,12 +940,15 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">
-        <img src="logo-pin.png" alt="Logo Totolcingo.mx" onerror="this.onerror=null;this.parentElement.textContent='📍';" />
-      </div>
-      <div style="min-width:0;">
-        <h1>Totolcingo.mx</h1>
-        <p>Tu guía local • Siempre al día</p>
+      <h1 class="sr-only">Totolcingo.mx</h1>
+      <div class="brand-banner">
+        <p class="brand-tagline">Tu guía local - Siempre al día</p>
+        <img
+          src="encabezado.png"
+          alt="Totolcingo.mx"
+          class="brand-banner-img"
+          onerror="if(!this.dataset.triedCap){this.dataset.triedCap='1';this.src='Encabezado.PNG';}else{this.onerror=null;this.src='logo-pin.png';}"
+        />
       </div>
     </div>
     <button class="btn-register" id="openRegisterBtn">+ Registra tu negocio</button>
@@ -1084,17 +1113,21 @@
     </div>
   </noscript>
 
-  <!-- Barra de navegación inferior: Mi Lista (izq) | Mapa (centro) | Toto 80x80 (der) -->
+  <!-- Barra de navegación inferior: Mi Lista (izq) | Mapa (centro) | Toto (der) -->
   <nav class="bottom-nav">
     <button class="nav-item" data-tab="list">
       <span class="nav-icon">
-        ❤️
+        <img class="nav-custom-icon" src="icono-lista.png" alt="Mi Lista" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+        <span class="nav-emoji-fallback" style="display:none;">❤️</span>
         <span class="fav-badge" id="favBadge">0</span>
       </span>
       <span>Mi Lista</span>
     </button>
     <button class="nav-item" data-tab="map">
-      <span class="nav-icon">🗺️</span>
+      <span class="nav-icon">
+        <img class="nav-custom-icon" src="icono-mapa.png" alt="Mapa" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+        <span class="nav-emoji-fallback" style="display:none;">🗺️</span>
+      </span>
       <span>Mapa</span>
     </button>
     <button class="nav-item active" data-tab="chat">
