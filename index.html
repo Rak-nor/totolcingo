@@ -2137,7 +2137,7 @@
             <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
               ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
-              ${b.envio ? " · 🛵 Envío disponible" : ""}${textoUbicacionMetaHTML(b)}
+              ${b.envio ? (["Oficios","Servicios","Servicios TICs","Consultorios y salud","Belleza y gym","Autos y talleres","Mascotas"].includes(b.categoria) ? " · 🏠 Servicio a domicilio" : " · 🛵 Envío a domicilio") : ""}${textoUbicacionMetaHTML(b)}
             </p>
           </div>
         </div>
