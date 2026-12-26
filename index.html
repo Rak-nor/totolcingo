@@ -1040,7 +1040,7 @@
 
         <button class="q-btn extra-cat" data-q="salones">🎈 Salones para fiestas</button>
         <button class="q-btn extra-cat" data-q="entretenimiento">🎮 Entretenimiento</button>
-        <button class="q-btn extra-cat" data-q="eventos">🎉 Eventos</button>
+        <button class="q-btn extra-cat" data-q="eventos">🎉 Eventos</button>        <button class="q-btn extra-cat" data-q="religion">⛪ Religión</button>
       </div>
 
       <div class="chat-actions-row">
@@ -1263,7 +1263,7 @@
       "rentas": "🏠",
       "salones para fiestas": "🎈",
       "entretenimiento": "🎮",
-      "eventos": "🎉"
+      "eventos": "🎉", "religion": "⛪"
     };
 
     const RESPALDO_NEGOCIOS = [
@@ -1804,7 +1804,7 @@
             nombre: nombreVal,
             categoria,
             categorias,
-            emoji: r[idx("emoji")] || "📍",
+            emoji: r[idx("emoji")] || EMOJI_POR_CATEGORIA[normalizarTexto(categorias[0])] || "📍",
             color: r[idx("color")] || "#0f172a",
             coords,
             direccion: r[idx("direccion")] || dirDefault,
@@ -2491,7 +2491,7 @@
           "entretenimiento","diversion","videojuegos","xbox","playstation","billar","karaoke","juegos","recreativo","salir"
         ]
       },
-      eventos: {
+      religion: { nombre: "religión e iglesias", regexNegocio: /religi|iglesia|templo|parroquia|capilla|misa|culto|santuario/i, palabras: ["religion","iglesia","iglesias","templo","templos","parroquia","capilla","misa","misas","culto","santuario","ermita"] }, eventos: {
         nombre: "eventos en la zona",
         regexNegocio: /evento|feria|baile|concierto|bazar|expo|kerm|torneo|cultural/i,
         palabras: [
