@@ -1926,13 +1926,14 @@
       const cont = document.getElementById("chipsContainer");
       cont.innerHTML = `
         <button class="chip chip-near ${filtroActual === "Cerca" ? "active" : ""}" data-filter="Cerca">📍 Cerca de mí</button>
+        <button class="chip ${filtroActual === "Eventos" ? "active" : ""}" data-filter="Eventos">🎉 Eventos en la zona</button>
         <button class="chip ${filtroActual === "Todos" ? "active" : ""}" data-filter="Todos">Todos</button>
         <button class="chip ${filtroActual === "Abierto" ? "active" : ""}" data-filter="Abierto">🟢 Abierto ahora</button>
         <button class="chip ${filtroActual === "Tarjeta" ? "active" : ""}" data-filter="Tarjeta">💳 Tarjeta</button>
         <button class="chip ${filtroActual === "Transferencia" ? "active" : ""}" data-filter="Transferencia">🏦 Transferencia</button>
-        ${chipsCategorias.map(([cat, emoji]) => `
+        ${chipsCategorias.filter(([cat]) => cat !== "Eventos").map(([cat, emoji]) => `
           <button class="chip ${filtroActual === cat ? "active" : ""}" data-filter="${escapeHTML(cat)}">
-            ${cat === "Eventos" ? "🎉 Eventos en la zona" : `${emoji} ${escapeHTML(cat)}`}
+            ${`${emoji} ${escapeHTML(cat)}`}
           </button>
         `).join("")}
       `;
