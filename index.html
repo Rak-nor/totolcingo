@@ -1447,7 +1447,7 @@
       ENTREGA: "🛵 Entrega a domicilio",
       SERVICIO: "🏠 Servicio a domicilio",
       EN_LINEA: "💻 Atención en línea",
-      EN_ZONA: "📍 Atención en la zona"
+      EN_ZONA: "🌐 Atención en la zona"
     };
     function tipoAtencionDesdeValor(valor, categoria) {
       const v = String(valor || "").trim().toUpperCase();
@@ -1460,10 +1460,19 @@
       return et ? ` · ${et}` : "";
     }
 
+    /* Tarjetas compactas (lista del mapa, chat y guardados): la etiqueta
+       lleva el estilo visual del pill de zona. EN_ZONA conserva su texto
+       corto histórico "🌐 En la zona", ahora alimentado por tipoAtencion. */
+    function etiquetaTipoAtencionTarjetaHTML(b) {
+      if (b.tipoAtencion === "EN_ZONA") return ` · <span class="zone-pill">🌐 En la zona</span>`;
+      const et = ETIQUETAS_TIPO_ATENCION[b.tipoAtencion];
+      return et ? ` · <span class="zone-pill">${et}</span>` : "";
+    }
+
     function textoUbicacionMetaHTML(b) {
       if (!tieneUbicacion(b)) {
-        // Con tipo EN_ZONA la etiqueta de tipo de atención ya lo indica;
-        // no duplicar con el pill genérico "🌐 En la zona".
+        // Con tipo EN_ZONA, la etiqueta de zona la pone la vista
+        // (detalle o tarjeta); aquí no se duplica el pill genérico.
         if (b.tipoAtencion === "EN_ZONA") return "";
         return ` · <span class="zone-pill">🌐 En la zona</span>`;
       }
@@ -1635,7 +1644,7 @@
         ${iconHTML}
         <div style="min-width:0;">
           <div class="zone-card-title">${escapeHTML(armir.nombre)}</div>
-          <div class="zone-card-sub">${ETIQUETAS_TIPO_ATENCION[armir.tipoAtencion] || "📍 Atención en la zona"} · 3 km</div>
+          <div class="zone-card-sub">${armir.tipoAtencion === "EN_ZONA" ? "🌐 Cobertura en la zona" : (ETIQUETAS_TIPO_ATENCION[armir.tipoAtencion] || "🌐 Cobertura en la zona")} · 3 km</div>
         </div>
       `;
       card.onclick = () => {
@@ -2049,7 +2058,7 @@
                 <h3 class="card-title">${b.nombre}</h3>
                 <p class="card-meta">
                   ${b.categoria} ·
-                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}
+                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${etiquetaTipoAtencionTarjetaHTML(b)}${textoUbicacionMetaHTML(b)}
                 </p>
               </div>
             </div>
@@ -2206,7 +2215,7 @@
                     ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                     <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.nombre}</div>
                     <div style="font-size:11.5px;color:var(--muted);">
-                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}
+                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${etiquetaTipoAtencionTarjetaHTML(b)}${textoUbicacionMetaHTML(b)}
                     </div>
                   </div>
                 </div>
@@ -2754,7 +2763,7 @@
               : b.tipoAtencion === "EN_LINEA"
                 ? `<b>${escapeHTML(b.nombre)}</b> brinda <b>atención en línea</b> 💻; puedes confirmar detalles directo por WhatsApp.`
                 : b.tipoAtencion === "EN_ZONA"
-                  ? `<b>${escapeHTML(b.nombre)}</b> brinda <b>atención en la zona</b> 📍; puedes confirmar detalles directo por WhatsApp.`
+                  ? `<b>${escapeHTML(b.nombre)}</b> brinda <b>atención en la zona</b> 🌐; puedes confirmar detalles directo por WhatsApp.`
                   : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con envío a domicilio activo, pero puedes confirmar directo por WhatsApp.`,
             [b]
           );
@@ -3004,7 +3013,7 @@
             <div style="flex:1;">
               ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
               <h3 class="card-title">${b.nombre}</h3>
-              <p class="card-meta">${b.horarioTexto}${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}</p>
+              <p class="card-meta">${b.horarioTexto}${etiquetaTipoAtencionTarjetaHTML(b)}${textoUbicacionMetaHTML(b)}</p>
             </div>
             <button class="btn-sm btn-wa" style="flex:none;padding:8px 12px;" onclick="event.stopPropagation(); pedirWA('${b.id}')">WhatsApp</button>
           </div>
