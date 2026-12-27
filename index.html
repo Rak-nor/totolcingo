@@ -1887,18 +1887,41 @@
       document.getElementById("lightbox").classList.remove("open");
     }
 
+    /* Categorías de la hoja de negocios, en el orden de sus pestañas.
+       La fila de filtros del mapa las muestra todas, tengan o no registros. */
+    const CATEGORIAS_FILTRO = [
+      ["Agua y gas", "💧"], ["Autos y talleres", "🚗"], ["Belleza y gym", "✨"],
+      ["Clases y cursos", "🎓"], ["Comida", "🌮"], ["Consultorios y salud", "🏥"],
+      ["Deportes", "⚽"], ["Entretenimiento", "🎮"], ["Eventos", "🎉"],
+      ["Farmacias", "💊"], ["Mandaditos", "📦"], ["Mascotas", "🐾"],
+      ["Oficios", "🔧"], ["Papelerías", "📚"], ["Refaccionarias", "🔩"],
+      ["Regalos", "🎁"], ["Rentas", "🏠"], ["Ropa", "👕"],
+      ["Salones para fiestas", "🎈"], ["Servicios", "⚙️"], ["Servicios TICs", "💻"],
+      ["Tiendas", "🛒"], ["Tlapalerías", "🛠️"], ["Transporte privado", "🚕"],
+      ["Religión", "⛪"]
+    ];
+
     function renderChips() {
-      const categoriasUnicas = [];
       const emojiPorCat = {};
+      const categoriasEnDatos = [];
       NEGOCIOS.forEach(b => {
         const cats = obtenerCategorias(b);
         cats.forEach((cat, idxCat) => {
-          if (!categoriasUnicas.includes(cat)) {
-            categoriasUnicas.push(cat);
+          if (!categoriasEnDatos.includes(cat)) {
+            categoriasEnDatos.push(cat);
             emojiPorCat[cat] = EMOJI_POR_CATEGORIA[normalizarTexto(cat)] || (idxCat === 0 ? b.emoji : "📍");
           }
         });
       });
+      // Primero las categorías de la hoja en su orden; al final, cualquier
+      // categoría presente en los datos que no esté en la lista de la hoja.
+      const nombresHoja = CATEGORIAS_FILTRO.map(([cat]) => cat);
+      const chipsCategorias = [
+        ...CATEGORIAS_FILTRO,
+        ...categoriasEnDatos
+          .filter(cat => !nombresHoja.includes(cat))
+          .map(cat => [cat, emojiPorCat[cat] || "📍"])
+      ];
 
       const cont = document.getElementById("chipsContainer");
       cont.innerHTML = `
@@ -1907,9 +1930,9 @@
         <button class="chip ${filtroActual === "Abierto" ? "active" : ""}" data-filter="Abierto">🟢 Abierto ahora</button>
         <button class="chip ${filtroActual === "Tarjeta" ? "active" : ""}" data-filter="Tarjeta">💳 Tarjeta</button>
         <button class="chip ${filtroActual === "Transferencia" ? "active" : ""}" data-filter="Transferencia">🏦 Transferencia</button>
-        ${categoriasUnicas.map(cat => `
+        ${chipsCategorias.map(([cat, emoji]) => `
           <button class="chip ${filtroActual === cat ? "active" : ""}" data-filter="${escapeHTML(cat)}">
-            ${emojiPorCat[cat]} ${escapeHTML(cat)}
+            ${cat === "Eventos" ? "🎉 Eventos en la zona" : `${emoji} ${escapeHTML(cat)}`}
           </button>
         `).join("")}
       `;
@@ -1969,6 +1992,7 @@
           filtroActual === "Abierto" ? esAbierto(b) :
           filtroActual === "Tarjeta" ? tienePago(b, "tarjeta") :
           filtroActual === "Transferencia" ? tienePago(b, "transferencia") :
+          filtroActual === "Eventos" ? obtenerCategorias(b).includes("Eventos") :
           obtenerCategorias(b).includes(filtroActual);
         const q = normalizarTexto(busquedaActual);
         const textoNegocio = normalizarTexto(
@@ -2042,7 +2066,12 @@
 
       const car = document.getElementById("carousel");
       if (!lista.length) {
-        car.innerHTML = `<div class="biz-card" style="flex:1;text-align:center;color:var(--muted);">No hay resultados con ese filtro ahora mismo.</div>`;
+        const esCategoria = CATEGORIAS_FILTRO.some(([cat]) => cat === filtroActual);
+        car.innerHTML = filtroActual === "Eventos"
+          ? `<div class="biz-card" style="flex:1;text-align:center;color:var(--muted);">🎉 Por ahora no hay eventos activos en la zona. ¡Muy pronto los sumamos!</div>`
+          : esCategoria
+            ? `<div class="biz-card" style="flex:1;text-align:center;color:var(--muted);">Por ahora no hay registros en ${escapeHTML(filtroActual)}. ¡Muy pronto los sumamos!</div>`
+            : `<div class="biz-card" style="flex:1;text-align:center;color:var(--muted);">No hay resultados con ese filtro ahora mismo.</div>`;
         return;
       }
 
