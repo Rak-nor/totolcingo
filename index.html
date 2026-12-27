@@ -1198,7 +1198,7 @@
       <ul class="check-list">
         <li>✅ Tu logo y hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
-        <li>✅ Horario, métodos de pago y si tienes envío a domicilio</li>
+        <li>✅ Horario, métodos de pago y tu tipo de atención (entrega o servicio a domicilio, en línea o en la zona)</li>
         <li>✅ Ubicación en el mapa (y si es el caso, menciona si tienes servicio en la zona, sin local físico) — ¡la ubicación es necesaria aunque no tengas establecimiento! — y WhatsApp</li>
       </ul>
       <a class="btn-full" style="display:block;background:#22c55e;color:#052e16;"
@@ -1279,6 +1279,7 @@
         horarioTexto: "9:00 AM – 8:00 PM",
         openHour: 9, closeHour: 20,
         envio: false,
+        tipoAtencion: "EN_ZONA",
         whatsapp: "525564022455",
         descripcion: "Agencia de intermediación inmobiliaria que conecta oportunidades con personas en compra, venta y renta de propiedades, con un servicio profesional, transparente y cercano. Operadores oficiales de Toto (totolcingo.mx).",
         menu: [
@@ -1306,6 +1307,7 @@
         horarioTexto: "10:00 AM – 7:00 PM",
         openHour: 10, closeHour: 19,
         envio: true,
+        tipoAtencion: "SERVICIO",
         whatsapp: "525564022455",
         descripcion: "Galería de fabricación digital: impresión 3D, grabado láser y piezas personalizadas.",
         menu: [
@@ -1435,6 +1437,27 @@
       if (!isFinite(metros)) return "";
       if (metros < 1000) return `a ${Math.round(metros / 10) * 10 || 10} m`;
       return `a ${(metros / 1000).toFixed(1)} km`;
+    }
+
+    /* Tipo de atención (columna "envio" de la hoja): ENTREGA, SERVICIO,
+       EN_LINEA o EN_ZONA. Los valores viejos SI/SÍ/TRUE se mapean por
+       categoría como antes, para no romper fichas aún sin actualizar. */
+    const CATEGORIAS_SERVICIO_DOMICILIO = ["Oficios", "Servicios", "Servicios TICs", "Consultorios y salud", "Belleza y gym", "Autos y talleres", "Mascotas"];
+    const ETIQUETAS_TIPO_ATENCION = {
+      ENTREGA: "🛵 Entrega a domicilio",
+      SERVICIO: "🏠 Servicio a domicilio",
+      EN_LINEA: "💻 Atención en línea",
+      EN_ZONA: "📍 Atención en la zona"
+    };
+    function tipoAtencionDesdeValor(valor, categoria) {
+      const v = String(valor || "").trim().toUpperCase();
+      if (["ENTREGA", "SERVICIO", "EN_LINEA", "EN_ZONA"].includes(v)) return v;
+      if (["SI", "SÍ", "TRUE"].includes(v)) return CATEGORIAS_SERVICIO_DOMICILIO.includes(categoria) ? "SERVICIO" : "ENTREGA";
+      return "";
+    }
+    function etiquetaTipoAtencionHTML(b) {
+      const et = ETIQUETAS_TIPO_ATENCION[b.tipoAtencion];
+      return et ? ` · ${et}` : "";
     }
 
     function textoUbicacionMetaHTML(b) {
@@ -1799,6 +1822,8 @@
 
           const dirDefault = coords ? "San Miguel Totolcingo" : "Atención en San Miguel Totolcingo y alrededores";
 
+          const tipoAtencion = tipoAtencionDesdeValor(r[idx("envio")], categoria);
+
           return {
             id: r[idx("id")] || nombreVal.toLowerCase().replace(/\s+/g, "-"),
             nombre: nombreVal,
@@ -1811,7 +1836,8 @@
             horarioTexto: r[idx("horario_texto")] || "Horario por confirmar",
             openHour: parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8,
             closeHour: parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21,
-            envio: ["SI", "SÍ", "TRUE"].includes((r[idx("envio")] || "").trim().toUpperCase()),
+            tipoAtencion,
+            envio: tipoAtencion === "ENTREGA" || tipoAtencion === "SERVICIO",
             whatsapp: (r[idx("whatsapp")] || "").replace(/\D/g, ""),
             descripcion: r[idx("descripcion")] || "",
             menu,
@@ -2137,7 +2163,7 @@
             <h2 style="margin:0;font-size:19px;">${b.nombre}</h2>
             <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
               ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>
-              ${b.envio ? (["Oficios","Servicios","Servicios TICs","Consultorios y salud","Belleza y gym","Autos y talleres","Mascotas"].includes(b.categoria) ? " · 🏠 Servicio a domicilio" : " · 🛵 Envío a domicilio") : ""}${textoUbicacionMetaHTML(b)}
+              ${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}
             </p>
           </div>
         </div>
@@ -2721,8 +2747,12 @@
           responderChat(
             q,
             b.envio
-              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>envío a domicilio</b> 🛵.`
-              : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con envío a domicilio activo, pero puedes confirmar directo por WhatsApp.`,
+              ? `¡Sí! <b>${escapeHTML(b.nombre)}</b> cuenta con <b>${b.tipoAtencion === "SERVICIO" ? "servicio a domicilio" : "entrega a domicilio"}</b> ${b.tipoAtencion === "SERVICIO" ? "🏠" : "🛵"}.`
+              : b.tipoAtencion === "EN_LINEA"
+                ? `<b>${escapeHTML(b.nombre)}</b> brinda <b>atención en línea</b> 💻; puedes confirmar detalles directo por WhatsApp.`
+                : b.tipoAtencion === "EN_ZONA"
+                  ? `<b>${escapeHTML(b.nombre)}</b> brinda <b>atención en la zona</b> 📍; puedes confirmar detalles directo por WhatsApp.`
+                  : `Por el momento <b>${escapeHTML(b.nombre)}</b> no aparece con envío a domicilio activo, pero puedes confirmar directo por WhatsApp.`,
             [b]
           );
           return;
