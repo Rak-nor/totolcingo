@@ -1462,6 +1462,9 @@
 
     function textoUbicacionMetaHTML(b) {
       if (!tieneUbicacion(b)) {
+        // Con tipo EN_ZONA la etiqueta de tipo de atención ya lo indica;
+        // no duplicar con el pill genérico "🌐 En la zona".
+        if (b.tipoAtencion === "EN_ZONA") return "";
         return ` · <span class="zone-pill">🌐 En la zona</span>`;
       }
       if (!userCoords) return "";
@@ -1632,7 +1635,7 @@
         ${iconHTML}
         <div style="min-width:0;">
           <div class="zone-card-title">${escapeHTML(armir.nombre)}</div>
-          <div class="zone-card-sub">🌐 Cobertura en la zona · 3 km</div>
+          <div class="zone-card-sub">${ETIQUETAS_TIPO_ATENCION[armir.tipoAtencion] || "📍 Atención en la zona"} · 3 km</div>
         </div>
       `;
       card.onclick = () => {
@@ -2046,7 +2049,7 @@
                 <h3 class="card-title">${b.nombre}</h3>
                 <p class="card-meta">
                   ${b.categoria} ·
-                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoUbicacionMetaHTML(b)}
+                  <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}
                 </p>
               </div>
             </div>
@@ -2203,7 +2206,7 @@
                     ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
                     <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.nombre}</div>
                     <div style="font-size:11.5px;color:var(--muted);">
-                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${textoUbicacionMetaHTML(b)}
+                      ${b.categoria} · <span class="${abierto ? "status-open" : "status-closed"}">${abierto ? "Disponible" : "Cerrado"}</span>${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}
                     </div>
                   </div>
                 </div>
@@ -3001,7 +3004,7 @@
             <div style="flex:1;">
               ${b.destacado ? `<span class="featured-badge">⭐ Destacado</span>` : ""}
               <h3 class="card-title">${b.nombre}</h3>
-              <p class="card-meta">${b.horarioTexto}${textoUbicacionMetaHTML(b)}</p>
+              <p class="card-meta">${b.horarioTexto}${etiquetaTipoAtencionHTML(b)}${textoUbicacionMetaHTML(b)}</p>
             </div>
             <button class="btn-sm btn-wa" style="flex:none;padding:8px 12px;" onclick="event.stopPropagation(); pedirWA('${b.id}')">WhatsApp</button>
           </div>
