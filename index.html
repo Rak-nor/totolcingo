@@ -1759,10 +1759,31 @@
       return res;
     }
 
+    function parseFeriadoHoy(texto) {
+      if (!texto) return null;
+      const now = new Date();
+      const hoy = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      const partes = String(texto).split(";");
+      for (const parte of partes) {
+        const m = parte.trim().match(/^(\d{4}-\d{2}-\d{2})\s*:\s*(.+)$/);
+        if (!m || m[1] !== hoy) continue;
+        const valor = m[2].trim().toLowerCase();
+        if (valor.startsWith("cerrado")) return { cerrado: true, open: null, close: null };
+        const mh = valor.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+        if (mh) return { cerrado: false, open: parseInt(mh[1], 10) + parseInt(mh[2], 10) / 60, close: parseInt(mh[3], 10) + parseInt(mh[4], 10) / 60 };
+        return null;
+      }
+      return null;
+    }
+
     function esAbierto(b) {
       const now = new Date();
-      if (b.diasSemana && !b.diasSemana.includes(now.getDay())) return false;
       const h = now.getHours() + now.getMinutes() / 60;
+      if (b.feriadoHoy) {
+        if (b.feriadoHoy.cerrado) return false;
+        return h >= b.feriadoHoy.open && h < b.feriadoHoy.close;
+      }
+      if (b.diasSemana && !b.diasSemana.includes(now.getDay())) return false;
       return h >= b.openHour && h < b.closeHour;
     }
 
@@ -1884,6 +1905,8 @@
 
           const semanaIdx = idx("horario_semana");
           const semana = parseHorarioSemana(semanaIdx >= 0 ? r[semanaIdx] : "");
+          const feriadosIdx = idx("feriados");
+          const feriadoHoy = parseFeriadoHoy(feriadosIdx >= 0 ? r[feriadosIdx] : "");
           let openHour = parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8;
           let closeHour = parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21;
           if (semana.open !== null) { openHour = semana.open; closeHour = semana.close; }
@@ -1901,6 +1924,7 @@
             openHour,
             closeHour,
             diasSemana: semana.dias,
+            feriadoHoy,
             tipoAtencion,
             envio: tipoAtencion === "ENTREGA" || tipoAtencion === "SERVICIO",
             whatsapp: (r[idx("whatsapp")] || "").replace(/\D/g, ""),
