@@ -54,7 +54,7 @@
         "name": "Totolcingo.mx — Toto, tu guía local",
         "alternateName": "Toto Totolcingo",
         "inLanguage": "es-MX",
-        "description": "Directorio y mapa interactivo de negocios, comida, farmacias, oficios, servicios y rentas en San Miguel Totolcingo y alrededores (radio de 3 km)."
+        "description": "Directorio y mapa interactivo de negocios, comida, farmacias, oficios, servicios y rentas en San Miguel Totolcingo y alrededores (radio de 3.5 km)."
       },
       {
         "@type": "Organization",
@@ -93,7 +93,7 @@
             "name": "¿Qué zonas abarca Totolcingo.mx?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cubre un radio aproximado de 3 km alrededor de San Miguel Totolcingo, incluyendo zonas de Tepexpan, Real del Valle, Geovillas de Terranova, Cuanalán y alrededores en Acolman, Estado de México."
+              "text": "Cubre un radio aproximado de 3.5 km alrededor de San Miguel Totolcingo, incluyendo zonas de Tepexpan, Real del Valle, Geovillas de Terranova, Cuanalán y alrededores en Acolman, Estado de México."
             }
           },
           {
@@ -979,12 +979,12 @@
       </svg>
       <span class="ctrl-label">Mi ub.</span>
     </button>
-    <button class="ctrl-btn" id="btnCenter" title="Ver zona de cobertura de 3 km">
+    <button class="ctrl-btn" id="btnCenter" title="Ver zona de cobertura de 3.5 km">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"></circle>
         <path d="M12 8a2.5 2.5 0 0 0-2.5 2.5C9.5 12.6 12 15.5 12 15.5s2.5-2.9 2.5-5A2.5 2.5 0 0 0 12 8z"></path>
       </svg>
-      <span class="ctrl-label">Ver 3 km</span>
+      <span class="ctrl-label">Ver 3.5 km</span>
     </button>
     <button class="ctrl-btn active" id="btn3D" title="Cambiar vista 3D / 2D">
       <span class="ctrl-icon-txt" id="btn3DVal">3D</span>
@@ -1075,7 +1075,7 @@
   <section class="sr-only" aria-label="Información del directorio local Totolcingo.mx">
     <h2>Directorio local y mapa interactivo de San Miguel Totolcingo, Acolman</h2>
     <p>
-      Totolcingo.mx (Toto) es la guía local de negocios, comida, servicios, oficios y rentas en San Miguel Totolcingo y alrededores, cubriendo un radio de 3 km que incluye zonas de Tepexpan, Real del Valle, Geovillas de Terranova y Cuanalán en Acolman, Estado de México. Consulta horarios en tiempo real, negocios abiertos ahora, servicio a domicilio, métodos de pago aceptados (efectivo, transferencia y tarjeta) y contacto directo por WhatsApp.
+      Totolcingo.mx (Toto) es la guía local de negocios, comida, servicios, oficios y rentas en San Miguel Totolcingo y alrededores, cubriendo un radio de 3.5 km que incluye zonas de Tepexpan, Real del Valle, Geovillas de Terranova y Cuanalán en Acolman, Estado de México. Consulta horarios en tiempo real, negocios abiertos ahora, servicio a domicilio, métodos de pago aceptados (efectivo, transferencia y tarjeta) y contacto directo por WhatsApp.
     </p>
     <h3>Categorías disponibles en San Miguel Totolcingo</h3>
     <ul>
@@ -1233,7 +1233,7 @@
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSVLglYPIbl3rYzO2g7zKY8lpIqP3tOdyn-XP7T7Zled0zCy6EBnUojSzoksM5yBzCS_wkUGJc3K5vj/pub?gid=0&single=true&output=csv";
     const CENTRO_TOTOLCINGO = [-98.96021399516981, 19.61745846053816];
-    const RADIO_COBERTURA_KM = 3;
+    const RADIO_COBERTURA_KM = 3.5;
     const RADIO_AGRUPAR_PINES_M = 10; // Agrupa negocios a menos de ~10 metros en un solo pin
     const ZOOM_INICIAL = 11.9;
     const PITCH_INICIAL = 30;
@@ -1405,7 +1405,7 @@
       return Boolean(b && Array.isArray(b.coords) && b.coords.length === 2 && !isNaN(b.coords[0]) && !isNaN(b.coords[1]));
     }
 
-    function crearCirculoGeoJSON(centro, radioKm = 3, pasos = 72) {
+    function crearCirculoGeoJSON(centro, radioKm = 3.5, pasos = 72) {
       const [lng, lat] = centro;
       const coords = [];
       const dLat = radioKm / 110.574;
@@ -1646,7 +1646,7 @@
         ${iconHTML}
         <div style="min-width:0;">
           <div class="zone-card-title">${escapeHTML(armir.nombre)}</div>
-          <div class="zone-card-sub">${armir.tipoAtencion === "EN_ZONA" ? "🌐 Cobertura en la zona" : (ETIQUETAS_TIPO_ATENCION[armir.tipoAtencion] || "🌐 Cobertura en la zona")} · 3 km</div>
+          <div class="zone-card-sub">${armir.tipoAtencion === "EN_ZONA" ? "🌐 Cobertura en la zona" : (ETIQUETAS_TIPO_ATENCION[armir.tipoAtencion] || "🌐 Cobertura en la zona")} · 3.5 km</div>
         </div>
       `;
       card.onclick = () => {
@@ -1955,7 +1955,7 @@
     map.on("move", actualizarVisibilidadTarjetaZona);
 
     map.on("load", async () => {
-      // Círculo sutil de cobertura en tono verde (3 km a la redonda)
+      // Círculo sutil de cobertura en tono verde (3.5 km a la redonda)
       const radioGeoJSON = crearCirculoGeoJSON(CENTRO_TOTOLCINGO, RADIO_COBERTURA_KM);
       map.addSource("zona-cobertura", { type: "geojson", data: radioGeoJSON });
       map.addLayer({
@@ -2680,9 +2680,9 @@
       if (/\b(zonas abarca|cobertura|donde funciona|que colonias|que area|cuantos km|radio|alrededores)\b/.test(norm)) {
         responderChat(
           q,
-          "Cubrimos un radio aproximado de <b>3 km alrededor de San Miguel Totolcingo</b>, incluyendo zonas cercanas como partes de <b>Tepexpan, Real del Valle, Terranova, Cuanalán</b> y alrededores.",
+          "Cubrimos un radio aproximado de <b>3.5 km alrededor de San Miguel Totolcingo</b>, incluyendo zonas cercanas como partes de <b>Tepexpan, Real del Valle, Terranova, Cuanalán</b> y alrededores.",
           [],
-          `<button class="chat-extra-btn" onclick="irAlMapaDesdeChat('')">🗺️ Ver zona de 3 km en el mapa</button>`
+          `<button class="chat-extra-btn" onclick="irAlMapaDesdeChat('')">🗺️ Ver zona de 3.5 km en el mapa</button>`
         );
         return;
       }
@@ -3113,7 +3113,7 @@
 
     document.getElementById("btnCenter").onclick = () => {
       map.flyTo({ center: CENTRO_TOTOLCINGO, zoom: ZOOM_INICIAL, pitch: vista3D ? PITCH_INICIAL : 0, bearing: -15 });
-      showToast("Zona de cobertura (3 km) 📍");
+      showToast("Zona de cobertura (3.5 km) 📍");
     };
 
     document.getElementById("btnGPS").onclick = () => {
