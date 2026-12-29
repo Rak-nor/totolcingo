@@ -1240,6 +1240,7 @@
 
     const EMOJI_POR_CATEGORIA = {
       "comida": "🌮",
+      "bebidas": "🥤",
       "snacks y postres": "🍨",
       "tiendas": "🛒",
       "agua y gas": "💧",
@@ -1890,7 +1891,7 @@
     /* Categorías de la hoja de negocios, en el orden de sus pestañas.
        La fila de filtros del mapa las muestra todas, tengan o no registros. */
     const CATEGORIAS_FILTRO = [
-      ["Agua y gas", "💧"], ["Autos y talleres", "🚗"], ["Belleza y gym", "✨"],
+      ["Agua y gas", "💧"], ["Autos y talleres", "🚗"], ["Belleza y gym", "✨"], ["Bebidas", "🥤"],
       ["Clases y cursos", "🎓"], ["Comida", "🌮"], ["Consultorios y salud", "🏥"],
       ["Deportes", "⚽"], ["Entretenimiento", "🎮"], ["Eventos", "🎉"],
       ["Farmacias", "💊"], ["Mandaditos", "📦"], ["Mascotas", "🐾"],
@@ -2381,6 +2382,14 @@
           "torta","tortas","taco","tacos","hamburguesa","hamburguesas","pizza","pizzas","cremeria","queso","tamal","tamales",
           "birria","barbacoa","pollo","rosticeria","hotdog","hotdogs","quesadilla","quesadillas","gordita","gorditas",
           "sope","sopes","pozole","caldo","jugo","jugos","licuado","mariscos","fonda","cocina","restaurante"
+        ]
+      },
+      bebidas: {
+        nombre: "bebidas",
+        regexNegocio: /bebida|pulque|pulquer|curado|cerveza|michelada|mezcal|vino|licor|cantina/i,
+        palabras: [
+          "bebida","bebidas","pulque","pulques","curado","curados","cerveza","cervezas","michelada","micheladas",
+          "mezcal","vino","vinos","licor","licores","cantina","sed","cruda"
         ]
       },
       tiendas: {
