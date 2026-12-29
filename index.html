@@ -1737,8 +1737,31 @@
       return /inmueble|renta|salón|salon|evento|feria|fiesta|ropa|boutique|zapater|calzado|servicio|clínica|clinica|sanatorio|consultorio|terapia|fisioterap|farmacia|oficio|taller|salud|gym|gimnasio|deporte|cancha|estética|estetica|barber|maquillaje|accesorio|veterinari|forrajer|mascota|tienda|abarrote|agua|gas|purificador|mandad|transport|taxi|auto|refaccion|tlapaler|ferreter|tic|cómputo|computo|papeler|regalo|flor|clase|curso|escuela|entretenimiento/i.test(b.categoria);
     }
 
+    const DIAS_SEMANA = { dom: 0, lun: 1, mar: 2, mie: 3, jue: 4, vie: 5, sab: 6 };
+    function parseHorarioSemana(texto) {
+      const res = { dias: null, open: null, close: null };
+      if (!texto) return res;
+      const t = String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const mDias = t.match(/^\s*([a-z]{3})\s*(?:-\s*([a-z]{3}))?/);
+      if (mDias && DIAS_SEMANA[mDias[1]] !== undefined) {
+        const ini = DIAS_SEMANA[mDias[1]];
+        const fin = mDias[2] && DIAS_SEMANA[mDias[2]] !== undefined ? DIAS_SEMANA[mDias[2]] : ini;
+        const dias = [];
+        let d = ini;
+        for (let i = 0; i < 7; i++) { dias.push(d); if (d === fin) break; d = (d + 1) % 7; }
+        res.dias = dias;
+      }
+      const mHoras = t.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+      if (mHoras) {
+        res.open = parseInt(mHoras[1], 10) + parseInt(mHoras[2], 10) / 60;
+        res.close = parseInt(mHoras[3], 10) + parseInt(mHoras[4], 10) / 60;
+      }
+      return res;
+    }
+
     function esAbierto(b) {
       const now = new Date();
+      if (b.diasSemana && !b.diasSemana.includes(now.getDay())) return false;
       const h = now.getHours() + now.getMinutes() / 60;
       return h >= b.openHour && h < b.closeHour;
     }
@@ -1859,6 +1882,12 @@
 
           const tipoAtencion = tipoAtencionDesdeValor(r[idx("envio")], categoria);
 
+          const semanaIdx = idx("horario_semana");
+          const semana = parseHorarioSemana(semanaIdx >= 0 ? r[semanaIdx] : "");
+          let openHour = parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8;
+          let closeHour = parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21;
+          if (semana.open !== null) { openHour = semana.open; closeHour = semana.close; }
+
           return {
             id: r[idx("id")] || nombreVal.toLowerCase().replace(/\s+/g, "-"),
             nombre: nombreVal,
@@ -1869,8 +1898,9 @@
             coords,
             direccion: r[idx("direccion")] || dirDefault,
             horarioTexto: r[idx("horario_texto")] || "Horario por confirmar",
-            openHour: parseFloat(String(r[idx("hora_apertura")] || "8").replace(",", ".")) || 8,
-            closeHour: parseFloat(String(r[idx("hora_cierre")] || "21").replace(",", ".")) || 21,
+            openHour,
+            closeHour,
+            diasSemana: semana.dias,
             tipoAtencion,
             envio: tipoAtencion === "ENTREGA" || tipoAtencion === "SERVICIO",
             whatsapp: (r[idx("whatsapp")] || "").replace(/\D/g, ""),
