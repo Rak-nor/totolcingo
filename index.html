@@ -1218,7 +1218,7 @@
       <h2 style="margin:12px 0 6px;font-size:23px;line-height:1.15;">Manda tus datos.<br>Nosotros te subimos a Toto.</h2>
       <p style="margin:0;color:#cbd5e1;font-size:13.5px;">Negocios, oficios, consultorios, servicios, rentas, salones o eventos. Tus vecinos te encuentran en el mapa y te escriben directo por WhatsApp.</p>
       <ul class="check-list">
-        <li>✅ Tu logo y hasta 3 fotos de tu local, trabajo, inmueble o evento</li>
+        <li>✅ Tu logo y hasta 6 fotos de tu local, trabajo, inmueble o evento</li>
         <li>✅ Nombre, categoría y breve descripción (o menú/precios)</li>
         <li>✅ Horario, métodos de pago y tu tipo de atención (entrega o servicio a domicilio, en línea o en la zona)</li>
         <li>✅ Ubicación en el mapa (y si es el caso, menciona si tienes servicio en la zona, sin local físico) — ¡la ubicación es necesaria aunque no tengas establecimiento! — y WhatsApp</li>
@@ -1839,7 +1839,7 @@
 
           const fotosIdx = idx("fotos");
           const fotosRaw = fotosIdx >= 0 ? (r[fotosIdx] || "") : "";
-          const fotos = fotosRaw.split(";").map(u => u.trim()).filter(Boolean).slice(0, 3);
+          const fotos = fotosRaw.split(";").map(u => u.trim()).filter(Boolean).slice(0, 6);
 
           const vencIdx = idx("vencimiento");
           const vencimiento = vencIdx >= 0 ? (r[vencIdx] || "").trim() : "";
@@ -2751,7 +2751,7 @@
       if (/\b(registrar|registrarme|anunciar|anunciarme|subir mi negocio|publicar|cuanto cuesta|suscripcion|promocionarme|que incluye)\b/.test(norm)) {
         responderChat(
           q,
-          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa (o ficha de servicio en zona si no tienes local físico), tu logo, hasta 3 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
+          "¡Qué bueno que te sumas! Los <b>primeros 2 meses son GRATIS</b> para que pruebes si te llegan clientes; después son solo <b>$150 trimestrales</b> o <b>$500 anuales</b> (menos de $2 diarios). Incluye tu pin en el mapa (o ficha de servicio en zona si no tienes local físico), tu logo, hasta 6 fotos, horarios, menú/precios, métodos de pago y botón directo a tu WhatsApp.",
           [],
           `<button class="chat-extra-btn" onclick="document.getElementById('registerBackdrop').classList.add('open')">🚀 Ver requisitos y registrar</button>`
         );
