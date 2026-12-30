@@ -1027,7 +1027,7 @@
         <button class="q-btn" data-q="envio">🛵 Envío a domicilio</button>
         <button class="q-btn" data-q="antojo">🌮 Comida</button>
 
-        <button class="q-btn" data-q="snacks_postres">🍨 Snacks y postres</button>
+        <button class="q-btn" data-q="snacks_postres">🧁 Snacks y postres</button>
         <button class="q-btn" data-q="bebidas">🥤 Bebidas</button>
         <button class="q-btn" data-q="agua_gas">💧 Agua y gas</button>
 
@@ -1049,7 +1049,8 @@
         <button class="q-btn extra-cat" data-q="papelerias">📚 Papelerías</button>
 
         <button class="q-btn extra-cat" data-q="ropa">👕 Ropa</button>
-        <button class="q-btn extra-cat" data-q="belleza">✨ Belleza y gym</button>
+        <button class="q-btn extra-cat" data-q="belleza">✨ Belleza</button>
+        <button class="q-btn extra-cat" data-q="gym">🏋️ Gym y Fitness</button>
         <button class="q-btn extra-cat" data-q="deportes">⚽ Deportes</button>
 
         <button class="q-btn extra-cat" data-q="regalos">🎁 Regalos</button>
@@ -1263,7 +1264,7 @@
     const EMOJI_POR_CATEGORIA = {
       "comida": "🌮",
       "bebidas": "🥤",
-      "snacks y postres": "🍨",
+      "snacks y postres": "🧁",
       "tiendas": "🛒",
       "agua y gas": "💧",
       "farmacias": "💊",
@@ -1279,7 +1280,8 @@
       "servicios tic s": "💻",
       "papelerias": "📚",
       "ropa": "👕",
-      "belleza y gym": "✨",
+      "belleza": "✨",
+      "gym y fitness": "🏋️",
       "deportes": "⚽",
       "regalos": "🎁",
       "clases y cursos": "🎓",
@@ -1465,7 +1467,7 @@
     /* Tipo de atención (columna "envio" de la hoja): ENTREGA, SERVICIO,
        EN_LINEA o EN_ZONA. Los valores viejos SI/SÍ/TRUE se mapean por
        categoría como antes, para no romper fichas aún sin actualizar. */
-    const CATEGORIAS_SERVICIO_DOMICILIO = ["Oficios", "Servicios", "Servicios TICs", "Consultorios y salud", "Belleza y gym", "Autos y talleres", "Mascotas"];
+    const CATEGORIAS_SERVICIO_DOMICILIO = ["Oficios", "Servicios", "Servicios TICs", "Consultorios y salud", "Belleza", "Gym y Fitness", "Autos y talleres", "Mascotas"];
     const ETIQUETAS_TIPO_ATENCION = {
       ENTREGA: "🛵 Entrega a domicilio",
       SERVICIO: "🏠 Servicio a domicilio",
@@ -2006,8 +2008,8 @@
     /* Categorías de la hoja de negocios, en el orden de sus pestañas.
        La fila de filtros del mapa las muestra todas, tengan o no registros. */
     const CATEGORIAS_FILTRO = [
-      ["Agua y gas", "💧"], ["Autos y talleres", "🚗"], ["Belleza y gym", "✨"], ["Bebidas", "🥤"],
-      ["Clases y cursos", "🎓"], ["Comida", "🌮"], ["Consultorios y salud", "🏥"],
+      ["Agua y gas", "💧"], ["Autos y talleres", "🚗"], ["Belleza", "✨"], ["Gym y Fitness", "🏋️"], ["Bebidas", "🥤"],
+      ["Clases y cursos", "🎓"], ["Comida", "🌮"], ["Consultorios y salud", "🏥"], ["Snacks y postres", "🧁"],
       ["Deportes", "⚽"], ["Entretenimiento", "🎮"], ["Eventos", "🎉"],
       ["Farmacias", "💊"], ["Mandaditos", "📦"], ["Mascotas", "🐾"],
       ["Oficios", "🔧"], ["Papelerías", "📚"], ["Refaccionarias", "🔩"],
@@ -2628,13 +2630,21 @@
         ]
       },
       belleza: {
-        nombre: "belleza y gym",
-        regexNegocio: /estética|estetica|barber|\buñas\b|\bunas\b|maquillaje|accesorio|\bgym\b|gimnasio|\bspa\b|belleza|salón de belleza|cosmeatr|cosmiatr|facial/i,
+        nombre: "belleza",
+        regexNegocio: /estética|estetica|barber|\buñas\b|\bunas\b|maquillaje|accesorio|\bspa\b|belleza|salón de belleza|cosmeatr|cosmiatr|facial/i,
         palabras: [
           "belleza","estetica","esteticas","barber","barberia","peluqueria","corte","cabello","pelo","barba",
           "unas","manicure","manicura","pedicure","pestanas","cejas","maquillaje","cosmeticos","accesorios","bolsas","joyeria",
-          "gym","gimnasio","ejercicio","entrenar","pesas","spa","masaje","tinte","peinado",
+          "spa","masaje","tinte","peinado",
           "cosmeatra","cosmiatria","facial","faciales","limpieza facial","tratamiento facial","tratamientos faciales"
+        ]
+      },
+      gym: {
+        nombre: "gym y fitness",
+        regexNegocio: /gym y fitness|gimnasio|\bgym\b|readaptaci|crossfit|calistenia|entrenamiento/i,
+        palabras: [
+          "gym","gimnasio","fitness","ejercicio","entrenar","entrenamiento","pesas","crossfit","calistenia",
+          "readaptacion deportiva"
         ]
       },
       deportes: {
